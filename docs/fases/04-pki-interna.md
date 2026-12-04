@@ -2,7 +2,7 @@
 
 [Seguimiento de esta fase · issue #6](https://github.com/alanslzrr/quantum-safe-crypto-banking/issues/6)
 
-**Estado previsto · 8 de diciembre · OE3 y OE4.** Sobre el transporte validado en la primera oleada migraremos las identidades X.509 internas a ML-DSA. Trabajaremos dentro de la frontera de confianza de QBank. Los certificados públicos de cara al cliente final quedan fuera de esta oleada.
+**Estado previsto · 8 de diciembre · OE3 y OE4.** Sobre el transporte validado en la primera oleada migraremos las identidades X.509 internas a ML-DSA utilizando el esquema de mTLS verificado en la prevalidación (*sidecars* nginx o intérprete enlazado a OpenSSL 3.6.x). Trabajaremos dentro de la frontera de confianza de QBank. Los certificados públicos de cara al cliente final quedan fuera de esta oleada, por lo que el punto de escucha externo de las pasarelas mantendrá su certificado clásico para preservar la continuidad del cliente heredado.
 
 ## Despliegue y verificación
 
