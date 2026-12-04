@@ -37,9 +37,9 @@ Aplicamos la desigualdad de Mosca **`X + Y > Z`** con la misma notación que la 
 - **`Z`**: horizonte estimado hasta un ordenador cuántico criptográficamente relevante (CRQC, en años).
 
 Evaluamos tres escenarios de `Z` para comprobar la sensibilidad de la prioridad frente a la incertidumbre del horizonte cuántico:
-- **`Z = 5` años (acelerado, 2031):** recoge la aceleración de calendarios industriales y gubernamentales —Project Quantum Leap de Cloudflare (meta 2027), recomendación inmediata de la NSA (2026) y plazo de la UE para sistemas de alto riesgo (2030).
-- **`Z = 10` años (referencia, 2036):** alineado con NIST IR 8547 (desaprobación de algoritmos clásicos tras 2030 y exclusión tras 2035).
-- **`Z = 15` años (conservador, 2041):** horizonte tardío ante posibles retrasos en la corrección de errores cuánticos.
+- **`Z = 5` años (acelerado, 2031):** recoge la presión de calendarios industriales y de transición temprana —Project Quantum Leap de Cloudflare (meta 2027), recomendación inmediata de la NSA (2026) y plazo de la UE para sistemas de alto riesgo (2030).
+- **`Z = 10` años (escenario alineado con el calendario regulatorio de NIST IR 8547):** toma como referencia operativa los plazos regulatorios de NIST IR 8547 (desaprobación tras 2030 y exclusión tras 2035) —sin atribuir a NIST una predicción de llegada del CRQC— y la franja de 10 años recogida en la encuesta a expertos del *Quantum Threat Timeline Report* (Mosca y Piani, Global Risk Institute, 2024).
+- **`Z = 15` años (conservador, 2041):** horizonte más amplio donde la mayoría de los expertos encuestados por el Global Risk Institute (2024) estima probable la aparición de un CRQC.
 
 ### Sensibilidad de los 7 algoritmos asimétricos en alcance
 
