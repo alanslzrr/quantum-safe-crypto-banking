@@ -2,7 +2,7 @@
 
 [Seguimiento de esta fase · issue #4](https://github.com/alanslzrr/quantum-safe-crypto-banking/issues/4)
 
-**Estado previsto · 6–7 de diciembre · OE2.** Usaremos el banco clásico en ejecución para identificar dónde se establece cada clave, dónde se firma o verifica cada objeto y qué componentes dependen de esas operaciones.
+**Estado actual · completada el 4 de diciembre de 2026** (previsto 6–7 de diciembre · OE2). Hemos congelado el inventario manual de referencia en CycloneDX 1.6 (18 activos), ejecutado el descubrimiento multi-capa (`CBOMkit-theia`, `pqaudit 0.4.0`, `docker inspect`, tráfico TLS/mTLS real y AST Python), medido precisión y exhaustividad (`100 %` en los 8 activos de prioridad alta) y asignado prioridades con Europol (2026) y Mosca. [Evidencia y CBOM inicial](../evidencias/2026-12-04-cbom-inicial/README.md)
 
 ## Cómo cotejaremos el CBOM
 
