@@ -1,9 +1,18 @@
 {
-  "timestamp_utc": "2026-12-04T15:22:03.683129+00:00",
+  "timestamp_utc": "2026-12-04T17:11:32.981673+00:00",
   "mode": "clasico",
-  "environment": {
+  "context": {
+    "git_commit": "809b58b",
     "arch": "aarch64",
+    "host_docker_cpus": "14",
+    "host_docker_mem_gib": "7.75",
+    "docker_version": "29.7.2",
+    "openssl_version": "OpenSSL 3.6.5 29 Sep 2026 (Library: OpenSSL 3.6.5 29 Sep 2026)",
+    "nginx_version": "nginx version: nginx/1.30.8",
     "python_version": "3.12.16",
+    "pyca_cryptography_version": "51.0.1",
+    "fineract_image": "apache/fineract:1.12.1",
+    "postgres_image": "postgres:16-alpine",
     "gateway_health": {
       "status": "ok",
       "gateway": "pasarela-a",
@@ -12,64 +21,385 @@
     },
     "tls_curve_client_observed": "X25519"
   },
-  "workload": {
+  "workload_config": {
+    "runs": 5,
+    "iterations_per_run": 1000,
+    "total_measured_operations": 5000,
+    "warmup_discarded_per_run": 100,
     "workers": 4,
-    "total_operations_planned": 60,
+    "seed_base": 20261204,
     "mix": {
       "consulta_saldo": "40%",
       "transferencia_interna": "30%",
       "transferencia_interbancaria": "30%"
     },
-    "elapsed_seconds": 2.025,
-    "completed_operations": 60,
-    "completed_transfers": 36,
-    "errors": 0
+    "cms_batches": 30,
+    "cms_batch_size": 10,
+    "tls_handshakes_per_channel": 1000,
+    "tls_warmup_discarded": 20
   },
-  "throughput": {
-    "operations_per_second": 29.62,
-    "transfers_per_second": 17.77
+  "runs": [
+    {
+      "run": 1,
+      "seed": 20261205,
+      "warmup_discarded": 100,
+      "completed_operations": 1000,
+      "completed_transfers": 600,
+      "errors": 0,
+      "elapsed_seconds": 30.97,
+      "operations_per_second": 32.29,
+      "transfers_per_second": 19.37,
+      "latency_ms": {
+        "global": {
+          "median": 102.76,
+          "p95": 261.07
+        },
+        "by_operation": {
+          "consulta_saldo": {
+            "median": 77.0,
+            "p95": 117.73,
+            "count": 400
+          },
+          "transferencia_interna": {
+            "median": 98.34,
+            "p95": 142.09,
+            "count": 300
+          },
+          "transferencia_interbancaria": {
+            "median": 193.56,
+            "p95": 310.57,
+            "count": 300
+          }
+        }
+      }
+    },
+    {
+      "run": 2,
+      "seed": 20261206,
+      "warmup_discarded": 100,
+      "completed_operations": 1000,
+      "completed_transfers": 600,
+      "errors": 0,
+      "elapsed_seconds": 31.621,
+      "operations_per_second": 31.62,
+      "transfers_per_second": 18.97,
+      "latency_ms": {
+        "global": {
+          "median": 105.12,
+          "p95": 258.6
+        },
+        "by_operation": {
+          "consulta_saldo": {
+            "median": 75.44,
+            "p95": 118.9,
+            "count": 400
+          },
+          "transferencia_interna": {
+            "median": 102.96,
+            "p95": 143.53,
+            "count": 300
+          },
+          "transferencia_interbancaria": {
+            "median": 195.23,
+            "p95": 288.27,
+            "count": 300
+          }
+        }
+      }
+    },
+    {
+      "run": 3,
+      "seed": 20261207,
+      "warmup_discarded": 100,
+      "completed_operations": 1000,
+      "completed_transfers": 600,
+      "errors": 0,
+      "elapsed_seconds": 30.63,
+      "operations_per_second": 32.65,
+      "transfers_per_second": 19.59,
+      "latency_ms": {
+        "global": {
+          "median": 102.53,
+          "p95": 251.81
+        },
+        "by_operation": {
+          "consulta_saldo": {
+            "median": 78.84,
+            "p95": 114.34,
+            "count": 400
+          },
+          "transferencia_interna": {
+            "median": 102.92,
+            "p95": 142.31,
+            "count": 300
+          },
+          "transferencia_interbancaria": {
+            "median": 188.02,
+            "p95": 306.85,
+            "count": 300
+          }
+        }
+      }
+    },
+    {
+      "run": 4,
+      "seed": 20261208,
+      "warmup_discarded": 100,
+      "completed_operations": 1000,
+      "completed_transfers": 600,
+      "errors": 0,
+      "elapsed_seconds": 30.994,
+      "operations_per_second": 32.26,
+      "transfers_per_second": 19.36,
+      "latency_ms": {
+        "global": {
+          "median": 103.59,
+          "p95": 257.74
+        },
+        "by_operation": {
+          "consulta_saldo": {
+            "median": 78.98,
+            "p95": 118.31,
+            "count": 400
+          },
+          "transferencia_interna": {
+            "median": 101.14,
+            "p95": 146.66,
+            "count": 300
+          },
+          "transferencia_interbancaria": {
+            "median": 193.37,
+            "p95": 296.37,
+            "count": 300
+          }
+        }
+      }
+    },
+    {
+      "run": 5,
+      "seed": 20261209,
+      "warmup_discarded": 100,
+      "completed_operations": 1000,
+      "completed_transfers": 600,
+      "errors": 0,
+      "elapsed_seconds": 29.848,
+      "operations_per_second": 33.5,
+      "transfers_per_second": 20.1,
+      "latency_ms": {
+        "global": {
+          "median": 99.0,
+          "p95": 247.22
+        },
+        "by_operation": {
+          "consulta_saldo": {
+            "median": 71.88,
+            "p95": 114.05,
+            "count": 400
+          },
+          "transferencia_interna": {
+            "median": 98.01,
+            "p95": 132.25,
+            "count": 300
+          },
+          "transferencia_interbancaria": {
+            "median": 181.05,
+            "p95": 287.86,
+            "count": 300
+          }
+        }
+      }
+    }
+  ],
+  "summary_across_runs": {
+    "total_errors": 0,
+    "operations_per_second": {
+      "median": 32.29,
+      "mean": 32.46,
+      "stdev": 0.69,
+      "min": 31.62,
+      "max": 33.5
+    },
+    "transfers_per_second": {
+      "median": 19.37,
+      "mean": 19.48,
+      "stdev": 0.41,
+      "min": 18.97,
+      "max": 20.1
+    },
+    "global_median_ms": {
+      "median": 102.76,
+      "mean": 102.6,
+      "stdev": 2.25,
+      "min": 99.0,
+      "max": 105.12
+    },
+    "global_p95_ms": {
+      "median": 257.74,
+      "mean": 255.29,
+      "stdev": 5.65,
+      "min": 247.22,
+      "max": 261.07
+    },
+    "by_operation_median_ms": {
+      "consulta_saldo": {
+        "median": 77.0,
+        "mean": 76.43,
+        "stdev": 2.93,
+        "min": 71.88,
+        "max": 78.98
+      },
+      "transferencia_interna": {
+        "median": 101.14,
+        "mean": 100.67,
+        "stdev": 2.4,
+        "min": 98.01,
+        "max": 102.96
+      },
+      "transferencia_interbancaria": {
+        "median": 193.37,
+        "mean": 190.25,
+        "stdev": 5.81,
+        "min": 181.05,
+        "max": 195.23
+      }
+    },
+    "by_operation_p95_ms": {
+      "consulta_saldo": {
+        "median": 117.73,
+        "mean": 116.67,
+        "stdev": 2.3,
+        "min": 114.05,
+        "max": 118.9
+      },
+      "transferencia_interna": {
+        "median": 142.31,
+        "mean": 141.37,
+        "stdev": 5.41,
+        "min": 132.25,
+        "max": 146.66
+      },
+      "transferencia_interbancaria": {
+        "median": 296.37,
+        "mean": 297.98,
+        "stdev": 10.45,
+        "min": 287.86,
+        "max": 310.57
+      }
+    }
   },
-  "latency_ms": {
+  "pooled_operations": {
     "global": {
-      "median": 117.54,
-      "p95": 245.57,
-      "count": 60
+      "count": 5000,
+      "median_ms": 102.26,
+      "p95_ms": 256.83
     },
     "by_operation": {
       "consulta_saldo": {
-        "median": 85.88,
-        "p95": 116.95,
-        "count": 24
+        "count": 2000,
+        "median_ms": 76.7,
+        "p95_ms": 116.19
       },
       "transferencia_interna": {
-        "median": 126.34,
-        "p95": 161.13,
-        "count": 18
+        "count": 1500,
+        "median_ms": 100.59,
+        "p95_ms": 141.77
       },
       "transferencia_interbancaria": {
-        "median": 182.13,
-        "p95": 254.36,
-        "count": 18
+        "count": 1500,
+        "median_ms": 190.27,
+        "p95_ms": 298.63
+      }
+    }
+  },
+  "cms_batch_benchmark": {
+    "batches_planned": 30,
+    "orders_per_batch": 10,
+    "completed": 30,
+    "errors": 0,
+    "cms_alg": "RSA-2048",
+    "cms_der_bytes_median": 3793,
+    "duration_ms": {
+      "median": 593.81,
+      "mean": 603.75,
+      "stdev": 285.31,
+      "min": 190.27,
+      "max": 1180.65,
+      "p95": 1038.53
+    }
+  },
+  "tls_handshake_benchmark": {
+    "session_resumption": "disabled (SSL_SESS_CACHE_OFF | SSL_OP_NO_TICKET)",
+    "external_tls": {
+      "target": "pasarela-a:8443",
+      "mtls": false,
+      "groups_requested": "X25519",
+      "negotiated": {
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "negotiated_group": "X25519",
+        "peer_signature_type": "rsa_pss_rsae_sha256",
+        "verify_return_code": "0 (ok)"
+      },
+      "warmup_discarded": 20,
+      "count_planned": 1000,
+      "completed": 1000,
+      "errors": 0,
+      "elapsed_seconds": 0.648,
+      "handshakes_per_second": 1542.81,
+      "latency_ms": {
+        "median": 0.612,
+        "p95": 0.796,
+        "mean": 0.636,
+        "min": 0.52,
+        "max": 1.441
       }
     },
-    "batch_settlement_cms": {
-      "duration_ms": 690.0,
-      "orders_settled": 18,
-      "cms_alg": "RSA-2048"
+    "internal_mtls": {
+      "target": "pagos-a:9443",
+      "mtls": true,
+      "groups_requested": "X25519",
+      "negotiated": {
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "negotiated_group": "X25519",
+        "peer_signature_type": "rsa_pss_rsae_sha256",
+        "verify_return_code": "0 (ok)"
+      },
+      "warmup_discarded": 20,
+      "count_planned": 1000,
+      "completed": 1000,
+      "errors": 0,
+      "elapsed_seconds": 1.009,
+      "handshakes_per_second": 991.22,
+      "latency_ms": {
+        "median": 0.982,
+        "p95": 1.143,
+        "mean": 0.997,
+        "min": 0.907,
+        "max": 1.337
+      }
     }
   },
   "artifact_sizes_bytes": {
     "internal_cert_der_bytes": 938,
     "external_cert_der_bytes": 936,
+    "pki_internal_signature_bytes": 256,
     "jws_alg": "ES256",
     "jws_signature_bytes": 64,
     "jws_token_bytes": 367,
-    "kms_active_alg": "RSA-2048",
-    "kms_public_key_bytes": 294,
     "pacs_sig_alg": "ES256",
     "pacs_sig_bytes": 64,
-    "pacs_xml_bytes": 523,
+    "pacs_xml_bytes": 525,
     "cms_alg": "RSA-2048",
-    "cms_der_bytes": 5380
+    "cms_signature_bytes": 256,
+    "cms_der_bytes_batch_10": 3793,
+    "kms_active_alg": "RSA-2048",
+    "kms_public_key_bytes": 294,
+    "x25519_public_key_bytes": 32,
+    "reference_size_ratios": {
+      "mldsa65_3309B_vs_es256_64B_jws_and_pacs008": 51.7,
+      "mldsa65_3309B_vs_rsa2048_256B_pki_and_cms": 12.93,
+      "mlkem768_1184B_vs_x25519_32B_tls": 37.0
+    }
   }
 }
