@@ -1,0 +1,21 @@
+# Fuentes y decisiones que fundamentan
+
+Partimos de las referencias citadas en la propuesta y en su glosario. Las ordenamos provisionalmente por su influencia prevista sobre el método, el diseño y la evaluación. A medida que utilicemos cada fuente, identificaremos el apartado consultado y enlazaremos la decisión, implementación o comparación a la que haya contribuido. Conservamos las referencias bibliográficas completas de partida en el [resumen](../resumen.md).
+
+| Orden provisional | Aplicación en QBank | Fuente |
+|---|---|---|
+| 1 | Adoptamos la priorización del riesgo cuántico en servicios financieros como base del inventario y de la secuencia de migración. | [Europol, priorización de la migración en servicios financieros](https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf) |
+| 2 | Seleccionamos el núcleo multientidad que conservaremos durante todo el experimento. | [Apache Software Foundation, Apache Fineract](https://github.com/apache/fineract) |
+| 3 | Fundamentamos la elección de las dos primitivas principales, el establecimiento de claves y las firmas digitales. | [NIST, FIPS 203, ML-KEM](https://doi.org/10.6028/NIST.FIPS.203) y [FIPS 204, ML-DSA](https://doi.org/10.6028/NIST.FIPS.204) |
+| 4 | Identificamos los formatos que tendremos que validar para certificados internos, lotes y tokens. | [ML-DSA en X.509, RFC 9881](https://www.rfc-editor.org/info/rfc9881), [ML-DSA en CMS, RFC 9882](https://www.rfc-editor.org/info/rfc9882/) y [ML-DSA en JOSE y COSE, RFC 9964](https://datatracker.ietf.org/doc/rfc9964/) |
+| 5 | Elegimos un formato legible por máquina y una herramienta candidata para descubrir la criptografía del código. | [Guía CBOM de CycloneDX](https://cyclonedx.org/guides/OWASP_CycloneDX-Authoritative-Guide-to-CBOM-en.pdf) y [CBOMkit](https://github.com/IBM/cbomkit) |
+| 6 | Tomamos como referencia un estudio de firmas aplicado a sistemas de pago para interpretar nuestras mediciones. | [BIS Innovation Hub, Project Leap, fase 2](https://www.bis.org/publ/othp107.htm) |
+| 7 | Seleccionamos las bibliotecas que evaluaremos en el contenedor y distinguimos sus capacidades declaradas de las que observemos en nuestra imagen. | [OpenSSL Project, incorporación de algoritmos poscuánticos](https://openssl-library.org/post/2025-04-08-openssl-35-final-release) y [Challande, incorporación de criptografía poscuántica a Python](https://blog.trailofbits.com/2026/06/30/shipping-post-quantum-cryptography-to-python/) |
+| 8 | Delimitamos los ensayos de cambio de familia en firmas y KEM. | [NIST, FIPS 205, SLH-DSA](https://doi.org/10.6028/NIST.FIPS.205), [SLH-DSA en CMS, RFC 9814](https://www.rfc-editor.org/info/rfc9814) y [Open Quantum Safe](https://openquantumsafe.org/) |
+| 9 | Estudiamos precedentes de bancos de prueba como referencias arquitectónicas. La propuesta limita su uso a las ideas de diseño. | [PQ-Bridge](https://github.com/Jeevannyk/pq-bridge) y [plataforma de migración híbrida](https://github.com/tanvirn014-lang/Post-Quantum-migration) |
+| 10 | Situamos la transición del laboratorio en el contexto de la planificación institucional. | [NIST IR 8547](https://doi.org/10.6028/NIST.IR.8547), [hoja de ruta de la UE](https://ec.europa.eu/newsroom/dae/redirection/document/117507) y [comunicación de la NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) |
+| 11 | Contextualizamos la discusión sobre los retículos y los calendarios de adopción industrial. | [Cloudflare, seguridad de los retículos](https://blog.cloudflare.com/pq-is-still-safe/), [Cloudflare, Project Quantum Leap](https://blog.cloudflare.com/project-quantum-leap/) y [declaración conjunta del sector](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography) |
+
+## Fuentes consultadas y descartadas
+
+En esta versión todavía no hemos registrado descartes por falta de pertinencia. Cuando descartemos una fuente, anotaremos su referencia, la cuestión para la que la consultamos y la razón concreta del descarte. Conservaremos esa entrada en la bibliografía final. Los dos bancos de prueba citados siguen siendo referencias de diseño aunque hayamos excluido reutilizar su código.
