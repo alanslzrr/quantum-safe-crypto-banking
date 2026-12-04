@@ -20,7 +20,7 @@ Conservamos las fechas acordadas para poder compararlas con las efectivas. Al ce
 
 | Hito | Fecha prevista en 2026 | Fecha efectiva | Evidencia disponible |
 |---|---|---|---|
-| Propuesta académica | Hasta el 3 de diciembre | Pendiente de consignar | [Propuesta](resumen.md) |
+| Propuesta académica | Hasta el 3 de diciembre | 3 de diciembre (en repositorio el 4 de diciembre) | [Propuesta](resumen.md) |
 | Prevalidación, simulación y despliegue clásico | 4–5 de diciembre | Pendiente | Pendiente |
 | Cinco flujos, medición clásica e inventario | 6–7 de diciembre | Pendiente | Pendiente |
 | Oleadas 1 y 2, medición híbrida | 8 de diciembre | Pendiente | Pendiente |

@@ -31,15 +31,17 @@ flowchart TB
     C["Clientes del banco"] -->|"TLS según perfil"| G["Pasarelas nginx de A y B"]
     subgraph QB["Entorno Docker Compose previsto"]
         G -->|"Sesión"| I["Identidad"]
-        G -->|"Órdenes"| P["Pagos de A y B"]
-        G -->|"Operaciones bancarias por entidad"| F
+        G -->|"Operaciones y órdenes"| P["Pagos de A y B"]
         P <-->|"Órdenes aceptadas y lotes CMS"| CC["Cámara de compensación"]
         P -->|"Movimientos y consultas por entidad"| F
         I -->|"Uso de claves"| K["Gestión de claves · KMS"]
         P -->|"Uso de claves"| K
         CC -->|"Uso de claves"| K
         CA["PKI interna"] -.->|"Certificados y anclas de confianza"| G
+        CA -.->|"Credenciales de servicio"| I
         CA -.->|"Credenciales de servicio"| P
+        CA -.->|"Credenciales de servicio"| CC
+        CA -.->|"Credenciales de servicio"| K
         subgraph CORE["Frontera del núcleo · criptografía interna exceptuada"]
             F["Apache Fineract · entidades A y B"]
             D["Persistencia bancaria"]
@@ -48,7 +50,7 @@ flowchart TB
     end
 ```
 
-La pasarela termina el canal de entrada. Al inventariar el salto siguiente documentaremos su protección por separado. Utilizaremos la imagen oficial de Fineract y mantendremos su implementación Java y su conexión con la base de datos dentro de la frontera indicada. En el CBOM identificaremos ambos como excepciones y registraremos también el punto de acceso clásico que requiera el cliente heredado. Limitamos las mediciones a la red local de contenedores y excluimos la certificación pública de cara al cliente, los HSM físicos y el ámbito de terminales y tarjetas EMV. [Decisión sobre el núcleo](../decisiones/0001-frontera-fineract.md)
+La pasarela termina el canal de entrada y enruta las peticiones de los clientes hacia `Identidad` y `Pagos`, de modo que los servicios propios verifican los tokens de sesión antes de invocar a Fineract dentro de la frontera de confianza. El punto de entrada expuesto al cliente heredado conserva un certificado clásico en el tramo externo, mientras que la autenticación mutua interna entre servicios adopta la PKI interna en la oleada 2. Al inventariar el salto siguiente documentaremos su protección por separado. Utilizaremos la imagen oficial de Fineract y mantendremos su implementación Java y su conexión con la base de datos dentro de la frontera indicada. En el CBOM identificaremos ambos como excepciones y registraremos también el punto de acceso clásico que requiera el cliente heredado. Limitamos las mediciones a la red local de contenedores y excluimos la certificación pública de cara al cliente, los HSM físicos y el ámbito de terminales y tarjetas EMV. [Decisión sobre el núcleo](../decisiones/0001-frontera-fineract.md)
 
 ## Interfaces y material criptográfico
 
