@@ -7,7 +7,7 @@ Aquí reuniremos los resultados que permiten reproducir las afirmaciones de la m
 | Fecha | Fase | Resumen | Ficha |
 |---|---|---|---|
 | 4 de diciembre de 2026 | Fase 0 · Prevalidación | Matriz de capacidades de `qbank-referencia:0.1` (OpenSSL `3.6.5`, nginx `1.30.8`, `cryptography 51.0.1`, `oqs-provider 0.12.0`) y simulación de Shor en PennyLane `0.45.1`. | [Prevalidación del entorno](2026-12-04-prevalidacion/README.md) |
-| 4 de diciembre de 2026 | Fase 1 · Línea base clásica | Despliegue multientidad (`apache/fineract:1.12.1`), 6/6 pruebas funcionales y cliente heredado (100 %), y referencia OE4 (`17,77 TPS`, mediana `117,54 ms`, p95 `245,57 ms`). | [Línea base clásica](2026-12-04-linea-base/README.md) |
+| 4 de diciembre de 2026 | Fase 1 · Línea base clásica | Despliegue multientidad (`apache/fineract:1.12.1`), 6/6 pruebas funcionales (100 %), y referencia OE4 (`5 × 1.000` ops: `19,37 TPS`, p50 `102,26 ms`, p95 `256,83 ms`; `30` CMS p50 `593,81 ms`; `2 × 1.000` *handshakes* `0,612 ms` / `0,982 ms`). | [Línea base clásica](2026-12-04-linea-base/README.md) |
 
 ## Cómo documentaremos una ejecución
 
