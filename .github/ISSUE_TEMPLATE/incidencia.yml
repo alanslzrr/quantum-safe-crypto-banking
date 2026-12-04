@@ -1,0 +1,23 @@
+name: Incidencia
+description: Describimos un fallo reproducible y el flujo al que afecta.
+labels: ["incidencia"]
+body:
+  - type: input
+    id: entorno
+    attributes:
+      label: Revisión, fase y perfil criptográfico
+  - type: textarea
+    id: reproduccion
+    attributes:
+      label: Condiciones y pasos para reproducir el fallo
+    validations:
+      required: true
+  - type: textarea
+    id: resultado
+    attributes:
+      label: Resultado esperado y resultado observado
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Evidencia disponible
+      description: Enlazamos la prueba o un extracto de registro que podamos compartir.
