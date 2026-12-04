@@ -33,6 +33,10 @@ venv/
 docker-compose.override.yml
 compose.override.yaml
 
+# Notas locales de trabajo (nunca subir a GitHub)
+*.local.md
+WALKTHROUGH*.md
+
 # Sistema operativo y editores
 .DS_Store
 Thumbs.db
