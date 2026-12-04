@@ -1,0 +1,1077 @@
+{
+  "components": [
+    {
+      "bom-ref": "qbank-kms-dek-aes256gcm",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "classicalSecurityLevel": 256,
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt",
+            "tag"
+          ],
+          "mode": "gcm",
+          "nistQuantumSecurityLevel": 5,
+          "parameterSetIdentifier": "256",
+          "primitive": "ae"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.1.46"
+      },
+      "name": "AES-256-GCM (cifrado de datos en sobre KMS)",
+      "properties": [
+        {
+          "name": "qbank:europol_rationale",
+          "value": "Cifrado sim\u00e9trico AES-256-GCM se conserva frente a Grover."
+        },
+        {
+          "name": "qbank:location",
+          "value": "servicios/kms/app.py"
+        },
+        {
+          "name": "qbank:priority",
+          "value": "baja"
+        },
+        {
+          "name": "qbank:role",
+          "value": "kms-data-encryption"
+        },
+        {
+          "name": "qbank:service",
+          "value": "kms"
+        },
+        {
+          "name": "qbank:wave",
+          "value": "conservado"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "qbank-tls-aead-aes256gcm",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "classicalSecurityLevel": 256,
+          "cryptoFunctions": [
+            "decrypt",
+            "encrypt",
+            "tag"
+          ],
+          "mode": "gcm",
+          "nistQuantumSecurityLevel": 5,
+          "parameterSetIdentifier": "256",
+          "primitive": "ae"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.1.46"
+      },
+      "name": "AES-256-GCM (cifrado sim\u00e9trico TLS 1.3)",
+      "properties": [
+        {
+          "name": "qbank:europol_rationale",
+          "value": "Cifrado sim\u00e9trico de 256 bits resistente a Grover seg\u00fan NIST IR 8547."
+        },
+        {
+          "name": "qbank:location",
+          "value": "TLS 1.3 TLS_AES_256_GCM_SHA384"
+        },
+        {
+          "name": "qbank:priority",
+          "value": "baja"
+        },
+        {
+          "name": "qbank:role",
+          "value": "tls-symmetric-aead"
+        },
+        {
+          "name": "qbank:service",
+          "value": "pasarela-a,pasarela-b,identidad,pagos-a,pagos-b,compensacion,kms"
+        },
+        {
+          "name": "qbank:wave",
+          "value": "conservado"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "qbank-cms-cert-rsa2048",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "CN=QBank-CMS-CA-RSA-2048,O=QBank",
+          "signatureAlgorithmRef": "qbank-cms-rsa2048",
+          "subjectName": "CN=compensacion.qbank.local,O=QBank"
+        }
+      },
+      "name": "Certificado X.509 CMS de compensaci\u00f3n (RSA-2048)",
+      "properties": [
+        {
+          "name": "qbank:europol_rationale",
+          "value": "Certificado firmante y ancla CA de lotes CMS."
+        },
+        {
+          "name": "qbank:location",
+          "value": "/pki/cms/compensacion-rsa-2048.crt"
+        },
+        {
+          "name": "qbank:priority",
+          "value": "alta"
+        },
+        {
+          "name": "qbank:role",
+          "value": "cms-signer-cert"
+        },
+        {
+          "name": "qbank:service",
+          "value": "compensacion,pagos-a,pagos-b"
+        },
+        {
+          "name": "qbank:target_algorithm",
+          "value": "X.509 ML-DSA-65"
+        },
+        {
+          "name": "qbank:wave",
+          "value": "oleada-3"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "qbank-ext-tls-cert-rsa2048",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "CN=QBank-External-Classic-CA,O=QBank",
+          "subjectName": "CN=pasarela-a.qbank.local,O=QBank"
+        }
+      },
+      "name": "Certificado X.509 externo RSA-2048 (pasarelas)",
+      "properties": [
+        {
+          "name": "qbank:exception_reason",
+          "value": "Certificados p\u00fablicos de cara al cliente final fuera de alcance y continuidad del cliente heredado (docs/resumen.md)."
+        },
+        {
+          "name": "qbank:location",
+          "value": "/pki/external/pasarela-a.crt,pasarela-b.crt"
+        },
+        {
+          "name": "qbank:priority",
+          "value": "excepcion"
+        },
+        {
+          "name": "qbank:role",
+          "value": "tls-external-server-cert"
+        },
+        {
+          "name": "qbank:service",
+          "value": "pasarela-a,pasarela-b"
+        },
+        {
+          "name": "qbank:wave",
+          "value": "excepcion"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "qbank-int-pki-cert-rsa2048",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "crt",
+          "certificateFormat": "X.509",
+          "issuerName": "CN=QBank-Internal-CA-RSA-2048,O=QBank",
+          "signatureAlgorithmRef": "qbank-int-pki-rsa2048",
+          "subjectName": "CN=*.qbank.local,O=QBank"
+        }
+      },
+      "name": "Certificados X.509 internos mTLS (RSA-2048)",
+      "properties": [
+        {
+          "name": "qbank:europol_rationale",
+          "value": "Autenticaci\u00f3n mutua entre microservicios bancarios."
+        },
+        {
+          "name": "qbank:location",
+          "value": "/pki/internal/*.crt"
+        },
+        {
+          "name": "qbank:priority",
+          "value": "alta"
+        },
+        {
+          "name": "qbank:role",
+          "value": "pki-internal-certs"
+        },
+        {
+          "name": "qbank:service",
+          "value": "pasarela-a,pasarela-b,identidad,pagos-a,pagos-b,compensacion,kms"
+        },
+        {
+          "name": "qbank:target_algorithm",
+          "value": "X.509 ML-DSA-65 (RFC 9881)"
+        },
+        {
+          "name": "qbank:wave",
+          "value": "oleada-2"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "qbank-fineract-db-connection",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other",
+          "version": "jdbc-postgresql-plain"
+        }
+      },
+      "name": "Conexi\u00f3n JDBC Fineract \u2192 PostgreSQL (core_net)",
+      "properties": [
+        {
+          "name": "qbank:exception_reason",
+          "value": "Excepci\u00f3n declarada en ADR 0001: conexi\u00f3n interna del n\u00facleo a su persistencia aislada en core_net."
+        },
+        {
+          "name": "qbank:location",
+          "value": "compose.yaml (core_net, jdbc:postgresql://postgres:5432)"
+        },
+        {
+          "name": "qbank:priority",
+          "value": "excepcion"
+        },
+        {
+          "name": "qbank:role",
+          "value": "fineract-db-connection"
+        },
+        {
+          "name": "qbank:service",
+          "value": "fineract,postgres"
+        },
+        {
+          "name": "qbank:wave",
+          "value": "excepcion"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "qbank-fineract-internal-crypto",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "state": "active",
+          "type": "other"
+        }
+      },
+      "name": "Criptograf\u00eda interna de Apache Fineract (Java 21 / Spring Security)",
+      "properties": [
+        {
+          "name": "qbank:exception_reason",
+          "value": "Excepci\u00f3n declarada en ADR 0001: n\u00facleo Fineract sin modificar dentro de la frontera de confianza."
+        },
+        {
+          "name": "qbank:location",
+          "value": "apache/fineract:1.12.1 (imagen oficial sin modificar)"
+        },
+        {
+          "name": "qbank:priority",
+          "value": "excepcion"
+        },
+        {
+          "name": "qbank:role",
+          "value": "fineract-internal-crypto"
+        },
+        {
+          "name": "qbank:service",
+          "value": "fineract"
+        },
+        {
+          "name": "qbank:wave",
+          "value": "excepcion"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "qbank-jws-es256",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "curve": "secp256r1",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "256",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "name": "ECDSA P-256 / ES256 (firma de tokens JWS)",
+      "properties": [
+        {
+          "name": "qbank:europol_rationale",
+          "value": "Tokens de vida corta (1 h): sin riesgo HNDL de confidencialidad, pero vulnerable a falsificaci\u00f3n ante CRQC."
+        },
+        {
+          "name": "qbank:location",
+          "value": "servicios/identidad/app.py,servicios/pagos/app.py"
+        },
+        {
+          "name": "qbank:mosca_urgent",
+          "value": "false"
+        },
+        {
+          "name": "qbank:mosca_x_years",
+          "value": "0"
+        },
+        {
+          "name": "qbank:mosca_y_years",
+          "value": "2"
+        },
+        {
+          "name": "qbank:mosca_z_years",
+          "value": "10"
+        },
+        {
+          "name": "qbank:priority",
+          "value": "media"
+        },
+        {
+          "name": "qbank:role",
+          "value": "jws-token-signature"
+        },
+        {
+          "name": "qbank:service",
+          "value": "identidad,pagos-a,pagos-b"
+        },
+        {
+          "name": "qbank:target_algorithm",
+          "value": "ML-DSA-65 (RFC 9964)"
+        },
+        {
+          "name": "qbank:wave",
+          "value": "oleada-3"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "qbank-pacs008-es256",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "curve": "secp256r1",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "256",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "name": "ECDSA P-256 / ES256 (firma de \u00f3rdenes ISO 20022 pacs.008)",
+      "properties": [
+        {
+          "name": "qbank:europol_rationale",
+          "value": "Autenticidad y no repudio de \u00f3rdenes interbancarias con valor probatorio y retenci\u00f3n legal."
+        },
+        {
+          "name": "qbank:location",
+          "value": "servicios/pagos/app.py"
+        },
+        {
+          "name": "qbank:mosca_urgent",
+          "value": "true"
+        },
+        {
+          "name": "qbank:mosca_x_years",
+          "value": "7"
+        },
+        {
+          "name": "qbank:mosca_y_years",
+          "value": "3"
+        },
+        {
+          "name": "qbank:mosca_z_years",
+          "value": "10"
+        },
+        {
+          "name": "qbank:priority",
+          "value": "alta"
+        },
+        {
+          "name": "qbank:role",
+          "value": "pacs008-order-signature"
+        },
+        {
+          "name": "qbank:service",
+          "value": "pagos-a,pagos-b"
+        },
+        {
+          "name": "qbank:target_algorithm",
+          "value": "ML-DSA-65"
+        },
+        {
+          "name": "qbank:wave",
+          "value": "oleada-3"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "qbank-cms-rsa2048",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "classicalSecurityLevel": 112,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0,
+          "padding": "pkcs1v15",
+          "parameterSetIdentifier": "2048",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "name": "RSA-2048 (firma CMS de lotes de liquidaci\u00f3n)",
+      "properties": [
+        {
+          "name": "qbank:europol_rationale",
+          "value": "Lotes de liquidaci\u00f3n archivados a largo plazo para conciliaci\u00f3n y auditor\u00eda."
+        },
+        {
+          "name": "qbank:location",
+          "value": "servicios/compensacion/app.py,servicios/pagos/app.py"
+        },
+        {
+          "name": "qbank:mosca_urgent",
+          "value": "true"
+        },
+        {
+          "name": "qbank:mosca_x_years",
+          "value": "10"
+        },
+        {
+          "name": "qbank:mosca_y_years",
+          "value": "3"
+        },
+        {
+          "name": "qbank:mosca_z_years",
+          "value": "10"
+        },
+        {
+          "name": "qbank:priority",
+          "value": "alta"
+        },
+        {
+          "name": "qbank:role",
+          "value": "cms-batch-signature"
+        },
+        {
+          "name": "qbank:service",
+          "value": "compensacion,pagos-a,pagos-b"
+        },
+        {
+          "name": "qbank:target_algorithm",
+          "value": "ML-DSA-65 (RFC 9882)"
+        },
+        {
+          "name": "qbank:wave",
+          "value": "oleada-3"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "qbank-int-pki-rsa2048",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "classicalSecurityLevel": 112,
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0,
+          "padding": "pkcs1v15",
+          "parameterSetIdentifier": "2048",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "name": "RSA-2048 (firma de certificados de la PKI interna)",
+      "properties": [
+        {
+          "name": "qbank:europol_rationale",
+          "value": "Identidad ra\u00edz de todos los servicios internos; alta criticidad operativa y dependencia previa para mTLS."
+        },
+        {
+          "name": "qbank:location",
+          "value": "infra/pki/generar_pki.sh"
+        },
+        {
+          "name": "qbank:mosca_urgent",
+          "value": "false"
+        },
+        {
+          "name": "qbank:mosca_x_years",
+          "value": "5"
+        },
+        {
+          "name": "qbank:mosca_y_years",
+          "value": "3"
+        },
+        {
+          "name": "qbank:mosca_z_years",
+          "value": "10"
+        },
+        {
+          "name": "qbank:priority",
+          "value": "alta"
+        },
+        {
+          "name": "qbank:role",
+          "value": "pki-internal-signature-alg"
+        },
+        {
+          "name": "qbank:service",
+          "value": "pki-init,pasarela-a,pasarela-b,identidad,pagos-a,pagos-b,compensacion,kms"
+        },
+        {
+          "name": "qbank:target_algorithm",
+          "value": "ML-DSA-65"
+        },
+        {
+          "name": "qbank:wave",
+          "value": "oleada-2"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "qbank-kms-kek-rsa2048",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "classicalSecurityLevel": 112,
+          "cryptoFunctions": [
+            "decapsulate",
+            "encapsulate",
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0,
+          "padding": "oaep",
+          "parameterSetIdentifier": "2048",
+          "primitive": "pke"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.7"
+      },
+      "name": "RSA-2048 OAEP-SHA256 (envoltura de DEK en KMS)",
+      "properties": [
+        {
+          "name": "qbank:europol_rationale",
+          "value": "M\u00e1xima exposici\u00f3n HNDL: protege las DEK de datos personales (PII) y auditor\u00eda bancaria en reposo."
+        },
+        {
+          "name": "qbank:location",
+          "value": "servicios/kms/app.py"
+        },
+        {
+          "name": "qbank:mosca_urgent",
+          "value": "true"
+        },
+        {
+          "name": "qbank:mosca_x_years",
+          "value": "10"
+        },
+        {
+          "name": "qbank:mosca_y_years",
+          "value": "3"
+        },
+        {
+          "name": "qbank:mosca_z_years",
+          "value": "10"
+        },
+        {
+          "name": "qbank:priority",
+          "value": "alta"
+        },
+        {
+          "name": "qbank:role",
+          "value": "kms-dek-wrapping"
+        },
+        {
+          "name": "qbank:service",
+          "value": "kms,pagos-a,pagos-b,compensacion"
+        },
+        {
+          "name": "qbank:target_algorithm",
+          "value": "ML-KEM-768 + HKDF-SHA256"
+        },
+        {
+          "name": "qbank:wave",
+          "value": "oleada-4"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "qbank-kms-hash-sha256",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 2,
+          "parameterSetIdentifier": "256",
+          "primitive": "hash"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "name": "SHA-256 (resumen y derivaci\u00f3n en firmas, OAEP y HKDF)",
+      "properties": [
+        {
+          "name": "qbank:europol_rationale",
+          "value": "Funci\u00f3n hash est\u00e1ndar conservada (SHA-512 adicional en CMS ML-DSA-65)."
+        },
+        {
+          "name": "qbank:location",
+          "value": "servicios/{kms,identidad,pagos,compensacion}/app.py"
+        },
+        {
+          "name": "qbank:priority",
+          "value": "baja"
+        },
+        {
+          "name": "qbank:role",
+          "value": "hash-digest"
+        },
+        {
+          "name": "qbank:service",
+          "value": "kms,identidad,pagos-a,pagos-b,compensacion"
+        },
+        {
+          "name": "qbank:wave",
+          "value": "conservado"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "qbank-ext-tls-protocol",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "cipherSuites": [
+            {
+              "algorithms": [
+                "qbank-tls-aead-aes256gcm"
+              ],
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "qbank-ext-tls-cert-rsa2048",
+            "qbank-ext-tls-x25519",
+            "qbank-tls-aead-aes256gcm"
+          ],
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "name": "TLS 1.3 (canal externo de pasarelas)",
+      "properties": [
+        {
+          "name": "qbank:europol_rationale",
+          "value": "TLS 1.3 se mantiene como protocolo; se migra su grupo de intercambio de claves."
+        },
+        {
+          "name": "qbank:location",
+          "value": "infra/pasarelas/entrypoint_pasarela.sh (:8443)"
+        },
+        {
+          "name": "qbank:priority",
+          "value": "baja"
+        },
+        {
+          "name": "qbank:role",
+          "value": "tls-external-protocol"
+        },
+        {
+          "name": "qbank:service",
+          "value": "pasarela-a,pasarela-b"
+        },
+        {
+          "name": "qbank:wave",
+          "value": "oleada-1"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "qbank-int-mtls-protocol",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "cipherSuites": [
+            {
+              "algorithms": [
+                "qbank-tls-aead-aes256gcm"
+              ],
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ],
+          "cryptoRefArray": [
+            "qbank-int-pki-cert-rsa2048",
+            "qbank-int-pki-rsa2048",
+            "qbank-int-tls-x25519",
+            "qbank-tls-aead-aes256gcm"
+          ],
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "name": "TLS 1.3 mTLS (malla interna de sidecars)",
+      "properties": [
+        {
+          "name": "qbank:europol_rationale",
+          "value": "Protocolo TLS 1.3 se conserva; se migran intercambio y certificados."
+        },
+        {
+          "name": "qbank:location",
+          "value": "infra/servicios/entrypoint_sidecar.sh (:9443)"
+        },
+        {
+          "name": "qbank:priority",
+          "value": "baja"
+        },
+        {
+          "name": "qbank:role",
+          "value": "tls-internal-protocol"
+        },
+        {
+          "name": "qbank:service",
+          "value": "pasarela-a,pasarela-b,identidad,pagos-a,pagos-b,compensacion,kms"
+        },
+        {
+          "name": "qbank:wave",
+          "value": "oleada-1,oleada-2"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "qbank-ext-tls-x25519",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "keyderive",
+            "keygen"
+          ],
+          "curve": "Curve25519",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "256",
+          "primitive": "key-agree"
+        },
+        "assetType": "algorithm",
+        "oid": "1.3.101.110"
+      },
+      "name": "X25519 (TLS externo)",
+      "properties": [
+        {
+          "name": "qbank:europol_rationale",
+          "value": "Riesgo HNDL inmediato sobre tr\u00e1fico bancario externo."
+        },
+        {
+          "name": "qbank:location",
+          "value": "infra/pasarelas/entrypoint_pasarela.sh (:8443)"
+        },
+        {
+          "name": "qbank:mosca_urgent",
+          "value": "true"
+        },
+        {
+          "name": "qbank:mosca_x_years",
+          "value": "10"
+        },
+        {
+          "name": "qbank:mosca_y_years",
+          "value": "2"
+        },
+        {
+          "name": "qbank:mosca_z_years",
+          "value": "10"
+        },
+        {
+          "name": "qbank:priority",
+          "value": "alta"
+        },
+        {
+          "name": "qbank:role",
+          "value": "tls-external-kex"
+        },
+        {
+          "name": "qbank:service",
+          "value": "pasarela-a,pasarela-b"
+        },
+        {
+          "name": "qbank:target_algorithm",
+          "value": "X25519MLKEM768 (fallback X25519 solo heredado)"
+        },
+        {
+          "name": "qbank:wave",
+          "value": "oleada-1"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "qbank-int-tls-x25519",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "keyderive",
+            "keygen"
+          ],
+          "curve": "Curve25519",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "256",
+          "primitive": "key-agree"
+        },
+        "assetType": "algorithm",
+        "oid": "1.3.101.110"
+      },
+      "name": "X25519 (mTLS interno entre servicios)",
+      "properties": [
+        {
+          "name": "qbank:europol_rationale",
+          "value": "Riesgo HNDL sobre \u00f3rdenes interbancarias, PII y llamadas KMS en red interna."
+        },
+        {
+          "name": "qbank:location",
+          "value": "infra/servicios/entrypoint_sidecar.sh (:9443)"
+        },
+        {
+          "name": "qbank:mosca_urgent",
+          "value": "true"
+        },
+        {
+          "name": "qbank:mosca_x_years",
+          "value": "10"
+        },
+        {
+          "name": "qbank:mosca_y_years",
+          "value": "2"
+        },
+        {
+          "name": "qbank:mosca_z_years",
+          "value": "10"
+        },
+        {
+          "name": "qbank:priority",
+          "value": "alta"
+        },
+        {
+          "name": "qbank:role",
+          "value": "tls-internal-kex"
+        },
+        {
+          "name": "qbank:service",
+          "value": "pasarela-a,pasarela-b,identidad,pagos-a,pagos-b,compensacion,kms"
+        },
+        {
+          "name": "qbank:target_algorithm",
+          "value": "X25519MLKEM768"
+        },
+        {
+          "name": "qbank:wave",
+          "value": "oleada-1"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "qbank-legacy-client-tls-x25519",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "curve": "Curve25519",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "256",
+          "primitive": "key-agree"
+        },
+        "assetType": "algorithm",
+        "oid": "1.3.101.110"
+      },
+      "name": "X25519 / OpenSSL 3.0.22 (cliente heredado cl\u00e1sico)",
+      "properties": [
+        {
+          "name": "qbank:exception_reason",
+          "value": "Ruta cl\u00e1sica mantenida deliberadamente para validar continuidad de clientes no migrados (OE3)."
+        },
+        {
+          "name": "qbank:location",
+          "value": "clientes/heredado/cliente_heredado.py"
+        },
+        {
+          "name": "qbank:priority",
+          "value": "excepcion"
+        },
+        {
+          "name": "qbank:role",
+          "value": "legacy-client-tls-kex"
+        },
+        {
+          "name": "qbank:service",
+          "value": "cliente-heredado"
+        },
+        {
+          "name": "qbank:wave",
+          "value": "excepcion"
+        }
+      ],
+      "type": "cryptographic-asset"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "qbank-cms-rsa2048"
+      ],
+      "ref": "qbank-cms-cert-rsa2048"
+    },
+    {
+      "ref": "qbank-cms-rsa2048"
+    },
+    {
+      "ref": "qbank-ext-tls-cert-rsa2048"
+    },
+    {
+      "dependsOn": [
+        "qbank-ext-tls-cert-rsa2048",
+        "qbank-ext-tls-x25519",
+        "qbank-tls-aead-aes256gcm"
+      ],
+      "ref": "qbank-ext-tls-protocol"
+    },
+    {
+      "ref": "qbank-ext-tls-x25519"
+    },
+    {
+      "ref": "qbank-fineract-db-connection"
+    },
+    {
+      "ref": "qbank-fineract-internal-crypto"
+    },
+    {
+      "dependsOn": [
+        "qbank-int-pki-cert-rsa2048",
+        "qbank-int-pki-rsa2048",
+        "qbank-int-tls-x25519",
+        "qbank-tls-aead-aes256gcm"
+      ],
+      "ref": "qbank-int-mtls-protocol"
+    },
+    {
+      "dependsOn": [
+        "qbank-int-pki-rsa2048"
+      ],
+      "ref": "qbank-int-pki-cert-rsa2048"
+    },
+    {
+      "ref": "qbank-int-pki-rsa2048"
+    },
+    {
+      "ref": "qbank-int-tls-x25519"
+    },
+    {
+      "ref": "qbank-jws-es256"
+    },
+    {
+      "ref": "qbank-kms-dek-aes256gcm"
+    },
+    {
+      "ref": "qbank-kms-hash-sha256"
+    },
+    {
+      "dependsOn": [
+        "qbank-kms-dek-aes256gcm",
+        "qbank-kms-hash-sha256"
+      ],
+      "ref": "qbank-kms-kek-rsa2048"
+    },
+    {
+      "ref": "qbank-legacy-client-tls-x25519"
+    },
+    {
+      "ref": "qbank-pacs008-es256"
+    },
+    {
+      "dependsOn": [
+        "qbank-cms-cert-rsa2048",
+        "qbank-cms-rsa2048",
+        "qbank-ext-tls-cert-rsa2048",
+        "qbank-ext-tls-protocol",
+        "qbank-ext-tls-x25519",
+        "qbank-fineract-db-connection",
+        "qbank-fineract-internal-crypto",
+        "qbank-int-mtls-protocol",
+        "qbank-int-pki-cert-rsa2048",
+        "qbank-int-pki-rsa2048",
+        "qbank-int-tls-x25519",
+        "qbank-jws-es256",
+        "qbank-kms-dek-aes256gcm",
+        "qbank-kms-hash-sha256",
+        "qbank-kms-kek-rsa2048",
+        "qbank-legacy-client-tls-x25519",
+        "qbank-pacs008-es256",
+        "qbank-tls-aead-aes256gcm"
+      ],
+      "ref": "qbank-system"
+    },
+    {
+      "ref": "qbank-tls-aead-aes256gcm"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "qbank-system",
+      "description": "Inventario manual de referencia (Nivel 1) de la l\u00ednea base cl\u00e1sica de QBank.",
+      "name": "qbank-linea-base-clasica",
+      "type": "application",
+      "version": "0.1.0"
+    },
+    "timestamp": "2026-12-04T17:23:56.660618+00:00"
+  },
+  "serialNumber": "urn:uuid:1a9b8d2e-61c8-4213-84fd-09ad0b14f8cb",
+  "version": 1,
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6"
+}
