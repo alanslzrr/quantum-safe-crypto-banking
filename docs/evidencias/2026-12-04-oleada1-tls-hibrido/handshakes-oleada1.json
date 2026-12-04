@@ -1,0 +1,53 @@
+{
+  "session_resumption": "disabled (SSL_SESS_CACHE_OFF | SSL_OP_NO_TICKET)",
+  "external_tls": {
+    "target": "pasarela-a:8443",
+    "mtls": false,
+    "groups_requested": "X25519MLKEM768",
+    "negotiated": {
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "negotiated_group": "X25519MLKEM768",
+      "peer_signature_type": "rsa_pss_rsae_sha256",
+      "verify_return_code": "0 (ok)"
+    },
+    "warmup_discarded": 50,
+    "count_planned": 1000,
+    "completed": 1000,
+    "errors": 0,
+    "elapsed_seconds": 0.729,
+    "handshakes_per_second": 1372.6,
+    "latency_ms": {
+      "median": 0.694,
+      "p95": 0.871,
+      "mean": 0.717,
+      "min": 0.645,
+      "max": 1.261
+    }
+  },
+  "internal_mtls": {
+    "target": "pagos-a:9443",
+    "mtls": true,
+    "groups_requested": "X25519MLKEM768",
+    "negotiated": {
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "negotiated_group": "X25519MLKEM768",
+      "peer_signature_type": "rsa_pss_rsae_sha256",
+      "verify_return_code": "0 (ok)"
+    },
+    "warmup_discarded": 50,
+    "count_planned": 1000,
+    "completed": 1000,
+    "errors": 0,
+    "elapsed_seconds": 1.119,
+    "handshakes_per_second": 893.85,
+    "latency_ms": {
+      "median": 1.079,
+      "p95": 1.266,
+      "mean": 1.106,
+      "min": 1.019,
+      "max": 1.564
+    }
+  }
+}
