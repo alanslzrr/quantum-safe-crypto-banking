@@ -1,0 +1,197 @@
+{
+  "versions": {
+    "openssl_version": "OpenSSL 3.6.5 29 Sep 2026 (Library: OpenSSL 3.6.5 29 Sep 2026)",
+    "nginx_version": "nginx version: nginx/1.30.8",
+    "nginx_built_with": "built with OpenSSL 3.6.5 29 Sep 2026",
+    "nginx_linked_ssl_libs": [
+      "libssl.so.3 => /opt/openssl/lib/libssl.so.3 (0x0000ffffb8cf0000)",
+      "libcrypto.so.3 => /opt/openssl/lib/libcrypto.so.3 (0x0000ffffb8720000)"
+    ],
+    "python_version": "3.12.16",
+    "python_stdlib_ssl_openssl": "OpenSSL 3.0.22 25 Aug 2026",
+    "pyca_cryptography_version": "51.0.1",
+    "arch": "aarch64",
+    "default_pqc_tls_groups": [
+      "x25519",
+      "MLKEM512",
+      "MLKEM768",
+      "MLKEM1024",
+      "SecP256r1MLKEM768",
+      "X25519MLKEM768",
+      "SecP384r1MLKEM1024"
+    ],
+    "oqs_hqc_tls_groups": [
+      "hqc1",
+      "p256_hqc1",
+      "x25519_hqc1",
+      "hqc3",
+      "p384_hqc3",
+      "x448_hqc3",
+      "hqc5",
+      "p521_hqc5"
+    ],
+    "oqs_provider_active": true
+  },
+  "tests": {
+    "tls_hybrid_and_legacy": {
+      "status": "OK",
+      "rsa2048_cert_der_bytes": 855,
+      "modern_client": {
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "negotiated_group": "X25519MLKEM768",
+        "server_temp_key": null,
+        "peer_signature_type": "rsa_pss_rsae_sha256",
+        "verify_return_code": "0 (ok)",
+        "http_200": true
+      },
+      "legacy_client": {
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "negotiated_group": "X25519",
+        "server_temp_key": null,
+        "peer_signature_type": "rsa_pss_rsae_sha256",
+        "verify_return_code": "0 (ok)",
+        "http_200": true
+      }
+    },
+    "pki_and_mtls_mldsa65": {
+      "status": "OK",
+      "pki_verify_server": "/tmp/qbank-preval-muttxpr2/mldsa65_srv.crt: OK",
+      "pki_verify_client": "/tmp/qbank-preval-muttxpr2/mldsa65_cli.crt: OK",
+      "mldsa65_cert_der_bytes": 5584,
+      "direct_mtls": {
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "negotiated_group": "X25519MLKEM768",
+        "server_temp_key": null,
+        "peer_signature_type": "mldsa65",
+        "verify_return_code": "0 (ok)",
+        "http_200": true
+      },
+      "untrusted_client_rejected": true,
+      "sidecar_to_sidecar_mtls": {
+        "http_status": 200,
+        "body": "mtls-mldsa65-ok",
+        "peer_dn_seen_by_ingress": "CN=pagos-a.qbank.local",
+        "tls_curve_seen_by_ingress": "X25519MLKEM768"
+      },
+      "python_stdlib_ssl_direct_mldsa": {
+        "openssl_version": "OpenSSL 3.0.22 25 Aug 2026",
+        "supported": false,
+        "error": "SSLError: [SSL: EE_KEY_TOO_SMALL] ee key too small (_ssl.c:3916)"
+      }
+    },
+    "cms_mldsa65": {
+      "status": "OK",
+      "mldsa65_cms_der_bytes": 9440,
+      "rsa2048_cms_der_bytes": 1635,
+      "verify_chain_ok": true,
+      "verify_noverify_ok": true,
+      "tamper_rejected": true
+    },
+    "jws_rfc9964_mldsa65": {
+      "status": "OK",
+      "rfc": "RFC 9964 (JWS ML-DSA-65 / JWK kty=AKP)",
+      "mldsa65_public_key_bytes": 1952,
+      "mldsa65_signature_bytes": 3309,
+      "jws_compact_bytes": 4685,
+      "rsa2048_signature_bytes": 256,
+      "ecdsa_p256_der_signature_bytes": 70,
+      "ratio_mldsa65_vs_rsa2048": 12.93,
+      "tamper_rejected": true
+    },
+    "kms_envelope_mlkem": {
+      "status": "OK",
+      "x25519_public_key_bytes": 32,
+      "ratio_mlkem768_vs_x25519": 37.0,
+      "mlkem768": {
+        "status": "OK",
+        "algorithm": "ML-KEM-768",
+        "encapsulate_return_order": "(shared_key, ciphertext)",
+        "public_key_bytes": 1184,
+        "ciphertext_bytes": 1088,
+        "shared_secret_bytes": 32,
+        "dek_roundtrip_ok": true,
+        "payload_roundtrip_ok": true
+      },
+      "mlkem1024": {
+        "status": "OK",
+        "algorithm": "ML-KEM-1024",
+        "encapsulate_return_order": "(shared_key, ciphertext)",
+        "public_key_bytes": 1568,
+        "ciphertext_bytes": 1568,
+        "shared_secret_bytes": 32,
+        "dek_roundtrip_ok": true,
+        "payload_roundtrip_ok": true
+      }
+    },
+    "oe5_mlkem1024_tls": {
+      "status": "OK",
+      "hybrid_group_test": {
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "negotiated_group": "SecP384r1MLKEM1024",
+        "server_temp_key": null,
+        "peer_signature_type": "mldsa65",
+        "verify_return_code": "0 (ok)",
+        "http_200": true
+      },
+      "pure_group_test": {
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "negotiated_group": "MLKEM1024",
+        "server_temp_key": null,
+        "peer_signature_type": "mldsa65",
+        "verify_return_code": "0 (ok)",
+        "http_200": true
+      }
+    },
+    "oe5_slhdsa_pki_mtls_cms": {
+      "status": "OK",
+      "algorithm": "SLH-DSA-SHA2-128f",
+      "slhdsa_leaf_cert_der_bytes": 17442,
+      "slhdsa_ca_mldsa_leaf_cert_der_bytes": 19366,
+      "cms_der_bytes": 34974,
+      "pki_x509_verify_ok": true,
+      "cms_rfc9814_verify_ok": true,
+      "tls13_slhdsa_leaf_supported": false,
+      "tls13_slhdsa_leaf_error": "nginx: [emerg] SSL_CTX_use_certificate(\"/tmp/qbank-preval-muttxpr2/slhdsa128f_srv.crt\") failed (SSL: error:0A0000F7:SSL routines::unknown certificate type)\nnginx: configuration file /tmp/qbank-preval-muttxpr2/nginx_oe5_slhdsa_leaf.conf test failed",
+      "mtls_slhdsa_ca_with_mldsa65_leaves": {
+        "chain_verify": "/tmp/qbank-preval-muttxpr2/slhca_mldsa_srv.crt: OK\n/tmp/qbank-preval-muttxpr2/slhca_mldsa_cli.crt: OK",
+        "handshake": {
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "X25519MLKEM768",
+          "server_temp_key": null,
+          "peer_signature_type": "mldsa65",
+          "verify_return_code": "0 (ok)",
+          "http_200": true
+        }
+      }
+    },
+    "oe5_hqc_tls_oqsprovider": {
+      "status": "OK",
+      "provider_config": "/opt/openssl/ssl/openssl-oqs.cnf",
+      "hybrid_group_test": {
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "negotiated_group": "x25519_hqc1",
+        "server_temp_key": null,
+        "peer_signature_type": "mldsa65",
+        "verify_return_code": "0 (ok)",
+        "http_200": true
+      },
+      "pure_group_test": {
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "negotiated_group": "hqc1",
+        "server_temp_key": null,
+        "peer_signature_type": "mldsa65",
+        "verify_return_code": "0 (ok)",
+        "http_200": true
+      }
+    }
+  },
+  "overall_status": "OK"
+}
