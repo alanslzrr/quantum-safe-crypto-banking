@@ -2,7 +2,7 @@
 
 [Seguimiento de esta fase · issue #3](https://github.com/alanslzrr/quantum-safe-crypto-banking/issues/3)
 
-**Estado previsto · 4–7 de diciembre · OE1 y OE4.** A partir de la prevalidación desplegaremos Apache Fineract desde su imagen oficial con dos entidades y datos de prueba diferenciados. Integraremos las pasarelas, identidad, pagos ISO 20022, compensación, PKI, KMS y cliente heredado en Docker Compose. Asignaremos explícitamente la criptografía clásica de partida —X25519 en el intercambio TLS, RSA-2048 en certificados de la PKI interna, lotes CMS y envoltura de claves en el KMS, y ECDSA P-256 en tokens JWS y órdenes `pacs.008`— de modo que la comparación de tamaños de OE4 parta de artefactos reales de la línea base.
+**Estado actual · completada el 4 de diciembre de 2026** (previsto 4–7 de diciembre · OE1 y OE4). Hemos desplegado Apache Fineract (`1.12.1`) desde su imagen oficial con dos entidades (`entidad_a` y `entidad_b`), integrado las pasarelas, identidad, pagos ISO 20022, compensación, PKI, KMS y cliente heredado en Docker Compose, verificado los cinco flujos (100 %) y fijado la medición clásica de referencia. [Evidencia de línea base](../evidencias/2026-12-04-linea-base/README.md)
 
 ## Operaciones de referencia
 
