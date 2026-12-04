@@ -1,0 +1,25 @@
+name: Propuesta de trabajo
+description: Acordamos el alcance de una contribución y cómo comprobaremos su resultado.
+body:
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo y alcance
+      description: ¿Qué problema queremos resolver y qué parte de QBank afecta?
+    validations:
+      required: true
+  - type: input
+    id: fase
+    attributes:
+      label: Fase, objetivo académico o issue de referencia
+      placeholder: "Oleada 1 · OE3 · #5"
+  - type: textarea
+    id: aceptacion
+    attributes:
+      label: Criterios de aceptación
+      description: ¿Qué deberíamos observar para dar el trabajo por terminado?
+  - type: textarea
+    id: dependencias
+    attributes:
+      label: Dependencias y referencias
+      description: Enlazamos las decisiones, fuentes o entregas previas que condicionan este trabajo.
