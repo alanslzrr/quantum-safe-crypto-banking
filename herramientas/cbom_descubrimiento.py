@@ -532,9 +532,9 @@ def main() -> int:
                 "Z": "Tiempo estimado hasta la llegada de un ordenador cuántico criptográficamente relevante (CRQC, en años).",
             },
             "scenarios_Z": {
-                "Z=5": "Escenario acelerado (2031; referencias: aceleración industrial Cloudflare Project Quantum Leap 2027, aviso inmediato NSA 2026 y plazo UE alto riesgo 2030).",
-                "Z=10": "Escenario de referencia (2036; referencia: NIST IR 8547, desaprobación tras 2030 y exclusión tras 2035).",
-                "Z=15": "Escenario conservador (2041; horizonte tardío si la corrección de errores cuánticos se retrasa).",
+                "Z=5": "Escenario acelerado (2031; referencias de aceleración industrial y plazos tempranos: Cloudflare Project Quantum Leap 2027, aviso inmediato NSA 2026 y plazo UE alto riesgo 2030).",
+                "Z=10": "Escenario alineado con el calendario regulatorio de NIST IR 8547 (desaprobación tras 2030 y exclusión tras 2035) y con la franja de 10 años estimada por expertos en el Quantum Threat Timeline Report (Mosca y Piani, Global Risk Institute, 2024).",
+                "Z=15": "Escenario conservador (2041; franja de 15 años donde la mayoría de expertos del Quantum Threat Timeline Report del Global Risk Institute considera probable un CRQC).",
             },
             "by_asset": mosca_sensitivity,
         },
