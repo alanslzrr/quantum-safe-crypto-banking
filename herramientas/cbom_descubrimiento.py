@@ -355,31 +355,44 @@ def main() -> int:
         ],
     }
 
-    # Falsos positivos reales de cada capa (documentados con transparencia para OE2)
-    # 1. En código AST: 4 primitivas PQC dormantes (ML-KEM-768, ML-KEM-1024, ML-DSA-65 en identidad/pagos)
-    #    que existen en el código por cripto-agilidad pero NO están activas en la línea base clásica.
-    # 2. En CBOMkit-theia (/pki): 2 certificados CMS PQC pregenerados (ML-DSA-65 y SLH-DSA) todavía inactivos
-    #    en la línea base clásica (y certificados CA raíz del SO base en imágenes de contenedor).
-    # 3. En pqaudit: 2 cipher suites TLS 1.3 soportadas por nginx pero no negociadas (AES-128-GCM, ChaCha20).
-    false_positives = {
-        "codigo-ast_sin_filtro_runtime": [
+    # Separar explícitamente:
+    # - Activos latentes: primitivas PQC reales presentes en código/disco por cripto-agilidad
+    #   pero inactivas en la línea base clásica (amplían la superficie de inventario).
+    # - Falsos positivos puros: cipher suites TLS 1.3 soportadas por nginx pero no negociadas.
+    latent_assets = {
+        "codigo_ast_pqc_latente": [
             d["label"] for d in ast_scan["detections"] if d["dormant_in_classical_baseline"]
         ],
-        "cbomkit-theia_pki_sin_filtro_runtime": [
-            s for s in pki_certs if ("ML-DSA" in s or "SLH-DSA" in s)
-        ],
-        "pqaudit_sin_filtro_negociacion": [
-            c["name"]
-            for c in pqaudit_cbom.get("components", [])
-            if c.get("name") in ("TLS_AES_128_GCM_SHA256", "TLS_CHACHA20_POLY1305_SHA256")
+        "pki_cms_pqc_pregenerados_no_parseados_por_theia": [
+            "compensacion-ml-dsa-65.crt / ca-ml-dsa-65.crt (error x.509 unknown algorithm en theia v1.1.2)",
+            "compensacion-slh-dsa-sha2-128f.crt / ca-slh-dsa-sha2-128f.crt (error x.509 unknown algorithm en theia v1.1.2)",
         ],
     }
+    unnegotiated_suites_fp = [
+        c["name"]
+        for c in pqaudit_cbom.get("components", [])
+        if c.get("name") in ("TLS_AES_128_GCM_SHA256", "TLS_CHACHA20_POLY1305_SHA256")
+    ]
+    false_positives = {
+        "codigo_ast_latentes_si_se_cuentan_como_fp": latent_assets["codigo_ast_pqc_latente"],
+        "pqaudit_suites_no_negociadas": unnegotiated_suites_fp,
+    }
 
-    # Calcular métricas por capa y consolidadas (brutas vs correlacionadas con perfil activo)
-    def layer_eval(layer_name: str, fp_count: int) -> dict[str, Any]:
-        tp = sum(1 for ref, dets in detectors_by_ref.items() if layer_name in dets)
+    # Calcular métricas por herramienta (terceros vs scripts propios) y por prioridad alta
+    high_refs = {
+        c["bom-ref"]
+        for c in manual_components
+        if any(p["name"] == "qbank:priority" and p["value"] == "alta" for p in c.get("properties", []))
+    }
+
+    def layer_eval(predicate, fp_count: int) -> dict[str, Any]:
+        tp = sum(1 for ref, dets in detectors_by_ref.items() if predicate(ref, dets))
         fn = len(manual_components) - tp
-        return _metrics(tp, fp_count, fn)
+        tp_h = sum(1 for ref, dets in detectors_by_ref.items() if ref in high_refs and predicate(ref, dets))
+        m = _metrics(tp, fp_count, fn)
+        m["high_priority_detected"] = f"{tp_h}/{len(high_refs)}"
+        m["high_priority_recall_pct"] = round(100.0 * tp_h / len(high_refs), 2) if high_refs else 0.0
+        return m
 
     rows = []
     tp_all = 0
@@ -408,51 +421,90 @@ def main() -> int:
                 "service": props.get("qbank:service"),
                 "priority": prio,
                 "wave": props.get("qbank:wave"),
-                "mosca_urgent": props.get("qbank:mosca_urgent"),
+                "mosca_x_years": props.get("qbank:mosca_x_years"),
+                "mosca_y_years": props.get("qbank:mosca_y_years"),
                 "detected": detected,
                 "detected_by": dets,
             }
         )
 
-    # En la unión sin correlación runtime: los 4 PQC dormantes de AST + 2 CA CMS dormantes en /pki + 2 suites no negociadas = 8 FP.
-    # Al correlacionar con configuración/tráfico activo (descartando algoritmos inactivos o no negociados): 2 FP residuales (CA CMS PQC presentes en /pki).
-    raw_fp_union = (
-        len(false_positives["codigo-ast_sin_filtro_runtime"])
-        + len(false_positives["cbomkit-theia_pki_sin_filtro_runtime"])
-        + len(false_positives["pqaudit_sin_filtro_negociacion"])
-    )
-    correlated_fp_union = len(false_positives["cbomkit-theia_pki_sin_filtro_runtime"])
+    # Sensibilidad de Mosca (X + Y > Z) para Z = 5, 10 y 15 años
+    mosca_sensitivity = []
+    for r in rows:
+        if r["mosca_x_years"] is not None and r["mosca_y_years"] is not None:
+            x = int(r["mosca_x_years"])
+            y = int(r["mosca_y_years"])
+            def _mosca_status(total: int, z: int) -> str:
+                if total > z:
+                    return "urgente"
+                if total == z:
+                    return "limite"
+                return "no_urgente"
+
+            mosca_sensitivity.append(
+                {
+                    "bom_ref": r["bom_ref"],
+                    "name": r["name"],
+                    "X_years": x,
+                    "Y_years": y,
+                    "X_plus_Y": x + y,
+                    "urgent_Z5": (x + y) > 5,
+                    "status_Z5": _mosca_status(x + y, 5),
+                    "urgent_Z10": (x + y) > 10,
+                    "status_Z10": _mosca_status(x + y, 10),
+                    "urgent_Z15": (x + y) > 15,
+                    "status_Z15": _mosca_status(x + y, 15),
+                }
+            )
+
+    strict_fp_union = len(latent_assets["codigo_ast_pqc_latente"]) + len(unnegotiated_suites_fp)
+    non_latent_fp_union = len(unnegotiated_suites_fp)
 
     cotejo = {
         "reference_manual_total": len(manual_components),
         "reference_high_priority_total": tp_high + fn_high,
         "by_layer": {
-            "cbomkit_theia_solo": layer_eval("cbomkit-theia", len(false_positives["cbomkit-theia_pki_sin_filtro_runtime"])),
-            "pqaudit_solo": layer_eval("pqaudit", len(false_positives["pqaudit_sin_filtro_negociacion"])),
-            "codigo_ast_solo": layer_eval("codigo-ast", len(false_positives["codigo-ast_sin_filtro_runtime"])),
-            "config_y_trafico_solo": _metrics(
-                sum(
-                    1
-                    for dets in detectors_by_ref.values()
-                    if any(d in dets for d in ("docker-config", "tls-traffic", "api-runtime"))
-                ),
-                0,
-                len(manual_components)
-                - sum(
-                    1
-                    for dets in detectors_by_ref.values()
-                    if any(d in dets for d in ("docker-config", "tls-traffic", "api-runtime"))
-                ),
+            "third_party_cbomkit_theia": layer_eval(lambda _, d: "cbomkit-theia" in d, 0),
+            "third_party_pqaudit": layer_eval(lambda _, d: "pqaudit" in d, len(unnegotiated_suites_fp)),
+            "third_party_union": layer_eval(
+                lambda _, d: any(x in d for x in ("cbomkit-theia", "pqaudit")),
+                len(unnegotiated_suites_fp),
+            ),
+            "custom_codigo_ast": layer_eval(
+                lambda _, d: "codigo-ast" in d, len(latent_assets["codigo_ast_pqc_latente"])
+            ),
+            "custom_config_y_trafico": layer_eval(
+                lambda _, d: any(x in d for x in ("docker-config", "tls-traffic", "api-runtime")), 0
+            ),
+            "custom_scripts_union": layer_eval(
+                lambda _, d: any(x in d for x in ("codigo-ast", "docker-config", "tls-traffic", "api-runtime")),
+                len(latent_assets["codigo_ast_pqc_latente"]),
             ),
         },
-        "consolidated_union_raw": _metrics(tp_all, raw_fp_union, fn_all),
-        "consolidated_union_runtime_correlated": _metrics(tp_all, correlated_fp_union, fn_all),
+        # Métrica principal: precisión bruta sin filtro circular
+        "primary_metric_raw_strict": _metrics(tp_all, strict_fp_union, fn_all),
+        # Métrica principal separando activos latentes (categoría propia, solo suites no negociadas como FP)
+        "primary_metric_separating_latent": {
+            **_metrics(tp_all, non_latent_fp_union, fn_all),
+            "latent_assets_count": len(latent_assets["codigo_ast_pqc_latente"]),
+        },
+        # Métrica secundaria (regla prefijada: filtrar suites no negociadas y marcar primitivas inactivas como latentes)
+        "secondary_metric_prefixed_runtime_filter": {
+            **_metrics(tp_all, 0, fn_all),
+            "prefixed_rule": "Descartar suites TLS anunciadas pero no negociadas en tráfico real y reclasificar las primitivas PQC inactivas en el perfil de ejecución como 'activos latentes'.",
+            "methodological_note": "Se reporta solo como indicador operativo secundario, no como métrica principal, para evitar circularidad con el conocimiento previo del perfil configurado.",
+        },
         "high_priority_recall": {
             "detected": tp_high,
             "total": tp_high + fn_high,
             "recall_pct": round(100.0 * tp_high / (tp_high + fn_high), 2) if (tp_high + fn_high) else 0.0,
         },
+        "latent_assets": latent_assets,
         "false_positives_detail": false_positives,
+        "post_migration_cbom_plan": {
+            "theia_pqc_limitation": "CBOMkit-theia v1.1.2 falla con 'x.509 certificate has unknown algorithm' ante certificados ML-DSA y SLH-DSA; tras las oleadas 2 y 3 dejará de detectar los certificados migrados.",
+            "mitigation_for_final_cbom": "El CBOM final tras Oleada 4 re-ejecutará CBOMkit-theia para documentar su caída como hallazgo empírico, incorporará un extractor basado en OpenSSL 3.6.5 ('openssl x509 -text') para acreditar los certificados ML-DSA/SLH-DSA y repetirá pqaudit tras cada oleada.",
+        },
         "asset_matching": rows,
         "theia_summary": theia_summary,
         "pqaudit_summary": {
@@ -473,16 +525,18 @@ def main() -> int:
         },
         "live_tls_probes": tls_probes,
         "docker_crypto_env": docker_env,
-        "mosca_assumptions": {
-            "Z_crqc_horizon_years": 10,
-            "Z_rationale": "Horizonte de referencia 2026–2035 alineado con NIST IR 8547 (exclusión tras 2035) y hoja de ruta UE (2030 alto riesgo).",
-            "Y_migration_years_range": "2–3 años en un banco real (transporte ~2 años; PKI, firmas persistentes y KMS ~3 años).",
-            "X_confidentiality_years": {
-                "tls_and_kms_banking_pii": 10,
-                "pacs008_and_cms_legal_retention": "7–10",
-                "pki_internal_ca_lifecycle": 5,
-                "jws_session_tokens": 0,
+        "mosca_sensitivity": {
+            "notation": {
+                "X": "Tiempo que los datos deben seguir protegidos (confidencialidad / validez probatoria, en años).",
+                "Y": "Tiempo necesario para completar la migración en un banco real (en años).",
+                "Z": "Tiempo estimado hasta la llegada de un ordenador cuántico criptográficamente relevante (CRQC, en años).",
             },
+            "scenarios_Z": {
+                "Z=5": "Escenario acelerado (2031; referencias: aceleración industrial Cloudflare Project Quantum Leap 2027, aviso inmediato NSA 2026 y plazo UE alto riesgo 2030).",
+                "Z=10": "Escenario de referencia (2036; referencia: NIST IR 8547, desaprobación tras 2030 y exclusión tras 2035).",
+                "Z=15": "Escenario conservador (2041; horizonte tardío si la corrección de errores cuánticos se retrasa).",
+            },
+            "by_asset": mosca_sensitivity,
         },
     }
 
@@ -517,6 +571,32 @@ def main() -> int:
             props.append({"name": "qbank:observed_in_runtime", "value": f"compensacion cms_sign_alg={live_apis['compensacion_health'].get('cms_sign_alg')}"})
         elif ref == "qbank-kms-kek-rsa2048":
             props.append({"name": "qbank:observed_in_runtime", "value": f"kms active_alg={live_apis['kms_keys'].get('active_alg')}"})
+        elif ref == "qbank-fineract-db-connection":
+            props.append({"name": "qbank:transport_security_note", "value": "Sin cifrado TLS (JDBC en claro); protección basada solo en aislamiento de red core_net."})
+
+    # Incluir en el CBOM consolidado los 4 activos PQC latentes con estado inactivo (amplían superficie por cripto-agilidad)
+    for idx, label in enumerate(latent_assets["codigo_ast_pqc_latente"], start=1):
+        is_kem = "ML-KEM" in label
+        param = "1024" if "1024" in label else ("768" if "768" in label else "65")
+        consolidated_bom["components"].append(
+            {
+                "bom-ref": f"qbank-latent-pqc-{idx}",
+                "name": label,
+                "type": "cryptographic-asset",
+                "cryptoProperties": {
+                    "assetType": "algorithm",
+                    "algorithmProperties": {
+                        "primitive": "kem" if is_kem else "signature",
+                        "parameterSetIdentifier": param,
+                        "nistQuantumSecurityLevel": 5 if param == "1024" else 3,
+                    },
+                },
+                "properties": [
+                    {"name": "qbank:state", "value": "latente"},
+                    {"name": "qbank:note", "value": "Presente en el código por cripto-agilidad pero inactivo en la línea base clásica."},
+                ],
+            }
+        )
 
     cbom_str = json.dumps(consolidated_bom, indent=2, ensure_ascii=False)
     validator = JsonStrictValidator(SchemaVersion.V1_6)
@@ -533,10 +613,11 @@ def main() -> int:
                 "status": "OK",
                 "cbom_schema": "CycloneDX 1.6 (strict)",
                 "high_priority_recall": cotejo["high_priority_recall"],
-                "consolidated_raw": cotejo["consolidated_union_raw"],
-                "consolidated_correlated": cotejo["consolidated_union_runtime_correlated"],
+                "primary_raw_strict": cotejo["primary_metric_raw_strict"],
+                "primary_separating_latent": cotejo["primary_metric_separating_latent"],
+                "secondary_prefixed_filter": cotejo["secondary_metric_prefixed_runtime_filter"],
                 "by_layer": cotejo["by_layer"],
-                "pqaudit_summary": cotejo["pqaudit_summary"],
+                "mosca_sensitivity": cotejo["mosca_sensitivity"]["by_asset"],
             },
             indent=2,
             ensure_ascii=False,
