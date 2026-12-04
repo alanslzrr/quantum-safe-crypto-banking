@@ -2,7 +2,7 @@
 
 [Seguimiento de esta fase · issue #2](https://github.com/alanslzrr/quantum-safe-crypto-banking/issues/2)
 
-**Estado previsto · 4–5 de diciembre.** Prepararemos el contenedor de referencia antes de construir QBank. Esta fase aporta las condiciones de partida para OE1, OE3 y OE5.
+**Estado actual · completada el 4 de diciembre de 2026** (previsto 4–5 de diciembre). Hemos construido y verificado el contenedor de referencia (`qbank-referencia:0.1`) y la demostración aislada de Shor (`qbank-shor:0.1`) antes de construir QBank. Esta fase aporta las condiciones de partida para OE1, OE3 y OE5. [Evidencia y matriz de capacidades](../evidencias/2026-12-04-prevalidacion/README.md)
 
 ## Capacidades que comprobaremos
 
