@@ -1,0 +1,291 @@
+{
+  "schema_version": "1.0",
+  "scanned_at": "2026-12-04T18:02:36.441931126+00:00",
+  "compliance_mode": "Nist",
+  "targets": [
+    {
+      "target": "pasarela-a:8443",
+      "port": 8443,
+      "score": {
+        "total": 80,
+        "key_exchange": {
+          "name": "key_exchange",
+          "points": 50,
+          "max_points": 50,
+          "notes": []
+        },
+        "tls_version": {
+          "name": "tls_version",
+          "points": 15,
+          "max_points": 15,
+          "notes": []
+        },
+        "cipher_suite": {
+          "name": "cipher_suite",
+          "points": 15,
+          "max_points": 15,
+          "notes": []
+        },
+        "cert_chain": {
+          "name": "cert_chain",
+          "points": 0,
+          "max_points": 15,
+          "notes": [
+            "classical leaf certificate signed with sha256WithRSAEncryption"
+          ]
+        },
+        "downgrade_posture": {
+          "name": "downgrade_posture",
+          "points": 0,
+          "max_points": 5,
+          "notes": []
+        }
+      },
+      "hndl": {
+        "rating": "Medium",
+        "exposure_window_years": 4.0,
+        "cert_expires_before_q_day": true,
+        "notes": []
+      },
+      "findings": [
+        {
+          "kind": "ClassicalFallbackAccepted",
+          "severity": "Warning"
+        },
+        {
+          "kind": {
+            "CertificateValidationFailed": {
+              "reason": "TLS handshake failed: invalid peer certificate: UnknownIssuer"
+            }
+          },
+          "severity": "Error"
+        },
+        {
+          "kind": {
+            "ClassicalCertificate": {
+              "position": "Leaf",
+              "key": {
+                "Rsa": {
+                  "bits": 2048
+                }
+              },
+              "deadline": 2035
+            }
+          },
+          "severity": "Warning"
+        }
+      ],
+      "cert_chain": {
+        "entries": [
+          {
+            "position": "Leaf",
+            "key": {
+              "Rsa": {
+                "bits": 2048
+              }
+            },
+            "expiry_year": 2027,
+            "not_after": "2027-01-03",
+            "subject": "O=QBank, CN=pasarela-a.qbank.local",
+            "algorithm": {
+              "Rsa": {
+                "min_bits": 2048
+              }
+            },
+            "signature_algorithm": "sha256WithRSAEncryption",
+            "self_signed": false,
+            "expired": false
+          }
+        ],
+        "findings": [
+          {
+            "kind": {
+              "ClassicalCertificate": {
+                "position": "Leaf",
+                "key": {
+                  "Rsa": {
+                    "bits": 2048
+                  }
+                },
+                "deadline": 2035
+              }
+            },
+            "severity": "Warning"
+          }
+        ]
+      },
+      "cipher_inventory": {
+        "tls13_suites": [
+          {
+            "id": 4865,
+            "name": "TLS_AES_128_GCM_SHA256"
+          },
+          {
+            "id": 4866,
+            "name": "TLS_AES_256_GCM_SHA384"
+          },
+          {
+            "id": 4867,
+            "name": "TLS_CHACHA20_POLY1305_SHA256"
+          }
+        ],
+        "tls12_suites": [],
+        "kyber_draft_accepted": false
+      },
+      "downgrade": "Rejected",
+      "error": null,
+      "negotiated_group": {
+        "code_point": 4588,
+        "name": "X25519MLKEM768",
+        "is_pqc": true
+      },
+      "negotiated_suite": {
+        "id": 4866,
+        "name": "TLS_AES_256_GCM_SHA384"
+      },
+      "classical_fallback": true
+    },
+    {
+      "target": "pasarela-b:8443",
+      "port": 8443,
+      "score": {
+        "total": 80,
+        "key_exchange": {
+          "name": "key_exchange",
+          "points": 50,
+          "max_points": 50,
+          "notes": []
+        },
+        "tls_version": {
+          "name": "tls_version",
+          "points": 15,
+          "max_points": 15,
+          "notes": []
+        },
+        "cipher_suite": {
+          "name": "cipher_suite",
+          "points": 15,
+          "max_points": 15,
+          "notes": []
+        },
+        "cert_chain": {
+          "name": "cert_chain",
+          "points": 0,
+          "max_points": 15,
+          "notes": [
+            "classical leaf certificate signed with sha256WithRSAEncryption"
+          ]
+        },
+        "downgrade_posture": {
+          "name": "downgrade_posture",
+          "points": 0,
+          "max_points": 5,
+          "notes": []
+        }
+      },
+      "hndl": {
+        "rating": "Medium",
+        "exposure_window_years": 4.0,
+        "cert_expires_before_q_day": true,
+        "notes": []
+      },
+      "findings": [
+        {
+          "kind": "ClassicalFallbackAccepted",
+          "severity": "Warning"
+        },
+        {
+          "kind": {
+            "CertificateValidationFailed": {
+              "reason": "TLS handshake failed: invalid peer certificate: UnknownIssuer"
+            }
+          },
+          "severity": "Error"
+        },
+        {
+          "kind": {
+            "ClassicalCertificate": {
+              "position": "Leaf",
+              "key": {
+                "Rsa": {
+                  "bits": 2048
+                }
+              },
+              "deadline": 2035
+            }
+          },
+          "severity": "Warning"
+        }
+      ],
+      "cert_chain": {
+        "entries": [
+          {
+            "position": "Leaf",
+            "key": {
+              "Rsa": {
+                "bits": 2048
+              }
+            },
+            "expiry_year": 2027,
+            "not_after": "2027-01-03",
+            "subject": "O=QBank, CN=pasarela-b.qbank.local",
+            "algorithm": {
+              "Rsa": {
+                "min_bits": 2048
+              }
+            },
+            "signature_algorithm": "sha256WithRSAEncryption",
+            "self_signed": false,
+            "expired": false
+          }
+        ],
+        "findings": [
+          {
+            "kind": {
+              "ClassicalCertificate": {
+                "position": "Leaf",
+                "key": {
+                  "Rsa": {
+                    "bits": 2048
+                  }
+                },
+                "deadline": 2035
+              }
+            },
+            "severity": "Warning"
+          }
+        ]
+      },
+      "cipher_inventory": {
+        "tls13_suites": [
+          {
+            "id": 4865,
+            "name": "TLS_AES_128_GCM_SHA256"
+          },
+          {
+            "id": 4866,
+            "name": "TLS_AES_256_GCM_SHA384"
+          },
+          {
+            "id": 4867,
+            "name": "TLS_CHACHA20_POLY1305_SHA256"
+          }
+        ],
+        "tls12_suites": [],
+        "kyber_draft_accepted": false
+      },
+      "downgrade": "Rejected",
+      "error": null,
+      "negotiated_group": {
+        "code_point": 4588,
+        "name": "X25519MLKEM768",
+        "is_pqc": true
+      },
+      "negotiated_suite": {
+        "id": 4866,
+        "name": "TLS_AES_256_GCM_SHA384"
+      },
+      "classical_fallback": true
+    }
+  ]
+}

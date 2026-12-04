@@ -80,7 +80,7 @@ services:
         condition: service_completed_successfully
     environment:
       SERVICE_NAME: kms
-      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519}
+      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519MLKEM768}
       KMS_ACTIVE_ALG: ${KMS_ACTIVE_ALG:-RSA-2048}
     volumes:
       - ./servicios/kms/app.py:/app/app.py:ro
@@ -98,7 +98,7 @@ services:
         condition: service_completed_successfully
     environment:
       SERVICE_NAME: identidad
-      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519}
+      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519MLKEM768}
       JWS_SIGN_ALG: ${JWS_SIGN_ALG:-ES256}
       JWS_VERIFY_ALGS: ${JWS_VERIFY_ALGS:-ES256}
     volumes:
@@ -119,7 +119,7 @@ services:
         condition: service_started
     environment:
       SERVICE_NAME: compensacion
-      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519}
+      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519MLKEM768}
       CMS_SIGN_ALG: ${CMS_SIGN_ALG:-RSA-2048}
     volumes:
       - ./servicios/compensacion/app.py:/app/app.py:ro
@@ -147,7 +147,7 @@ services:
       PEER_ENTITY_ID: entidad-b
       PEER_SERVICE: pagos-b
       FINERACT_TENANT_ID: entidad_a
-      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519}
+      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519MLKEM768}
       PACS_SIGN_ALG: ${PACS_SIGN_ALG:-ES256}
       PACS_VERIFY_ALGS: ${PACS_VERIFY_ALGS:-ES256,ML-DSA-65}
       JWS_VERIFY_ALGS: ${JWS_VERIFY_ALGS:-ES256,ML-DSA-65}
@@ -178,7 +178,7 @@ services:
       PEER_ENTITY_ID: entidad-a
       PEER_SERVICE: pagos-a
       FINERACT_TENANT_ID: entidad_b
-      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519}
+      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519MLKEM768}
       PACS_SIGN_ALG: ${PACS_SIGN_ALG:-ES256}
       PACS_VERIFY_ALGS: ${PACS_VERIFY_ALGS:-ES256,ML-DSA-65}
       JWS_VERIFY_ALGS: ${JWS_VERIFY_ALGS:-ES256,ML-DSA-65}
@@ -208,8 +208,8 @@ services:
     environment:
       GATEWAY_NAME: pasarela-a
       PAGOS_TARGET: pagos-a
-      TLS_EXTERNAL_GROUPS: ${TLS_EXTERNAL_GROUPS:-X25519}
-      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519}
+      TLS_EXTERNAL_GROUPS: ${TLS_EXTERNAL_GROUPS:-X25519MLKEM768:X25519}
+      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519MLKEM768}
     ports:
       - "8443:8443"
     volumes:
@@ -236,8 +236,8 @@ services:
     environment:
       GATEWAY_NAME: pasarela-b
       PAGOS_TARGET: pagos-b
-      TLS_EXTERNAL_GROUPS: ${TLS_EXTERNAL_GROUPS:-X25519}
-      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519}
+      TLS_EXTERNAL_GROUPS: ${TLS_EXTERNAL_GROUPS:-X25519MLKEM768:X25519}
+      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519MLKEM768}
     ports:
       - "8444:8443"
     volumes:
