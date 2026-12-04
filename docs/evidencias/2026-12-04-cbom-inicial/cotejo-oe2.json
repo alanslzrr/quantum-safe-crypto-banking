@@ -1,0 +1,707 @@
+{
+  "reference_manual_total": 18,
+  "reference_high_priority_total": 8,
+  "by_layer": {
+    "third_party_cbomkit_theia": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 14,
+      "precision": 1.0,
+      "precision_pct": 100.0,
+      "recall": 0.2222,
+      "recall_pct": 22.22,
+      "high_priority_detected": "3/8",
+      "high_priority_recall_pct": 37.5
+    },
+    "third_party_pqaudit": {
+      "tp": 4,
+      "fp": 2,
+      "fn": 14,
+      "precision": 0.6667,
+      "precision_pct": 66.67,
+      "recall": 0.2222,
+      "recall_pct": 22.22,
+      "high_priority_detected": "1/8",
+      "high_priority_recall_pct": 12.5
+    },
+    "third_party_union": {
+      "tp": 7,
+      "fp": 2,
+      "fn": 11,
+      "precision": 0.7778,
+      "precision_pct": 77.78,
+      "recall": 0.3889,
+      "recall_pct": 38.89,
+      "high_priority_detected": "4/8",
+      "high_priority_recall_pct": 50.0
+    },
+    "custom_codigo_ast": {
+      "tp": 7,
+      "fp": 4,
+      "fn": 11,
+      "precision": 0.6364,
+      "precision_pct": 63.64,
+      "recall": 0.3889,
+      "recall_pct": 38.89,
+      "high_priority_detected": "3/8",
+      "high_priority_recall_pct": 37.5
+    },
+    "custom_config_y_trafico": {
+      "tp": 13,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "precision_pct": 100.0,
+      "recall": 0.7222,
+      "recall_pct": 72.22,
+      "high_priority_detected": "7/8",
+      "high_priority_recall_pct": 87.5
+    },
+    "custom_scripts_union": {
+      "tp": 16,
+      "fp": 4,
+      "fn": 2,
+      "precision": 0.8,
+      "precision_pct": 80.0,
+      "recall": 0.8889,
+      "recall_pct": 88.89,
+      "high_priority_detected": "7/8",
+      "high_priority_recall_pct": 87.5
+    }
+  },
+  "primary_metric_raw_strict": {
+    "tp": 17,
+    "fp": 6,
+    "fn": 1,
+    "precision": 0.7391,
+    "precision_pct": 73.91,
+    "recall": 0.9444,
+    "recall_pct": 94.44
+  },
+  "primary_metric_separating_latent": {
+    "tp": 17,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.8947,
+    "precision_pct": 89.47,
+    "recall": 0.9444,
+    "recall_pct": 94.44,
+    "latent_assets_count": 4
+  },
+  "secondary_metric_prefixed_runtime_filter": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "precision_pct": 100.0,
+    "recall": 0.9444,
+    "recall_pct": 94.44,
+    "prefixed_rule": "Descartar suites TLS anunciadas pero no negociadas en tráfico real y reclasificar las primitivas PQC inactivas en el perfil de ejecución como 'activos latentes'.",
+    "methodological_note": "Se reporta solo como indicador operativo secundario, no como métrica principal, para evitar circularidad con el conocimiento previo del perfil configurado."
+  },
+  "high_priority_recall": {
+    "detected": 8,
+    "total": 8,
+    "recall_pct": 100.0
+  },
+  "latent_assets": {
+    "codigo_ast_pqc_latente": [
+      "ML-KEM-768 (dormant en KMS)",
+      "ML-KEM-1024 (dormant en KMS)",
+      "ML-DSA-65 (dormant en Identidad)",
+      "ML-DSA-65 (dormant en Pagos)"
+    ],
+    "pki_cms_pqc_pregenerados_no_parseados_por_theia": [
+      "compensacion-ml-dsa-65.crt / ca-ml-dsa-65.crt (error x.509 unknown algorithm en theia v1.1.2)",
+      "compensacion-slh-dsa-sha2-128f.crt / ca-slh-dsa-sha2-128f.crt (error x.509 unknown algorithm en theia v1.1.2)"
+    ]
+  },
+  "false_positives_detail": {
+    "codigo_ast_latentes_si_se_cuentan_como_fp": [
+      "ML-KEM-768 (dormant en KMS)",
+      "ML-KEM-1024 (dormant en KMS)",
+      "ML-DSA-65 (dormant en Identidad)",
+      "ML-DSA-65 (dormant en Pagos)"
+    ],
+    "pqaudit_suites_no_negociadas": [
+      "TLS_AES_128_GCM_SHA256",
+      "TLS_CHACHA20_POLY1305_SHA256"
+    ]
+  },
+  "post_migration_cbom_plan": {
+    "theia_pqc_limitation": "CBOMkit-theia v1.1.2 falla con 'x.509 certificate has unknown algorithm' ante certificados ML-DSA y SLH-DSA; tras las oleadas 2 y 3 dejará de detectar los certificados migrados.",
+    "mitigation_for_final_cbom": "El CBOM final tras Oleada 4 re-ejecutará CBOMkit-theia para documentar su caída como hallazgo empírico, incorporará un extractor basado en OpenSSL 3.6.5 ('openssl x509 -text') para acreditar los certificados ML-DSA/SLH-DSA y repetirá pqaudit tras cada oleada."
+  },
+  "asset_matching": [
+    {
+      "bom_ref": "qbank-kms-dek-aes256gcm",
+      "name": "AES-256-GCM (cifrado de datos en sobre KMS)",
+      "asset_type": "algorithm",
+      "service": "kms",
+      "priority": "baja",
+      "wave": "conservado",
+      "mosca_x_years": null,
+      "mosca_y_years": null,
+      "detected": true,
+      "detected_by": [
+        "codigo-ast"
+      ]
+    },
+    {
+      "bom_ref": "qbank-tls-aead-aes256gcm",
+      "name": "AES-256-GCM (cifrado simétrico TLS 1.3)",
+      "asset_type": "algorithm",
+      "service": "pasarela-a,pasarela-b,identidad,pagos-a,pagos-b,compensacion,kms",
+      "priority": "baja",
+      "wave": "conservado",
+      "mosca_x_years": null,
+      "mosca_y_years": null,
+      "detected": true,
+      "detected_by": [
+        "pqaudit",
+        "tls-traffic"
+      ]
+    },
+    {
+      "bom_ref": "qbank-cms-cert-rsa2048",
+      "name": "Certificado X.509 CMS de compensación (RSA-2048)",
+      "asset_type": "certificate",
+      "service": "compensacion,pagos-a,pagos-b",
+      "priority": "alta",
+      "wave": "oleada-3",
+      "mosca_x_years": null,
+      "mosca_y_years": null,
+      "detected": true,
+      "detected_by": [
+        "cbomkit-theia"
+      ]
+    },
+    {
+      "bom_ref": "qbank-ext-tls-cert-rsa2048",
+      "name": "Certificado X.509 externo RSA-2048 (pasarelas)",
+      "asset_type": "certificate",
+      "service": "pasarela-a,pasarela-b",
+      "priority": "excepcion",
+      "wave": "excepcion",
+      "mosca_x_years": null,
+      "mosca_y_years": null,
+      "detected": true,
+      "detected_by": [
+        "cbomkit-theia",
+        "pqaudit",
+        "tls-traffic"
+      ]
+    },
+    {
+      "bom_ref": "qbank-int-pki-cert-rsa2048",
+      "name": "Certificados X.509 internos mTLS (RSA-2048)",
+      "asset_type": "certificate",
+      "service": "pasarela-a,pasarela-b,identidad,pagos-a,pagos-b,compensacion,kms",
+      "priority": "alta",
+      "wave": "oleada-2",
+      "mosca_x_years": null,
+      "mosca_y_years": null,
+      "detected": true,
+      "detected_by": [
+        "cbomkit-theia",
+        "tls-traffic"
+      ]
+    },
+    {
+      "bom_ref": "qbank-fineract-db-connection",
+      "name": "Conexión JDBC Fineract → PostgreSQL (core_net)",
+      "asset_type": "protocol",
+      "service": "fineract,postgres",
+      "priority": "excepcion",
+      "wave": "excepcion",
+      "mosca_x_years": null,
+      "mosca_y_years": null,
+      "detected": true,
+      "detected_by": [
+        "docker-config"
+      ]
+    },
+    {
+      "bom_ref": "qbank-fineract-internal-crypto",
+      "name": "Criptografía interna de Apache Fineract (Java 21 / Spring Security)",
+      "asset_type": "related-crypto-material",
+      "service": "fineract",
+      "priority": "excepcion",
+      "wave": "excepcion",
+      "mosca_x_years": null,
+      "mosca_y_years": null,
+      "detected": false,
+      "detected_by": []
+    },
+    {
+      "bom_ref": "qbank-jws-es256",
+      "name": "ECDSA P-256 / ES256 (firma de tokens JWS)",
+      "asset_type": "algorithm",
+      "service": "identidad,pagos-a,pagos-b",
+      "priority": "media",
+      "wave": "oleada-3",
+      "mosca_x_years": "0",
+      "mosca_y_years": "2",
+      "detected": true,
+      "detected_by": [
+        "codigo-ast",
+        "docker-config",
+        "api-runtime"
+      ]
+    },
+    {
+      "bom_ref": "qbank-pacs008-es256",
+      "name": "ECDSA P-256 / ES256 (firma de órdenes ISO 20022 pacs.008)",
+      "asset_type": "algorithm",
+      "service": "pagos-a,pagos-b",
+      "priority": "alta",
+      "wave": "oleada-3",
+      "mosca_x_years": "7",
+      "mosca_y_years": "3",
+      "detected": true,
+      "detected_by": [
+        "codigo-ast",
+        "docker-config",
+        "api-runtime"
+      ]
+    },
+    {
+      "bom_ref": "qbank-cms-rsa2048",
+      "name": "RSA-2048 (firma CMS de lotes de liquidación)",
+      "asset_type": "algorithm",
+      "service": "compensacion,pagos-a,pagos-b",
+      "priority": "alta",
+      "wave": "oleada-3",
+      "mosca_x_years": "10",
+      "mosca_y_years": "3",
+      "detected": true,
+      "detected_by": [
+        "codigo-ast",
+        "docker-config",
+        "api-runtime"
+      ]
+    },
+    {
+      "bom_ref": "qbank-int-pki-rsa2048",
+      "name": "RSA-2048 (firma de certificados de la PKI interna)",
+      "asset_type": "algorithm",
+      "service": "pki-init,pasarela-a,pasarela-b,identidad,pagos-a,pagos-b,compensacion,kms",
+      "priority": "alta",
+      "wave": "oleada-2",
+      "mosca_x_years": "5",
+      "mosca_y_years": "3",
+      "detected": true,
+      "detected_by": [
+        "cbomkit-theia",
+        "docker-config",
+        "tls-traffic"
+      ]
+    },
+    {
+      "bom_ref": "qbank-kms-kek-rsa2048",
+      "name": "RSA-2048 OAEP-SHA256 (envoltura de DEK en KMS)",
+      "asset_type": "algorithm",
+      "service": "kms,pagos-a,pagos-b,compensacion",
+      "priority": "alta",
+      "wave": "oleada-4",
+      "mosca_x_years": "10",
+      "mosca_y_years": "3",
+      "detected": true,
+      "detected_by": [
+        "codigo-ast",
+        "docker-config",
+        "api-runtime"
+      ]
+    },
+    {
+      "bom_ref": "qbank-kms-hash-sha256",
+      "name": "SHA-256 (resumen y derivación en firmas, OAEP y HKDF)",
+      "asset_type": "algorithm",
+      "service": "kms,identidad,pagos-a,pagos-b,compensacion",
+      "priority": "baja",
+      "wave": "conservado",
+      "mosca_x_years": null,
+      "mosca_y_years": null,
+      "detected": true,
+      "detected_by": [
+        "codigo-ast"
+      ]
+    },
+    {
+      "bom_ref": "qbank-ext-tls-protocol",
+      "name": "TLS 1.3 (canal externo de pasarelas)",
+      "asset_type": "protocol",
+      "service": "pasarela-a,pasarela-b",
+      "priority": "baja",
+      "wave": "oleada-1",
+      "mosca_x_years": null,
+      "mosca_y_years": null,
+      "detected": true,
+      "detected_by": [
+        "pqaudit",
+        "tls-traffic"
+      ]
+    },
+    {
+      "bom_ref": "qbank-int-mtls-protocol",
+      "name": "TLS 1.3 mTLS (malla interna de sidecars)",
+      "asset_type": "protocol",
+      "service": "pasarela-a,pasarela-b,identidad,pagos-a,pagos-b,compensacion,kms",
+      "priority": "baja",
+      "wave": "oleada-1,oleada-2",
+      "mosca_x_years": null,
+      "mosca_y_years": null,
+      "detected": true,
+      "detected_by": [
+        "tls-traffic"
+      ]
+    },
+    {
+      "bom_ref": "qbank-ext-tls-x25519",
+      "name": "X25519 (TLS externo)",
+      "asset_type": "algorithm",
+      "service": "pasarela-a,pasarela-b",
+      "priority": "alta",
+      "wave": "oleada-1",
+      "mosca_x_years": "10",
+      "mosca_y_years": "2",
+      "detected": true,
+      "detected_by": [
+        "pqaudit",
+        "docker-config",
+        "tls-traffic"
+      ]
+    },
+    {
+      "bom_ref": "qbank-int-tls-x25519",
+      "name": "X25519 (mTLS interno entre servicios)",
+      "asset_type": "algorithm",
+      "service": "pasarela-a,pasarela-b,identidad,pagos-a,pagos-b,compensacion,kms",
+      "priority": "alta",
+      "wave": "oleada-1",
+      "mosca_x_years": "10",
+      "mosca_y_years": "2",
+      "detected": true,
+      "detected_by": [
+        "docker-config",
+        "tls-traffic"
+      ]
+    },
+    {
+      "bom_ref": "qbank-legacy-client-tls-x25519",
+      "name": "X25519 / OpenSSL 3.0.22 (cliente heredado clásico)",
+      "asset_type": "algorithm",
+      "service": "cliente-heredado",
+      "priority": "excepcion",
+      "wave": "excepcion",
+      "mosca_x_years": null,
+      "mosca_y_years": null,
+      "detected": true,
+      "detected_by": [
+        "codigo-ast"
+      ]
+    }
+  ],
+  "theia_summary": {
+    "pki_volume": {
+      "available": true,
+      "total_components": 97,
+      "by_asset_type": {
+        "related-crypto-material": 27,
+        "algorithm": 56,
+        "certificate": 14
+      },
+      "qbank_certificates_found": [
+        "QBank-CMS-CA-RSA-2048",
+        "QBank-External-Classic-CA",
+        "QBank-Internal-CA-RSA-2048",
+        "compensacion.qbank.local",
+        "identidad.qbank.local",
+        "kms.qbank.local",
+        "pagos-a.qbank.local",
+        "pagos-b.qbank.local",
+        "pasarela-a.qbank.local",
+        "pasarela-b.qbank.local"
+      ],
+      "openssl_config_properties_sample": [],
+      "java_security_or_confidence_props": 0,
+      "manual_bom_components_preserved": 0
+    },
+    "qbank_servicio_image": {
+      "available": true,
+      "total_components": 12263,
+      "by_asset_type": {
+        "algorithm": 8171,
+        "certificate": 2043,
+        "protocol": 3,
+        "related-crypto-material": 2041,
+        "file": 5
+      },
+      "qbank_certificates_found": [
+        "CN=*.qbank.local,O=QBank",
+        "CN=compensacion.qbank.local,O=QBank",
+        "CN=pasarela-a.qbank.local,O=QBank"
+      ],
+      "openssl_config_properties_sample": [
+        "theia:openssl:default_md=default\t\t# use public key default MD"
+      ],
+      "java_security_or_confidence_props": 0,
+      "manual_bom_components_preserved": 18
+    },
+    "fineract_image": {
+      "available": true,
+      "total_components": 18,
+      "by_asset_type": {
+        "algorithm": 11,
+        "certificate": 3,
+        "protocol": 3,
+        "related-crypto-material": 1
+      },
+      "qbank_certificates_found": [
+        "CN=*.qbank.local,O=QBank",
+        "CN=compensacion.qbank.local,O=QBank",
+        "CN=pasarela-a.qbank.local,O=QBank"
+      ],
+      "openssl_config_properties_sample": [],
+      "java_security_or_confidence_props": 0,
+      "manual_bom_components_preserved": 18
+    }
+  },
+  "pqaudit_summary": {
+    "compliance_mode": "Nist",
+    "targets": [
+      {
+        "target": "pasarela-a:8443",
+        "score_total": 30,
+        "key_exchange_points": "0/50",
+        "tls_version_points": "15/15",
+        "cipher_suite_points": "15/15",
+        "cert_chain_points": "0/15",
+        "hndl_rating": "Medium",
+        "findings_count": 2
+      },
+      {
+        "target": "pasarela-b:8443",
+        "score_total": 30,
+        "key_exchange_points": "0/50",
+        "tls_version_points": "15/15",
+        "cipher_suite_points": "15/15",
+        "cert_chain_points": "0/15",
+        "hndl_rating": "Medium",
+        "findings_count": 2
+      }
+    ]
+  },
+  "live_tls_probes": [
+    {
+      "endpoint": "pasarela-a:8443",
+      "mtls": false,
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "negotiated_group": "X25519",
+      "peer_signature_type": "rsa_pss_rsae_sha256",
+      "verify_return_code": "0 (ok)"
+    },
+    {
+      "endpoint": "pasarela-b:8443",
+      "mtls": false,
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "negotiated_group": "X25519",
+      "peer_signature_type": "rsa_pss_rsae_sha256",
+      "verify_return_code": "0 (ok)"
+    },
+    {
+      "endpoint": "identidad:9443",
+      "mtls": true,
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "negotiated_group": "X25519",
+      "peer_signature_type": "rsa_pss_rsae_sha256",
+      "verify_return_code": "0 (ok)"
+    },
+    {
+      "endpoint": "pagos-a:9443",
+      "mtls": true,
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "negotiated_group": "X25519",
+      "peer_signature_type": "rsa_pss_rsae_sha256",
+      "verify_return_code": "0 (ok)"
+    },
+    {
+      "endpoint": "pagos-b:9443",
+      "mtls": true,
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "negotiated_group": "X25519",
+      "peer_signature_type": "rsa_pss_rsae_sha256",
+      "verify_return_code": "0 (ok)"
+    },
+    {
+      "endpoint": "compensacion:9443",
+      "mtls": true,
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "negotiated_group": "X25519",
+      "peer_signature_type": "rsa_pss_rsae_sha256",
+      "verify_return_code": "0 (ok)"
+    },
+    {
+      "endpoint": "kms:9443",
+      "mtls": true,
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "negotiated_group": "X25519",
+      "peer_signature_type": "rsa_pss_rsae_sha256",
+      "verify_return_code": "0 (ok)"
+    }
+  ],
+  "docker_crypto_env": {
+    "qbank-postgres": {},
+    "qbank-fineract": {
+      "FINERACT_HIKARI_JDBC_URL": "jdbc:postgresql://postgres:5432/fineract_tenants",
+      "FINERACT_SERVER_SSL_ENABLED": "false"
+    },
+    "qbank-kms": {
+      "TLS_INTERNAL_GROUPS": "X25519",
+      "KMS_ACTIVE_ALG": "RSA-2048"
+    },
+    "qbank-identidad": {
+      "TLS_INTERNAL_GROUPS": "X25519",
+      "JWS_SIGN_ALG": "ES256",
+      "JWS_VERIFY_ALGS": "ES256"
+    },
+    "qbank-compensacion": {
+      "TLS_INTERNAL_GROUPS": "X25519",
+      "CMS_SIGN_ALG": "RSA-2048"
+    },
+    "qbank-pagos-a": {
+      "PACS_VERIFY_ALGS": "ES256,ML-DSA-65",
+      "JWS_VERIFY_ALGS": "ES256,ML-DSA-65",
+      "CMS_VERIFY_ALGS": "RSA-2048,ML-DSA-65,SLH-DSA-SHA2-128f",
+      "TLS_INTERNAL_GROUPS": "X25519",
+      "PACS_SIGN_ALG": "ES256"
+    },
+    "qbank-pagos-b": {
+      "PACS_SIGN_ALG": "ES256",
+      "PACS_VERIFY_ALGS": "ES256,ML-DSA-65",
+      "JWS_VERIFY_ALGS": "ES256,ML-DSA-65",
+      "CMS_VERIFY_ALGS": "RSA-2048,ML-DSA-65,SLH-DSA-SHA2-128f",
+      "TLS_INTERNAL_GROUPS": "X25519"
+    },
+    "qbank-pasarela-a": {
+      "TLS_INTERNAL_GROUPS": "X25519",
+      "TLS_EXTERNAL_GROUPS": "X25519"
+    },
+    "qbank-pasarela-b": {
+      "TLS_INTERNAL_GROUPS": "X25519",
+      "TLS_EXTERNAL_GROUPS": "X25519"
+    }
+  },
+  "mosca_sensitivity": {
+    "notation": {
+      "X": "Tiempo que los datos deben seguir protegidos (confidencialidad / validez probatoria, en años).",
+      "Y": "Tiempo necesario para completar la migración en un banco real (en años).",
+      "Z": "Tiempo estimado hasta la llegada de un ordenador cuántico criptográficamente relevante (CRQC, en años)."
+    },
+    "scenarios_Z": {
+      "Z=5": "Escenario acelerado (2031; referencias de aceleración industrial y plazos tempranos: Cloudflare Project Quantum Leap 2027, aviso inmediato NSA 2026 y plazo UE alto riesgo 2030).",
+      "Z=10": "Escenario alineado con el calendario regulatorio de NIST IR 8547 (desaprobación tras 2030 y exclusión tras 2035) y con la franja de 10 años estimada por expertos en el Quantum Threat Timeline Report (Mosca y Piani, Global Risk Institute, 2024).",
+      "Z=15": "Escenario conservador (2041; franja de 15 años donde la mayoría de expertos del Quantum Threat Timeline Report del Global Risk Institute considera probable un CRQC)."
+    },
+    "by_asset": [
+      {
+        "bom_ref": "qbank-jws-es256",
+        "name": "ECDSA P-256 / ES256 (firma de tokens JWS)",
+        "X_years": 0,
+        "Y_years": 2,
+        "X_plus_Y": 2,
+        "urgent_Z5": false,
+        "status_Z5": "no_urgente",
+        "urgent_Z10": false,
+        "status_Z10": "no_urgente",
+        "urgent_Z15": false,
+        "status_Z15": "no_urgente"
+      },
+      {
+        "bom_ref": "qbank-pacs008-es256",
+        "name": "ECDSA P-256 / ES256 (firma de órdenes ISO 20022 pacs.008)",
+        "X_years": 7,
+        "Y_years": 3,
+        "X_plus_Y": 10,
+        "urgent_Z5": true,
+        "status_Z5": "urgente",
+        "urgent_Z10": false,
+        "status_Z10": "limite",
+        "urgent_Z15": false,
+        "status_Z15": "no_urgente"
+      },
+      {
+        "bom_ref": "qbank-cms-rsa2048",
+        "name": "RSA-2048 (firma CMS de lotes de liquidación)",
+        "X_years": 10,
+        "Y_years": 3,
+        "X_plus_Y": 13,
+        "urgent_Z5": true,
+        "status_Z5": "urgente",
+        "urgent_Z10": true,
+        "status_Z10": "urgente",
+        "urgent_Z15": false,
+        "status_Z15": "no_urgente"
+      },
+      {
+        "bom_ref": "qbank-int-pki-rsa2048",
+        "name": "RSA-2048 (firma de certificados de la PKI interna)",
+        "X_years": 5,
+        "Y_years": 3,
+        "X_plus_Y": 8,
+        "urgent_Z5": true,
+        "status_Z5": "urgente",
+        "urgent_Z10": false,
+        "status_Z10": "no_urgente",
+        "urgent_Z15": false,
+        "status_Z15": "no_urgente"
+      },
+      {
+        "bom_ref": "qbank-kms-kek-rsa2048",
+        "name": "RSA-2048 OAEP-SHA256 (envoltura de DEK en KMS)",
+        "X_years": 10,
+        "Y_years": 3,
+        "X_plus_Y": 13,
+        "urgent_Z5": true,
+        "status_Z5": "urgente",
+        "urgent_Z10": true,
+        "status_Z10": "urgente",
+        "urgent_Z15": false,
+        "status_Z15": "no_urgente"
+      },
+      {
+        "bom_ref": "qbank-ext-tls-x25519",
+        "name": "X25519 (TLS externo)",
+        "X_years": 10,
+        "Y_years": 2,
+        "X_plus_Y": 12,
+        "urgent_Z5": true,
+        "status_Z5": "urgente",
+        "urgent_Z10": true,
+        "status_Z10": "urgente",
+        "urgent_Z15": false,
+        "status_Z15": "no_urgente"
+      },
+      {
+        "bom_ref": "qbank-int-tls-x25519",
+        "name": "X25519 (mTLS interno entre servicios)",
+        "X_years": 10,
+        "Y_years": 2,
+        "X_plus_Y": 12,
+        "urgent_Z5": true,
+        "status_Z5": "urgente",
+        "urgent_Z10": true,
+        "status_Z10": "urgente",
+        "urgent_Z15": false,
+        "status_Z15": "no_urgente"
+      }
+    ]
+  }
+}
