@@ -1,6 +1,12 @@
 # Registro de evidencias
 
-Aquí reuniremos los resultados que permiten reproducir las afirmaciones de la memoria. Por ahora hemos definido qué recogeremos. Abriremos el primer registro cuando ejecutemos una prueba e incorporaremos tanto los resultados favorables como los fallos que motiven una reversión.
+Aquí reuniremos los resultados que permiten reproducir las afirmaciones de la memoria. Incorporaremos tanto los resultados favorables como los fallos o limitaciones observados.
+
+## Ejecuciones registradas
+
+| Fecha | Fase | Resumen | Ficha |
+|---|---|---|---|
+| 4 de diciembre de 2026 | Fase 0 · Prevalidación | Matriz de capacidades de `qbank-referencia:0.1` (OpenSSL `3.6.5`, nginx `1.30.8`, `cryptography 51.0.1`, `oqs-provider 0.12.0`) y simulación de Shor en PennyLane `0.45.1`. | [Prevalidación del entorno](2026-12-04-prevalidacion/README.md) |
 
 ## Cómo documentaremos una ejecución
 

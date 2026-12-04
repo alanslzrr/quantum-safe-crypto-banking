@@ -1,0 +1,172 @@
+{
+  "pennylane_version": "0.45.1",
+  "python_version": "3.12.16",
+  "device": "default.qubit",
+  "cases": [
+    {
+      "qpe": {
+        "N": 15,
+        "a": 7,
+        "estimation_qubits": 6,
+        "target_qubits": 4,
+        "total_qubits": 10,
+        "top_measurements": [
+          {
+            "measured_int": 0,
+            "bitstring": "000000",
+            "probability": 0.25,
+            "phase": 0.0,
+            "continued_fraction": "0/1",
+            "candidate_r": 1,
+            "is_valid_period": false
+          },
+          {
+            "measured_int": 48,
+            "bitstring": "110000",
+            "probability": 0.25,
+            "phase": 0.75,
+            "continued_fraction": "3/4",
+            "candidate_r": 4,
+            "is_valid_period": true
+          },
+          {
+            "measured_int": 16,
+            "bitstring": "010000",
+            "probability": 0.25,
+            "phase": 0.25,
+            "continued_fraction": "1/4",
+            "candidate_r": 4,
+            "is_valid_period": true
+          },
+          {
+            "measured_int": 32,
+            "bitstring": "100000",
+            "probability": 0.25,
+            "phase": 0.5,
+            "continued_fraction": "1/2",
+            "candidate_r": 2,
+            "is_valid_period": false
+          }
+        ],
+        "period_r": 4,
+        "factors": [
+          3,
+          5
+        ]
+      },
+      "rsa_recovery": {
+        "N": 15,
+        "p": 3,
+        "q": 5,
+        "phi_N": 8,
+        "public_e": 3,
+        "recovered_private_d": 3,
+        "plaintext_m": 2,
+        "ciphertext_c": 8,
+        "decrypted_m": 2,
+        "verified": true
+      }
+    },
+    {
+      "qpe": {
+        "N": 21,
+        "a": 2,
+        "estimation_qubits": 8,
+        "target_qubits": 5,
+        "total_qubits": 13,
+        "top_measurements": [
+          {
+            "measured_int": 0,
+            "bitstring": "00000000",
+            "probability": 0.166687,
+            "phase": 0.0,
+            "continued_fraction": "0/1",
+            "candidate_r": 1,
+            "is_valid_period": false
+          },
+          {
+            "measured_int": 128,
+            "bitstring": "10000000",
+            "probability": 0.166687,
+            "phase": 0.5,
+            "continued_fraction": "1/2",
+            "candidate_r": 2,
+            "is_valid_period": false
+          },
+          {
+            "measured_int": 43,
+            "bitstring": "00101011",
+            "probability": 0.113999,
+            "phase": 0.167969,
+            "continued_fraction": "1/6",
+            "candidate_r": 6,
+            "is_valid_period": true
+          },
+          {
+            "measured_int": 171,
+            "bitstring": "10101011",
+            "probability": 0.113999,
+            "phase": 0.667969,
+            "continued_fraction": "2/3",
+            "candidate_r": 3,
+            "is_valid_period": false
+          },
+          {
+            "measured_int": 213,
+            "bitstring": "11010101",
+            "probability": 0.113999,
+            "phase": 0.832031,
+            "continued_fraction": "5/6",
+            "candidate_r": 6,
+            "is_valid_period": true
+          },
+          {
+            "measured_int": 85,
+            "bitstring": "01010101",
+            "probability": 0.113999,
+            "phase": 0.332031,
+            "continued_fraction": "1/3",
+            "candidate_r": 3,
+            "is_valid_period": false
+          },
+          {
+            "measured_int": 42,
+            "bitstring": "00101010",
+            "probability": 0.028509,
+            "phase": 0.164062,
+            "continued_fraction": "1/6",
+            "candidate_r": 6,
+            "is_valid_period": true
+          },
+          {
+            "measured_int": 86,
+            "bitstring": "01010110",
+            "probability": 0.028509,
+            "phase": 0.335938,
+            "continued_fraction": "1/3",
+            "candidate_r": 3,
+            "is_valid_period": false
+          }
+        ],
+        "period_r": 6,
+        "factors": [
+          3,
+          7
+        ]
+      },
+      "rsa_recovery": {
+        "N": 21,
+        "p": 3,
+        "q": 7,
+        "phi_N": 12,
+        "public_e": 5,
+        "recovered_private_d": 5,
+        "plaintext_m": 2,
+        "ciphertext_c": 11,
+        "decrypted_m": 2,
+        "verified": true
+      }
+    }
+  ],
+  "note": "Para módulos tan pequeños (N=15, phi=8; N=21, phi=12), toda unidad módulo phi(N) es autoinversa (d=e); el procedimiento algebraico N -> QPE(r) -> (p, q) -> phi(N) -> d = e^-1 mod phi(N) es idéntico al ataque general sobre RSA."
+}
