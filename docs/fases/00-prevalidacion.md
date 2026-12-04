@@ -8,12 +8,12 @@
 
 | Superficie | Prueba prevista |
 |---|---|
-| Pasarela TLS | Identificaremos la versión de OpenSSL 3.6.x enlazada por nginx y comprobaremos una negociación TLS 1.3 con X25519MLKEM768 entre dos extremos. |
+| Pasarela TLS y mTLS | Identificaremos la versión de OpenSSL 3.6.x enlazada por nginx y comprobaremos una negociación TLS 1.3 con X25519MLKEM768 y un *handshake* mTLS completo con certificados X.509 ML-DSA entre ambos extremos. Determinaremos si los servicios Python 3.12 negocian ese mTLS mediante *sidecars* nginx o con un intérprete enlazado a OpenSSL 3.6.x, ya que el módulo estándar `ssl` no delega en `pyca/cryptography`. |
 | PKI y firmas | Emitiremos y verificaremos certificados internos de prueba con ML-DSA. Comprobaremos la firma y verificación de una muestra en CMS y de un token JWS con la biblioteca seleccionada. |
 | Protección de claves | Verificaremos con claves efímeras de prueba que los extremos recuperan el mismo secreto mediante ML-KEM-768 y que podemos recuperar una clave de datos envuelta. |
-| Variantes para OE5 | Probaremos ML-KEM-1024 en TLS y protección de claves, SLH-DSA en PKI y CMS, y HQC con liboqs y oqs-provider en TLS interno. Anotaremos el grupo TLS realmente disponible en cada caso. |
+| Variantes para OE5 | Probaremos ML-KEM-1024 en TLS y protección de claves, SLH-DSA en PKI, mTLS y CMS, y HQC con liboqs y oqs-provider en TLS interno. Anotaremos el grupo TLS y los límites de tamaño o búfer realmente disponibles en cada caso. |
 
-Prepararemos también la demostración docente de Shor en PennyLane con los enteros 15 y 21 previstos en la propuesta. Registraremos la versión del simulador, los ejemplos y el resultado que observemos. Mantendremos esta evidencia separada de las mediciones del banco.
+Prepararemos también la demostración docente de Shor en PennyLane para factorizar N = 15 y N = 21 y recuperar la clave privada de una instancia RSA reducida, tal como recoge la propuesta. Registraremos la versión del simulador, los ejemplos y el resultado que observemos. Mantendremos esta evidencia separada de las mediciones del banco.
 
 ## Condición de salida
 
