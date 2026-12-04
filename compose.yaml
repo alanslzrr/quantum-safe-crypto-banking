@@ -1,0 +1,258 @@
+# Topología local de QBank · Línea base clásica y transición por oleadas (Docker Compose)
+# Todas las políticas criptográficas se controlan por variables de entorno para permitir
+# migrar en las oleadas 1–4 y demostrar cripto-agilidad (OE5) sin modificar lógica de negocio.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: qbank-postgres
+    environment:
+      POSTGRES_USER: fineract
+      POSTGRES_PASSWORD: fineract_dev_password
+      POSTGRES_DB: fineract_tenants
+    volumes:
+      - ./infra/fineract/init-db.sql:/docker-entrypoint-initdb.d/01-init-db.sql:ro
+      - qbank_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fineract -d fineract_tenants"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - core_net
+
+  fineract:
+    image: apache/fineract:1.12.1
+    container_name: qbank-fineract
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DRIVERCLASS_NAME: org.postgresql.Driver
+      PROTOCOL: jdbc
+      SUB_PROTOCOL: postgresql
+      FINERACT_NODE_ID: 1
+      FINERACT_HIKARI_DRIVER_SOURCE_CLASS_NAME: org.postgresql.Driver
+      FINERACT_HIKARI_JDBC_URL: jdbc:postgresql://postgres:5432/fineract_tenants
+      FINERACT_HIKARI_USERNAME: fineract
+      FINERACT_HIKARI_PASSWORD: fineract_dev_password
+      FINERACT_HIKARI_MINIMUM_IDLE: 2
+      FINERACT_HIKARI_MAXIMUM_POOL_SIZE: 10
+      FINERACT_DEFAULT_TENANTDB_IDENTIFIER: entidad_a
+      FINERACT_DEFAULT_TENANTDB_NAME: fineract_entidad_a
+      FINERACT_DEFAULT_TENANTDB_HOSTNAME: postgres
+      FINERACT_DEFAULT_TENANTDB_PORT: 5432
+      FINERACT_DEFAULT_TENANTDB_UID: fineract
+      FINERACT_DEFAULT_TENANTDB_PWD: fineract_dev_password
+      FINERACT_DEFAULT_TENANTDB_DESCRIPTION: "QBank Entidad A"
+      FINERACT_DEFAULT_TENANTDB_TIMEZONE: Europe/Madrid
+      FINERACT_SERVER_SSL_ENABLED: "false"
+      SERVER_PORT: 8080
+      JAVA_TOOL_OPTIONS: "-Xms512m -Xmx1536m"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/fineract-provider/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    networks:
+      - core_net
+      - qbank_net
+
+  pki-init:
+    image: qbank-referencia:0.1
+    container_name: qbank-pki-init
+    environment:
+      PKI_OUT_DIR: /pki
+      INTERNAL_PKI_PROFILE: ${INTERNAL_PKI_PROFILE:-RSA-2048}
+    volumes:
+      - ./infra/pki/generar_pki.sh:/usr/local/bin/generar_pki.sh:ro
+      - qbank_pki:/pki
+    command: ["bash", "/usr/local/bin/generar_pki.sh"]
+    networks:
+      - qbank_net
+
+  kms:
+    image: qbank-servicio:0.1
+    container_name: qbank-kms
+    depends_on:
+      pki-init:
+        condition: service_completed_successfully
+    environment:
+      SERVICE_NAME: kms
+      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519}
+      KMS_ACTIVE_ALG: ${KMS_ACTIVE_ALG:-RSA-2048}
+    volumes:
+      - ./servicios/kms/app.py:/app/app.py:ro
+      - ./infra/servicios/entrypoint_sidecar.sh:/usr/local/bin/entrypoint_sidecar.sh:ro
+      - qbank_pki:/pki:ro
+    command: ["bash", "/usr/local/bin/entrypoint_sidecar.sh"]
+    networks:
+      - qbank_net
+
+  identidad:
+    image: qbank-servicio:0.1
+    container_name: qbank-identidad
+    depends_on:
+      pki-init:
+        condition: service_completed_successfully
+    environment:
+      SERVICE_NAME: identidad
+      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519}
+      JWS_SIGN_ALG: ${JWS_SIGN_ALG:-ES256}
+      JWS_VERIFY_ALGS: ${JWS_VERIFY_ALGS:-ES256}
+    volumes:
+      - ./servicios/identidad/app.py:/app/app.py:ro
+      - ./infra/servicios/entrypoint_sidecar.sh:/usr/local/bin/entrypoint_sidecar.sh:ro
+      - qbank_pki:/pki:ro
+    command: ["bash", "/usr/local/bin/entrypoint_sidecar.sh"]
+    networks:
+      - qbank_net
+
+  compensacion:
+    image: qbank-servicio:0.1
+    container_name: qbank-compensacion
+    depends_on:
+      pki-init:
+        condition: service_completed_successfully
+      kms:
+        condition: service_started
+    environment:
+      SERVICE_NAME: compensacion
+      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519}
+      CMS_SIGN_ALG: ${CMS_SIGN_ALG:-RSA-2048}
+    volumes:
+      - ./servicios/compensacion/app.py:/app/app.py:ro
+      - ./infra/servicios/entrypoint_sidecar.sh:/usr/local/bin/entrypoint_sidecar.sh:ro
+      - qbank_pki:/pki:ro
+    command: ["bash", "/usr/local/bin/entrypoint_sidecar.sh"]
+    networks:
+      - qbank_net
+
+  pagos-a:
+    image: qbank-servicio:0.1
+    container_name: qbank-pagos-a
+    depends_on:
+      fineract:
+        condition: service_healthy
+      pki-init:
+        condition: service_completed_successfully
+      identidad:
+        condition: service_started
+      kms:
+        condition: service_started
+    environment:
+      SERVICE_NAME: pagos-a
+      ENTITY_ID: entidad-a
+      PEER_ENTITY_ID: entidad-b
+      PEER_SERVICE: pagos-b
+      FINERACT_TENANT_ID: entidad_a
+      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519}
+      PACS_SIGN_ALG: ${PACS_SIGN_ALG:-ES256}
+      PACS_VERIFY_ALGS: ${PACS_VERIFY_ALGS:-ES256,ML-DSA-65}
+      JWS_VERIFY_ALGS: ${JWS_VERIFY_ALGS:-ES256,ML-DSA-65}
+      CMS_VERIFY_ALGS: ${CMS_VERIFY_ALGS:-RSA-2048,ML-DSA-65,SLH-DSA-SHA2-128f}
+    volumes:
+      - ./servicios/pagos/app.py:/app/app.py:ro
+      - ./infra/servicios/entrypoint_sidecar.sh:/usr/local/bin/entrypoint_sidecar.sh:ro
+      - qbank_pki:/pki:ro
+    command: ["bash", "/usr/local/bin/entrypoint_sidecar.sh"]
+    networks:
+      - qbank_net
+
+  pagos-b:
+    image: qbank-servicio:0.1
+    container_name: qbank-pagos-b
+    depends_on:
+      fineract:
+        condition: service_healthy
+      pki-init:
+        condition: service_completed_successfully
+      identidad:
+        condition: service_started
+      kms:
+        condition: service_started
+    environment:
+      SERVICE_NAME: pagos-b
+      ENTITY_ID: entidad-b
+      PEER_ENTITY_ID: entidad-a
+      PEER_SERVICE: pagos-a
+      FINERACT_TENANT_ID: entidad_b
+      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519}
+      PACS_SIGN_ALG: ${PACS_SIGN_ALG:-ES256}
+      PACS_VERIFY_ALGS: ${PACS_VERIFY_ALGS:-ES256,ML-DSA-65}
+      JWS_VERIFY_ALGS: ${JWS_VERIFY_ALGS:-ES256,ML-DSA-65}
+      CMS_VERIFY_ALGS: ${CMS_VERIFY_ALGS:-RSA-2048,ML-DSA-65,SLH-DSA-SHA2-128f}
+    volumes:
+      - ./servicios/pagos/app.py:/app/app.py:ro
+      - ./infra/servicios/entrypoint_sidecar.sh:/usr/local/bin/entrypoint_sidecar.sh:ro
+      - qbank_pki:/pki:ro
+    command: ["bash", "/usr/local/bin/entrypoint_sidecar.sh"]
+    networks:
+      - qbank_net
+
+  pasarela-a:
+    image: qbank-referencia:0.1
+    container_name: qbank-pasarela-a
+    depends_on:
+      pki-init:
+        condition: service_completed_successfully
+      identidad:
+        condition: service_started
+      pagos-a:
+        condition: service_started
+      compensacion:
+        condition: service_started
+      kms:
+        condition: service_started
+    environment:
+      GATEWAY_NAME: pasarela-a
+      PAGOS_TARGET: pagos-a
+      TLS_EXTERNAL_GROUPS: ${TLS_EXTERNAL_GROUPS:-X25519}
+      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519}
+    ports:
+      - "8443:8443"
+    volumes:
+      - ./infra/pasarelas/entrypoint_pasarela.sh:/usr/local/bin/entrypoint_pasarela.sh:ro
+      - qbank_pki:/pki:ro
+    command: ["bash", "/usr/local/bin/entrypoint_pasarela.sh"]
+    networks:
+      - qbank_net
+
+  pasarela-b:
+    image: qbank-referencia:0.1
+    container_name: qbank-pasarela-b
+    depends_on:
+      pki-init:
+        condition: service_completed_successfully
+      identidad:
+        condition: service_started
+      pagos-b:
+        condition: service_started
+      compensacion:
+        condition: service_started
+      kms:
+        condition: service_started
+    environment:
+      GATEWAY_NAME: pasarela-b
+      PAGOS_TARGET: pagos-b
+      TLS_EXTERNAL_GROUPS: ${TLS_EXTERNAL_GROUPS:-X25519}
+      TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519}
+    ports:
+      - "8444:8443"
+    volumes:
+      - ./infra/pasarelas/entrypoint_pasarela.sh:/usr/local/bin/entrypoint_pasarela.sh:ro
+      - qbank_pki:/pki:ro
+    command: ["bash", "/usr/local/bin/entrypoint_pasarela.sh"]
+    networks:
+      - qbank_net
+
+volumes:
+  qbank_pgdata:
+  qbank_pki:
+
+networks:
+  core_net:
+    driver: bridge
+  qbank_net:
+    driver: bridge
