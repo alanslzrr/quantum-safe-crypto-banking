@@ -2,7 +2,7 @@
 
 [Seguimiento de esta fase · issue #5](https://github.com/alanslzrr/quantum-safe-crypto-banking/issues/5)
 
-**Estado previsto · 8 de diciembre · OE3.** Partiremos de las pasarelas clásicas verificadas y del inventario de conexiones. Incorporaremos X25519MLKEM768 al establecimiento de claves de TLS 1.3. La migración de la autenticación entre servicios corresponderá a la segunda oleada.
+**Estado actual · completada el 4 de diciembre de 2026** (previsto 8 de diciembre · OE3). Hemos desplegado `X25519MLKEM768` en caliente (`nginx -s reload`, patrón expandir → conmutar → contraer) en las pasarelas externas (con *fallback* `X25519` para el cliente heredado) y de forma estricta en la malla mTLS interna, logrando **`0` transacciones fallidas sobre `1.825` operaciones** durante canario, extensión y vuelta atrás, conciliación exacta (`0,00 EUR`), `6/6` flujos + cliente heredado `OK`, acreditación `ServerHello key_share` (`0x11ec`, `1.120 B`, `HRR=0`) y subida en `pqaudit` de `30/100` a **`80/100`**. [Evidencia de Oleada 1](../evidencias/2026-12-04-oleada1-tls-hibrido/README.md)
 
 ## Despliegue y verificación
 

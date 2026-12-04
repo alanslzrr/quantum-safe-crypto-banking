@@ -1,0 +1,173 @@
+{
+  "checks": {
+    "flujo_1_alta_cliente": {
+      "status": "OK",
+      "expected": {
+        "entidad_a_1": "1000.00",
+        "entidad_a_2": "500.00",
+        "entidad_b_1": "1000.00"
+      },
+      "observed": {
+        "entidad_a_1": {
+          "account_id": 123,
+          "balance": "1000.00",
+          "kms_wrap_alg": "RSA-2048"
+        },
+        "entidad_a_2": {
+          "account_id": 124,
+          "balance": "500.00",
+          "kms_wrap_alg": "RSA-2048"
+        },
+        "entidad_b_1": {
+          "account_id": 59,
+          "balance": "1000.00",
+          "kms_wrap_alg": "RSA-2048"
+        }
+      }
+    },
+    "flujo_2_consulta_saldo": {
+      "status": "OK",
+      "expected": {
+        "a1": "1000.00",
+        "b1": "1000.00",
+        "kms_decrypt_ok": true
+      },
+      "observed": {
+        "a1": {
+          "entity_id": "entidad-a",
+          "account_id": 123,
+          "account_no": "000000123",
+          "currency": "EUR",
+          "balance": "1000.00",
+          "jws_alg": "ES256",
+          "kms_decrypt_ok": true,
+          "kms_wrap_alg": "RSA-2048"
+        },
+        "b1": {
+          "entity_id": "entidad-b",
+          "account_id": 59,
+          "account_no": "000000059",
+          "currency": "EUR",
+          "balance": "1000.00",
+          "jws_alg": "ES256",
+          "kms_decrypt_ok": true,
+          "kms_wrap_alg": "RSA-2048"
+        }
+      }
+    },
+    "flujo_3_transferencia_interna": {
+      "status": "OK",
+      "expected": {
+        "from_balance_after": "850.00",
+        "to_balance_after": "650.00"
+      },
+      "observed": {
+        "entity_id": "entidad-a",
+        "transfer_id": 4631,
+        "amount": "150.00",
+        "currency": "EUR",
+        "from_balance_after": "850.00",
+        "to_balance_after": "650.00",
+        "jws_alg": "ES256"
+      }
+    },
+    "flujo_4_transferencia_interbancaria": {
+      "status": "OK",
+      "expected": {
+        "order_ab": "ACCEPTED (100.00 EUR)",
+        "order_ba": "ACCEPTED (30.00 EUR)"
+      },
+      "observed": {
+        "order_ab": {
+          "end_to_end_id": "E2E-entidad-a-7a73d39933",
+          "pacs_sig_alg": "ES256",
+          "pacs_sig_bytes": 64,
+          "kms_wrap_alg": "RSA-2048"
+        },
+        "order_ba": {
+          "end_to_end_id": "E2E-entidad-b-e78d4144c1",
+          "pacs_sig_alg": "ES256",
+          "pacs_sig_bytes": 64,
+          "kms_wrap_alg": "RSA-2048"
+        }
+      }
+    },
+    "flujo_5_liquidacion_lotes": {
+      "status": "OK",
+      "expected": {
+        "net_positions": {
+          "entidad-a": "-70.00",
+          "entidad-b": "70.00"
+        },
+        "a1_balance_after": "780.00",
+        "b1_balance_after": "1070.00",
+        "idempotent_replay": true
+      },
+      "observed": {
+        "batch_id": "LOTE-1796407295-4def9c25",
+        "cms_alg": "RSA-2048",
+        "cms_der_bytes": 2164,
+        "net_positions": {
+          "entidad-a": "-70.00",
+          "entidad-b": "70.00"
+        },
+        "a1_balance_after": "780.00",
+        "b1_balance_after": "1070.00",
+        "replay_already_settled": true,
+        "a1_balance_after_replay": "780.00"
+      }
+    },
+    "cliente_heredado": {
+      "status": "OK",
+      "client_openssl": "OpenSSL 3.0.22 25 Aug 2026",
+      "tls_curve_observed": "X25519",
+      "tls_protocol_observed": "TLSv1.3",
+      "token_alg": "ES256",
+      "from_account_id": 125,
+      "to_account_id": 126,
+      "from_balance_after": "450.00",
+      "to_balance_after": "250.00"
+    }
+  },
+  "topology_health": {
+    "pasarela_a": {
+      "status": "ok",
+      "gateway": "pasarela-a",
+      "external_groups": "X25519MLKEM768:X25519",
+      "internal_groups": "X25519MLKEM768"
+    },
+    "pasarela_b": {
+      "status": "ok",
+      "gateway": "pasarela-b",
+      "external_groups": "X25519MLKEM768:X25519",
+      "internal_groups": "X25519MLKEM768"
+    },
+    "kms": {
+      "status": "ok",
+      "service": "kms",
+      "active_alg": "RSA-2048",
+      "active_key_id": "kek-rsa2048-v1",
+      "readable_key_ids": [
+        "kek-rsa2048-v1",
+        "kek-mlkem768-v1",
+        "kek-mlkem1024-v1"
+      ]
+    },
+    "compensacion": {
+      "status": "ok",
+      "service": "compensacion",
+      "cms_sign_alg": "RSA-2048",
+      "pending_orders": 0,
+      "settled_batches": 88
+    },
+    "jwks_active_alg": "ES256"
+  },
+  "summary": {
+    "passed": 6,
+    "total": 6,
+    "pass_rate_pct": 100.0,
+    "tls_curve_observed": "X25519",
+    "token_alg": "ES256",
+    "token_signature_bytes": 64
+  }
+}
