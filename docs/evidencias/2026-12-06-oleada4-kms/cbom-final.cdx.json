@@ -1221,8 +1221,74 @@
           "value": "latente"
         },
         {
+          "name": "qbank:oe5_scope",
+          "value": "kms_y_tls_hibrido"
+        },
+        {
           "name": "qbank:note",
-          "value": "Presente en el código por cripto-agilidad pero inactivo en la línea base clásica."
+          "value": "Disponible en KMS y OpenSSL 3.6.5 (SecP384r1MLKEM1024) para la prueba de cripto-agilidad OE5."
+        }
+      ]
+    },
+    {
+      "bom-ref": "qbank-latent-oe5-slhdsa",
+      "name": "SLH-DSA-SHA2-128s (FIPS 205 · latente para CMS y CA raíz en OE5)",
+      "type": "cryptographic-asset",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "128s",
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "properties": [
+        {
+          "name": "qbank:state",
+          "value": "latente"
+        },
+        {
+          "name": "qbank:oe5_scope",
+          "value": "cms_y_ca_raiz"
+        },
+        {
+          "name": "qbank:note",
+          "value": "Firma basada en hashes disponible en OpenSSL 3.6.5 (sin estado); reservada para respaldo ante quiebra de retículos en OE5."
+        }
+      ]
+    },
+    {
+      "bom-ref": "qbank-latent-oe5-hqc",
+      "name": "HQC-128 / x25519_hqc1 (latente experimental vía oqs-provider 0.12.0 para OE5)",
+      "type": "cryptographic-asset",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "128",
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "properties": [
+        {
+          "name": "qbank:state",
+          "value": "latente"
+        },
+        {
+          "name": "qbank:maturity",
+          "value": "experimental"
+        },
+        {
+          "name": "qbank:provider",
+          "value": "oqs-provider 0.12.0 / liboqs 0.16.0"
+        },
+        {
+          "name": "qbank:oe5_scope",
+          "value": "tls_aislado_oqs"
+        },
+        {
+          "name": "qbank:note",
+          "value": "KEM basado en códigos (seleccionado por NIST como respaldo a ML-KEM); reservado para prueba experimental aislada en OE5."
         }
       ]
     }
@@ -1335,7 +1401,7 @@
       "type": "application",
       "version": "0.1.0"
     },
-    "timestamp": "2026-12-06T16:16:44.125582+00:00"
+    "timestamp": "2026-12-06T20:36:31.608477+00:00"
   },
   "serialNumber": "urn:uuid:1a9b8d2e-61c8-4213-84fd-09ad0b14f8cb",
   "version": 1,
