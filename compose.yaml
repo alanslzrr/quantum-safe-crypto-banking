@@ -81,7 +81,7 @@ services:
     environment:
       SERVICE_NAME: kms
       TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519MLKEM768}
-      KMS_ACTIVE_ALG: ${KMS_ACTIVE_ALG:-RSA-2048}
+      KMS_ACTIVE_ALG: ${KMS_ACTIVE_ALG:-ML-KEM-768}
     volumes:
       - ./servicios/kms/app.py:/app/app.py:ro
       - ./infra/servicios/entrypoint_sidecar.sh:/usr/local/bin/entrypoint_sidecar.sh:ro
