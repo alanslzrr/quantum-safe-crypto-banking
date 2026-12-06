@@ -1,0 +1,190 @@
+{
+  "total_chunks_executed": 10,
+  "idempotent_zero_op_chunks": 1,
+  "total_envelopes_rewrapped": 275,
+  "total_cas_conflicts_detected": 1,
+  "total_cas_retries_succeeded": 1,
+  "bytes_before_total": 268576,
+  "bytes_after_total": 595826,
+  "bytes_avg_before": 976.6,
+  "bytes_avg_after": 2166.6,
+  "storage_delta_bytes_per_envelope": 1190.0,
+  "storage_growth_ratio": 2.22,
+  "rewrap_ms_median_across_chunks": 19.09,
+  "chunks": [
+    {
+      "entity_id": "entidad-a",
+      "target_alg": "ML-KEM-768",
+      "rewrapped": 30,
+      "ciphertext_unchanged_verified": 30,
+      "cas_conflicts": 1,
+      "cas_retries_ok": 1,
+      "bytes_before_total": 28325,
+      "bytes_after_total": 64025,
+      "bytes_avg_before": 944.2,
+      "bytes_avg_after": 2134.2,
+      "rewrap_ms_median": 23.66,
+      "rewrap_ms_p95": 51.83,
+      "remaining_non_target": 28,
+      "inventory_after": {
+        "ML-KEM-768": 81,
+        "RSA-2048": 28
+      }
+    },
+    {
+      "entity_id": "entidad-a",
+      "target_alg": "ML-KEM-768",
+      "rewrapped": 28,
+      "ciphertext_unchanged_verified": 28,
+      "cas_conflicts": 0,
+      "cas_retries_ok": 0,
+      "bytes_before_total": 26626,
+      "bytes_after_total": 59946,
+      "bytes_avg_before": 950.9,
+      "bytes_avg_after": 2140.9,
+      "rewrap_ms_median": 20.11,
+      "rewrap_ms_p95": 53.34,
+      "remaining_non_target": 0,
+      "inventory_after": {
+        "ML-KEM-768": 115
+      }
+    },
+    {
+      "entity_id": "entidad-b",
+      "target_alg": "ML-KEM-768",
+      "rewrapped": 30,
+      "ciphertext_unchanged_verified": 30,
+      "cas_conflicts": 0,
+      "cas_retries_ok": 0,
+      "bytes_before_total": 28644,
+      "bytes_after_total": 64344,
+      "bytes_avg_before": 954.8,
+      "bytes_avg_after": 2144.8,
+      "rewrap_ms_median": 19.09,
+      "rewrap_ms_p95": 52.43,
+      "remaining_non_target": 22,
+      "inventory_after": {
+        "ML-KEM-768": 99,
+        "RSA-2048": 22
+      }
+    },
+    {
+      "entity_id": "entidad-b",
+      "target_alg": "ML-KEM-768",
+      "rewrapped": 22,
+      "ciphertext_unchanged_verified": 22,
+      "cas_conflicts": 0,
+      "cas_retries_ok": 0,
+      "bytes_before_total": 21199,
+      "bytes_after_total": 47379,
+      "bytes_avg_before": 963.6,
+      "bytes_avg_after": 2153.6,
+      "rewrap_ms_median": 17.81,
+      "rewrap_ms_p95": 44.19,
+      "remaining_non_target": 0,
+      "inventory_after": {
+        "ML-KEM-768": 129
+      }
+    },
+    {
+      "service": "compensacion",
+      "target_alg": "ML-KEM-768",
+      "rewrapped": 30,
+      "cas_conflicts": 0,
+      "bytes_before_total": 30720,
+      "bytes_after_total": 66420,
+      "bytes_avg_before": 1024,
+      "bytes_avg_after": 2214,
+      "rewrap_ms_median": 5.21,
+      "remaining_non_target": 19,
+      "inventory_after": {
+        "ML-KEM-768": 111,
+        "RSA-2048": 19
+      }
+    },
+    {
+      "service": "compensacion",
+      "target_alg": "ML-KEM-768",
+      "rewrapped": 19,
+      "cas_conflicts": 0,
+      "bytes_before_total": 19456,
+      "bytes_after_total": 42066,
+      "bytes_avg_before": 1024,
+      "bytes_avg_after": 2214,
+      "rewrap_ms_median": 5.28,
+      "remaining_non_target": 0,
+      "inventory_after": {
+        "ML-KEM-768": 133
+      }
+    },
+    {
+      "entity_id": "entidad-a",
+      "target_alg": "ML-KEM-768",
+      "rewrapped": 0,
+      "ciphertext_unchanged_verified": 0,
+      "cas_conflicts": 0,
+      "cas_retries_ok": 0,
+      "bytes_before_total": 0,
+      "bytes_after_total": 0,
+      "bytes_avg_before": 0.0,
+      "bytes_avg_after": 0.0,
+      "rewrap_ms_median": 0.0,
+      "rewrap_ms_p95": 0.0,
+      "remaining_non_target": 0,
+      "inventory_after": {
+        "ML-KEM-768": 143
+      }
+    },
+    {
+      "entity_id": "entidad-a",
+      "target_alg": "ML-KEM-768",
+      "rewrapped": 39,
+      "ciphertext_unchanged_verified": 39,
+      "cas_conflicts": 0,
+      "cas_retries_ok": 0,
+      "bytes_before_total": 37089,
+      "bytes_after_total": 83499,
+      "bytes_avg_before": 951,
+      "bytes_avg_after": 2141,
+      "rewrap_ms_median": 21.28,
+      "rewrap_ms_p95": 59.84,
+      "remaining_non_target": 0,
+      "inventory_after": {
+        "ML-KEM-768": 273
+      }
+    },
+    {
+      "entity_id": "entidad-b",
+      "target_alg": "ML-KEM-768",
+      "rewrapped": 38,
+      "ciphertext_unchanged_verified": 38,
+      "cas_conflicts": 0,
+      "cas_retries_ok": 0,
+      "bytes_before_total": 36581,
+      "bytes_after_total": 81801,
+      "bytes_avg_before": 962.7,
+      "bytes_avg_after": 2152.7,
+      "rewrap_ms_median": 22.3,
+      "rewrap_ms_p95": 56.07,
+      "remaining_non_target": 0,
+      "inventory_after": {
+        "ML-KEM-768": 278
+      }
+    },
+    {
+      "service": "compensacion",
+      "target_alg": "ML-KEM-768",
+      "rewrapped": 39,
+      "cas_conflicts": 0,
+      "bytes_before_total": 39936,
+      "bytes_after_total": 86346,
+      "bytes_avg_before": 1024,
+      "bytes_avg_after": 2214,
+      "rewrap_ms_median": 5.21,
+      "remaining_non_target": 0,
+      "inventory_after": {
+        "ML-KEM-768": 279
+      }
+    }
+  ]
+}
