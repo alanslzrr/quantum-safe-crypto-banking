@@ -63,6 +63,8 @@ def _init_db() -> None:
                 pacs_sig_alg TEXT NOT NULL,
                 batch_id TEXT,
                 audit_envelope_json TEXT,
+                wrap_alg TEXT NOT NULL DEFAULT 'RSA-2048',
+                version INTEGER NOT NULL DEFAULT 1,
                 created_at INTEGER NOT NULL
             )
             """
@@ -79,6 +81,11 @@ def _init_db() -> None:
             )
             """
         )
+        cols = {r["name"] for r in conn.execute("PRAGMA table_info(ordenes)").fetchall()}
+        if "wrap_alg" not in cols:
+            conn.execute("ALTER TABLE ordenes ADD COLUMN wrap_alg TEXT NOT NULL DEFAULT 'RSA-2048'")
+        if "version" not in cols:
+            conn.execute("ALTER TABLE ordenes ADD COLUMN version INTEGER NOT NULL DEFAULT 1")
 
 
 _init_db()
@@ -137,6 +144,11 @@ class CmsPolicyUpdate(BaseModel):
     cms_sign_alg: str
 
 
+class CmsRewrapBatchRequest(BaseModel):
+    target_alg: str = "ML-KEM-768"
+    batch_limit: int = 100
+
+
 @app.post("/admin/politica")
 def update_policy(upd: CmsPolicyUpdate, request: Request) -> dict[str, Any]:
     global CMS_SIGN_ALG
@@ -146,6 +158,97 @@ def update_policy(upd: CmsPolicyUpdate, request: Request) -> dict[str, Any]:
         raise HTTPException(status_code=400, detail=f"CMS_SIGN_ALG no soportado: {upd.cms_sign_alg}")
     CMS_SIGN_ALG = upd.cms_sign_alg
     return health()
+
+
+@app.get("/admin/inventario-sobres")
+def cc_envelope_inventory(request: Request) -> dict[str, Any]:
+    if request.headers.get("x-client-dn") or (request.client and request.client.host not in ("127.0.0.1", "::1")):
+        raise HTTPException(status_code=403, detail="Solo administración local")
+    counts: dict[str, int] = {}
+    total_bytes = 0
+    with _db() as conn:
+        rows = conn.execute("SELECT wrap_alg, LENGTH(audit_envelope_json) AS sz FROM ordenes WHERE audit_envelope_json IS NOT NULL").fetchall()
+    for r in rows:
+        alg = r["wrap_alg"]
+        counts[alg] = counts.get(alg, 0) + 1
+        total_bytes += int(r["sz"] or 0)
+    return {"service": "compensacion", "total_by_alg": counts, "total_rows": len(rows), "total_bytes": total_bytes}
+
+
+@app.post("/admin/revolver-sobres")
+async def cc_rewrap_envelopes_cas(req: CmsRewrapBatchRequest, request: Request) -> dict[str, Any]:
+    import statistics
+
+    if request.headers.get("x-client-dn") or (request.client and request.client.host not in ("127.0.0.1", "::1")):
+        raise HTTPException(status_code=403, detail="Solo administración local")
+    rewrapped = 0
+    cas_conflicts = 0
+    bytes_before_list: list[int] = []
+    bytes_after_list: list[int] = []
+    latencies_ms: list[float] = []
+    with _db() as conn:
+        candidates = conn.execute(
+            "SELECT end_to_end_id FROM ordenes WHERE audit_envelope_json IS NOT NULL AND wrap_alg != ? LIMIT ?",
+            (req.target_alg, req.batch_limit),
+        ).fetchall()
+    async with httpx.AsyncClient(timeout=15.0) as client:
+        for cand in candidates:
+            e2e = cand["end_to_end_id"]
+            for _ in range(3):
+                t0 = time.perf_counter()
+                with _db() as conn:
+                    row = conn.execute(
+                        "SELECT audit_envelope_json, wrap_alg, version FROM ordenes WHERE end_to_end_id = ?",
+                        (e2e,),
+                    ).fetchone()
+                if row is None or row["wrap_alg"] == req.target_alg:
+                    break
+                old_json = row["audit_envelope_json"]
+                old_ver = int(row["version"])
+                old_env = json.loads(old_json)
+                r_kms = await client.post(
+                    f"{EGRESS_BASE}/kms/api/v1/rewrap",
+                    json={"envelope": old_env, "target_alg": req.target_alg},
+                )
+                r_kms.raise_for_status()
+                new_resp = r_kms.json()
+                assert new_resp["ciphertext_b64"] == old_env["ciphertext_b64"]
+                stored_env = {
+                    k: new_resp[k]
+                    for k in (
+                        "key_id", "wrap_alg", "envelope_version", "wrapped_dek_b64",
+                        "kem_ct_b64", "wrap_nonce_b64", "data_nonce_b64", "ciphertext_b64", "aad", "sizes",
+                    )
+                    if k in new_resp
+                }
+                new_json = json.dumps(stored_env)
+                with _db() as conn:
+                    cur = conn.execute(
+                        "UPDATE ordenes SET audit_envelope_json = ?, wrap_alg = ?, version = version + 1 WHERE end_to_end_id = ? AND version = ?",
+                        (new_json, req.target_alg, e2e, old_ver),
+                    )
+                    updated = cur.rowcount
+                if updated == 1:
+                    latencies_ms.append((time.perf_counter() - t0) * 1000.0)
+                    bytes_before_list.append(len(old_json.encode("utf-8")))
+                    bytes_after_list.append(len(new_json.encode("utf-8")))
+                    rewrapped += 1
+                    break
+                cas_conflicts += 1
+    inv = cc_envelope_inventory(request)
+    return {
+        "service": "compensacion",
+        "target_alg": req.target_alg,
+        "rewrapped": rewrapped,
+        "cas_conflicts": cas_conflicts,
+        "bytes_before_total": sum(bytes_before_list),
+        "bytes_after_total": sum(bytes_after_list),
+        "bytes_avg_before": round(statistics.mean(bytes_before_list), 1) if bytes_before_list else 0.0,
+        "bytes_avg_after": round(statistics.mean(bytes_after_list), 1) if bytes_after_list else 0.0,
+        "rewrap_ms_median": round(statistics.median(latencies_ms), 2) if latencies_ms else 0.0,
+        "remaining_non_target": sum(v for k, v in inv["total_by_alg"].items() if k != req.target_alg),
+        "inventory_after": inv["total_by_alg"],
+    }
 
 
 @app.get("/health")
@@ -197,8 +300,8 @@ async def register_order(order: AcceptedOrder) -> dict[str, Any]:
             INSERT INTO ordenes (
                 end_to_end_id, source_entity, target_entity,
                 source_account_id, target_account_id, amount,
-                currency, pacs_sig_alg, batch_id, audit_envelope_json, created_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)
+                currency, pacs_sig_alg, batch_id, audit_envelope_json, wrap_alg, version, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, 1, ?)
             """,
             (
                 order.end_to_end_id,
@@ -210,6 +313,7 @@ async def register_order(order: AcceptedOrder) -> dict[str, Any]:
                 order.currency,
                 order.pacs_sig_alg,
                 json.dumps(audit_env),
+                audit_env["wrap_alg"],
                 int(time.time()),
             ),
         )
