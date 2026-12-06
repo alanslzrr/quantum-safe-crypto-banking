@@ -1,0 +1,826 @@
+{
+  "trials": {
+    "1_tls_mlkem1024": {
+      "trial": "1_tls_mlkem1024",
+      "title": "ML-KEM-768 -> ML-KEM-1024 (SecP384r1MLKEM1024) en TLS externo e interno",
+      "config_before": {
+        "external_groups": "X25519MLKEM768:X25519",
+        "internal_groups": "X25519MLKEM768"
+      },
+      "config_after": {
+        "external_groups": "SecP384r1MLKEM1024:X25519",
+        "internal_groups": "SecP384r1MLKEM1024"
+      },
+      "operational_scope": "Recarga en caliente de 7 configuraciones nginx (nginx -s reload); 0 reinicios, 0 cambios de claves/certificados, 0 líneas de negocio.",
+      "window": {
+        "start_utc": "2026-12-06T20:44:39.152Z",
+        "end_utc": "2026-12-06T20:44:44.576Z",
+        "config_apply_seconds": 0.305,
+        "total_trial_seconds": 5.424,
+        "restore_seconds": 0.315
+      },
+      "wire_before": {
+        "external": {
+          "target": "pasarela-a:8443",
+          "mtls": false,
+          "offered_groups": "X25519MLKEM768",
+          "rc": 0,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "X25519MLKEM768",
+          "peer_signature_type": "rsa_pss_rsae_sha256",
+          "verify": "0 (ok)",
+          "http_status": null,
+          "x_tls_curve_header": null,
+          "client_hello_bytes": 1407,
+          "server_hello_bytes": 1210,
+          "server_key_share_hex": "0x11ec",
+          "server_key_exchange_bytes": 1120,
+          "hello_retry_requests": 0,
+          "handshake_bytes_no_tickets": 3944,
+          "handshake_bytes_with_tickets": 4474,
+          "single_probe_ms": 7.82
+        },
+        "internal_mtls": {
+          "target": "kms:9443",
+          "mtls": true,
+          "offered_groups": "X25519MLKEM768",
+          "rc": 0,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "X25519MLKEM768",
+          "peer_signature_type": "mldsa65",
+          "verify": "0 (ok)",
+          "http_status": null,
+          "x_tls_curve_header": null,
+          "client_hello_bytes": 1400,
+          "server_hello_bytes": 1210,
+          "server_key_share_hex": "0x11ec",
+          "server_key_exchange_bytes": 1120,
+          "hello_retry_requests": 0,
+          "handshake_bytes_no_tickets": 26417,
+          "handshake_bytes_with_tickets": 38291,
+          "single_probe_ms": 15.35
+        }
+      },
+      "wire_after_all_endpoints": [
+        {
+          "target": "pasarela-a:8443",
+          "mtls": false,
+          "offered_groups": "SecP384r1MLKEM1024",
+          "rc": 0,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "SecP384r1MLKEM1024",
+          "peer_signature_type": "rsa_pss_rsae_sha256",
+          "verify": "0 (ok)",
+          "http_status": null,
+          "x_tls_curve_header": null,
+          "client_hello_bytes": 1856,
+          "server_hello_bytes": 1755,
+          "server_key_share_hex": "0x11ed",
+          "server_key_exchange_bytes": 1665,
+          "hello_retry_requests": 0,
+          "handshake_bytes_no_tickets": 4938,
+          "handshake_bytes_with_tickets": 5468,
+          "single_probe_ms": 7.11
+        },
+        {
+          "target": "pasarela-b:8443",
+          "mtls": false,
+          "offered_groups": "SecP384r1MLKEM1024",
+          "rc": 0,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "SecP384r1MLKEM1024",
+          "peer_signature_type": "rsa_pss_rsae_sha256",
+          "verify": "0 (ok)",
+          "http_status": null,
+          "x_tls_curve_header": null,
+          "client_hello_bytes": 1856,
+          "server_hello_bytes": 1755,
+          "server_key_share_hex": "0x11ed",
+          "server_key_exchange_bytes": 1665,
+          "hello_retry_requests": 0,
+          "handshake_bytes_no_tickets": 4938,
+          "handshake_bytes_with_tickets": 5468,
+          "single_probe_ms": 6.93
+        },
+        {
+          "target": "pasarela-a:8443",
+          "mtls": false,
+          "offered_groups": "X25519",
+          "rc": 0,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "X25519, 253 bits",
+          "peer_signature_type": "rsa_pss_rsae_sha256",
+          "verify": "0 (ok)",
+          "http_status": null,
+          "x_tls_curve_header": null,
+          "client_hello_bytes": 229,
+          "server_hello_bytes": 122,
+          "server_key_share_hex": "0x001d",
+          "server_key_exchange_bytes": 32,
+          "hello_retry_requests": 0,
+          "handshake_bytes_no_tickets": 1688,
+          "handshake_bytes_with_tickets": 2218,
+          "single_probe_ms": 4.47
+        },
+        {
+          "target": "kms:9443",
+          "mtls": true,
+          "offered_groups": "SecP384r1MLKEM1024",
+          "rc": 0,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "SecP384r1MLKEM1024",
+          "peer_signature_type": "mldsa65",
+          "verify": "0 (ok)",
+          "http_status": null,
+          "x_tls_curve_header": null,
+          "client_hello_bytes": 1849,
+          "server_hello_bytes": 1755,
+          "server_key_share_hex": "0x11ed",
+          "server_key_exchange_bytes": 1665,
+          "hello_retry_requests": 0,
+          "handshake_bytes_no_tickets": 27411,
+          "handshake_bytes_with_tickets": 39269,
+          "single_probe_ms": 12.55
+        },
+        {
+          "target": "identidad:9443",
+          "mtls": true,
+          "offered_groups": "SecP384r1MLKEM1024",
+          "rc": 0,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "SecP384r1MLKEM1024",
+          "peer_signature_type": "mldsa65",
+          "verify": "0 (ok)",
+          "http_status": null,
+          "x_tls_curve_header": null,
+          "client_hello_bytes": 1855,
+          "server_hello_bytes": 1755,
+          "server_key_share_hex": "0x11ed",
+          "server_key_exchange_bytes": 1665,
+          "hello_retry_requests": 0,
+          "handshake_bytes_no_tickets": 27435,
+          "handshake_bytes_with_tickets": 39325,
+          "single_probe_ms": 12.14
+        },
+        {
+          "target": "compensacion:9443",
+          "mtls": true,
+          "offered_groups": "SecP384r1MLKEM1024",
+          "rc": 0,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "SecP384r1MLKEM1024",
+          "peer_signature_type": "mldsa65",
+          "verify": "0 (ok)",
+          "http_status": null,
+          "x_tls_curve_header": null,
+          "client_hello_bytes": 1858,
+          "server_hello_bytes": 1755,
+          "server_key_share_hex": "0x11ed",
+          "server_key_exchange_bytes": 1665,
+          "hello_retry_requests": 0,
+          "handshake_bytes_no_tickets": 27447,
+          "handshake_bytes_with_tickets": 39337,
+          "single_probe_ms": 21.6
+        },
+        {
+          "target": "pagos-a:9443",
+          "mtls": true,
+          "offered_groups": "SecP384r1MLKEM1024",
+          "rc": 0,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "SecP384r1MLKEM1024",
+          "peer_signature_type": "mldsa65",
+          "verify": "0 (ok)",
+          "http_status": null,
+          "x_tls_curve_header": null,
+          "client_hello_bytes": 1853,
+          "server_hello_bytes": 1755,
+          "server_key_share_hex": "0x11ed",
+          "server_key_exchange_bytes": 1665,
+          "hello_retry_requests": 0,
+          "handshake_bytes_no_tickets": 27427,
+          "handshake_bytes_with_tickets": 39317,
+          "single_probe_ms": 14.8
+        },
+        {
+          "target": "pagos-b:9443",
+          "mtls": true,
+          "offered_groups": "SecP384r1MLKEM1024",
+          "rc": 0,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "SecP384r1MLKEM1024",
+          "peer_signature_type": "mldsa65",
+          "verify": "0 (ok)",
+          "http_status": null,
+          "x_tls_curve_header": null,
+          "client_hello_bytes": 1853,
+          "server_hello_bytes": 1755,
+          "server_key_share_hex": "0x11ed",
+          "server_key_exchange_bytes": 1665,
+          "hello_retry_requests": 0,
+          "handshake_bytes_no_tickets": 27427,
+          "handshake_bytes_with_tickets": 39317,
+          "single_probe_ms": 12.98
+        }
+      ],
+      "negative_control_old_group_rejected_on_strict_mtls": {
+        "offered_groups": "X25519MLKEM768",
+        "rejected": true,
+        "rc": 1
+      },
+      "handshake_benchmark_200": {
+        "external_x25519mlkem768": {
+          "target": "pasarela-a:8443",
+          "mtls": false,
+          "groups_requested": "X25519MLKEM768",
+          "negotiated": {
+            "protocol": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384",
+            "negotiated_group": "X25519MLKEM768",
+            "peer_signature_type": "rsa_pss_rsae_sha256",
+            "verify_return_code": "0 (ok)"
+          },
+          "warmup_discarded": 20,
+          "count_planned": 200,
+          "completed": 200,
+          "errors": 0,
+          "elapsed_seconds": 0.126,
+          "handshakes_per_second": 1589.02,
+          "latency_ms": {
+            "median": 0.612,
+            "p95": 0.68,
+            "mean": 0.62,
+            "min": 0.568,
+            "max": 0.777
+          }
+        },
+        "external_secp384r1mlkem1024": {
+          "target": "pasarela-a:8443",
+          "mtls": false,
+          "groups_requested": "SecP384r1MLKEM1024",
+          "negotiated": {
+            "protocol": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384",
+            "negotiated_group": "SecP384r1MLKEM1024",
+            "peer_signature_type": "rsa_pss_rsae_sha256",
+            "verify_return_code": "0 (ok)"
+          },
+          "warmup_discarded": 20,
+          "count_planned": 200,
+          "completed": 200,
+          "errors": 0,
+          "elapsed_seconds": 0.538,
+          "handshakes_per_second": 371.89,
+          "latency_ms": {
+            "median": 2.62,
+            "p95": 3.147,
+            "mean": 2.662,
+            "min": 2.245,
+            "max": 4.187
+          }
+        },
+        "internal_mtls_x25519mlkem768": {
+          "target": "kms:9443",
+          "mtls": true,
+          "groups_requested": "X25519MLKEM768",
+          "negotiated": {
+            "protocol": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384",
+            "negotiated_group": "X25519MLKEM768",
+            "peer_signature_type": "mldsa65",
+            "verify_return_code": "0 (ok)"
+          },
+          "warmup_discarded": 20,
+          "count_planned": 200,
+          "completed": 200,
+          "errors": 0,
+          "elapsed_seconds": 0.315,
+          "handshakes_per_second": 634.69,
+          "latency_ms": {
+            "median": 1.458,
+            "p95": 2.406,
+            "mean": 1.564,
+            "min": 0.914,
+            "max": 3.798
+          }
+        },
+        "internal_mtls_secp384r1mlkem1024": {
+          "target": "kms:9443",
+          "mtls": true,
+          "groups_requested": "SecP384r1MLKEM1024",
+          "negotiated": {
+            "protocol": "TLSv1.3",
+            "cipher": "TLS_AES_256_GCM_SHA384",
+            "negotiated_group": "SecP384r1MLKEM1024",
+            "peer_signature_type": "mldsa65",
+            "verify_return_code": "0 (ok)"
+          },
+          "warmup_discarded": 20,
+          "count_planned": 200,
+          "completed": 200,
+          "errors": 0,
+          "elapsed_seconds": 0.647,
+          "handshakes_per_second": 308.96,
+          "latency_ms": {
+            "median": 3.089,
+            "p95": 4.159,
+            "mean": 3.211,
+            "min": 2.466,
+            "max": 6.566
+          }
+        }
+      },
+      "functional_flows_during_trial": {
+        "summary": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "tls_curve_observed": "X25519",
+          "token_alg": "ML-DSA-65",
+          "token_signature_bytes": 3309
+        },
+        "checks": [
+          "flujo_1_alta_cliente",
+          "flujo_2_consulta_saldo",
+          "flujo_3_transferencia_interna",
+          "flujo_4_transferencia_interbancaria",
+          "flujo_5_liquidacion_lotes",
+          "cliente_heredado"
+        ],
+        "jwks_active_alg": "ML-DSA-65",
+        "pasarela_a_external_groups": "SecP384r1MLKEM1024:X25519",
+        "pasarela_a_internal_groups": "SecP384r1MLKEM1024"
+      },
+      "restored_reference_verified": {
+        "external_group": "X25519MLKEM768",
+        "internal_group": "X25519MLKEM768"
+      }
+    },
+    "2_kms_mlkem1024": {
+      "trial": "2_kms_mlkem1024",
+      "title": "ML-KEM-768 -> ML-KEM-1024 en el KMS",
+      "config_before": {
+        "active_alg": "ML-KEM-768",
+        "key_id": "kek-mlkem768-v1"
+      },
+      "config_after": {
+        "active_alg": "ML-KEM-1024",
+        "key_id": "kek-mlkem1024-v1"
+      },
+      "operational_scope": "Cambio de política en caliente vía POST /admin/politica en KMS; 0 reinicios, 0 recifrado de datos AES-256-GCM, 0 líneas de negocio.",
+      "window": {
+        "start_utc": "2026-12-06T20:44:45.419Z",
+        "end_utc": "2026-12-06T20:44:47.438Z",
+        "config_apply_seconds": 0.071,
+        "total_trial_seconds": 2.02,
+        "restore_seconds": 0.089
+      },
+      "envelope_comparison": {
+        "mlkem768_kem_ct_bytes": 1088,
+        "mlkem1024_kem_ct_bytes": 1568,
+        "kem_ct_delta_bytes": 480,
+        "mlkem768_json_bytes": 1980,
+        "mlkem1024_json_bytes": 2623,
+        "json_delta_bytes": 643,
+        "json_ratio": 1.32
+      },
+      "interoperability_checks": {
+        "read_previous_mlkem768_under_mlkem1024": true,
+        "read_new_mlkem1024_under_mlkem1024": true,
+        "rewrap_768_to_1024_ciphertext_byte_identical": true,
+        "read_mlkem1024_after_restore_to_mlkem768": true
+      },
+      "pagos_a_inventory_during_trial": {
+        "entity_id": "entidad-a",
+        "tables": {
+          "clientes_pii": {
+            "counts": {
+              "ML-KEM-768": 110,
+              "ML-KEM-1024": 4
+            },
+            "total_rows": 114,
+            "total_bytes": 243020
+          },
+          "ordenes_auditoria": {
+            "counts": {
+              "ML-KEM-768": 2287,
+              "ML-KEM-1024": 2
+            },
+            "total_rows": 2289,
+            "total_bytes": 4876095
+          }
+        },
+        "total_by_alg": {
+          "ML-KEM-768": 2397,
+          "ML-KEM-1024": 6
+        },
+        "total_bytes": 5119115
+      },
+      "microbenchmark_1000_iter": {
+        "ML-KEM-768": {
+          "kem_ct_bytes": 1088,
+          "wrap_ms_median": 0.0099,
+          "unwrap_ms_median": 0.0136
+        },
+        "ML-KEM-1024": {
+          "kem_ct_bytes": 1568,
+          "wrap_ms_median": 0.0123,
+          "unwrap_ms_median": 0.0174
+        }
+      },
+      "functional_flows_during_trial": {
+        "summary": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "tls_curve_observed": "X25519",
+          "token_alg": "ML-DSA-65",
+          "token_signature_bytes": 3309
+        },
+        "kms_active_alg_observed": "ML-KEM-1024",
+        "jwks_active_alg": "ML-DSA-65"
+      },
+      "restored_reference_verified": {
+        "active_alg": "ML-KEM-768",
+        "rewrap_back_to_768": {
+          "qbank-pagos-a": {
+            "rewrapped": 6,
+            "inventory_after": {
+              "ML-KEM-768": 2403
+            }
+          },
+          "qbank-pagos-b": {
+            "rewrapped": 3,
+            "inventory_after": {
+              "ML-KEM-768": 2339
+            }
+          },
+          "qbank-compensacion": {
+            "rewrapped": 2,
+            "inventory_after": {
+              "ML-KEM-768": 2289
+            }
+          }
+        }
+      }
+    },
+    "3a_cms_slhdsa": {
+      "trial": "3a_cms_slhdsa",
+      "title": "ML-DSA-65 -> SLH-DSA-SHA2-128f (RFC 9814) en CMS conservando ML-DSA-65 en JWS",
+      "config_before": {
+        "cms_sign_alg": "ML-DSA-65",
+        "jws_active_alg": "ML-DSA-65"
+      },
+      "config_after": {
+        "cms_sign_alg": "SLH-DSA-SHA2-128f",
+        "jws_active_alg": "ML-DSA-65"
+      },
+      "operational_scope": "Cambio de política CMS en caliente vía POST /admin/politica + credenciales dedicadas /pki/cms/*-slh-dsa-sha2-128f.{crt,key}; 0 reinicios, JWS intacto en ML-DSA-65, 0 líneas de negocio.",
+      "window": {
+        "start_utc": "2026-12-06T20:45:49.183Z",
+        "end_utc": "2026-12-06T20:45:50.968Z",
+        "config_apply_seconds": 0.074,
+        "total_trial_seconds": 1.786,
+        "restore_seconds": 0.071
+      },
+      "batch_observed": {
+        "batch_id": "LOTE-1796589949-497d6efb",
+        "cms_alg": "SLH-DSA-SHA2-128f",
+        "cms_der_bytes": 35606,
+        "openssl_inspection": {
+          "cms_der_bytes": 35606,
+          "algorithms_in_cms_structure": [
+            "SLH-DSA-SHA2-128f",
+            "sha256"
+          ],
+          "slhdsa_oid_present": true,
+          "sha256_digest_present": true,
+          "openssl_verify_ok": true,
+          "openssl_verify_msg": "CMS Verification successful",
+          "tamper_1byte_rejected": true
+        }
+      },
+      "cms_microbenchmark_15_iter": {
+        "RSA-2048": {
+          "md": "sha256",
+          "der_bytes": 1903,
+          "sign_ms_median": 2.39,
+          "verify_ms_median": 1.5
+        },
+        "ML-DSA-65": {
+          "md": "sha512",
+          "der_bytes": 9718,
+          "sign_ms_median": 2.27,
+          "verify_ms_median": 1.67
+        },
+        "SLH-DSA-SHA2-128f": {
+          "md": "sha256",
+          "der_bytes": 35335,
+          "sign_ms_median": 8.96,
+          "verify_ms_median": 2.53
+        }
+      },
+      "functional_flows_during_trial": {
+        "summary": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "tls_curve_observed": "X25519",
+          "token_alg": "ML-DSA-65",
+          "token_signature_bytes": 3309
+        },
+        "jwks_active_alg_preserved": "ML-DSA-65",
+        "cms_alg_observed": "SLH-DSA-SHA2-128f",
+        "liquidacion_idempotencia_ok": true
+      },
+      "restored_reference_verified": {
+        "cms_sign_alg": "ML-DSA-65",
+        "historical_slhdsa_batch_still_verifiable_in_pagos_a": true,
+        "pagos_a_idempotent_replay_already_settled": true
+      }
+    },
+    "3b_pki_slhdsa_root": {
+      "trial": "3b_pki_slhdsa_root",
+      "title": "ML-DSA-65 -> SLH-DSA-SHA2-128f como CA raíz PKI interna (+ hojas ML-DSA-65) y límite de hoja TLS 1.3",
+      "config_before": {
+        "internal_pki_ca": "ML-DSA-65",
+        "internal_pki_leaf": "ML-DSA-65",
+        "jws_active_alg": "ML-DSA-65"
+      },
+      "config_after": {
+        "internal_pki_ca": "SLH-DSA-SHA2-128f",
+        "internal_pki_leaf": "ML-DSA-65",
+        "jws_active_alg": "ML-DSA-65"
+      },
+      "operational_scope": "Emisión de CA raíz SLH-DSA-SHA2-128f + 7 hojas ML-DSA-65 y rotación dual en caliente (21 recargas nginx -s reload); 0 reinicios, JWS en ML-DSA-65, 0 líneas de negocio.",
+      "tls13_slhdsa_leaf_limitation": {
+        "x509_slhdsa_leaf_issued": true,
+        "tls13_s_server_rc": 1,
+        "tls13_s_server_error": "error setting certificate\n20B0F185FFFF0000:error:0A0000F7:SSL routines:ssl_set_cert:unknown certificate type:ssl/ssl_rsa.c:270:\nUsing default temp DH parameters"
+      },
+      "window": {
+        "start_utc": "2026-12-06T20:45:51.389Z",
+        "end_utc": "2026-12-06T20:45:56.929Z",
+        "pki_generation_seconds": 0.334,
+        "dual_rotation_21_reloads_seconds": 1.71,
+        "total_trial_seconds": 5.539,
+        "restore_dual_rotation_seconds": 1.666
+      },
+      "certificate_comparison": {
+        "mldsa_ca": {
+          "path": "/pki/internal/mldsa/ca.crt",
+          "subject": "O=QBank, CN=QBank-Internal-CA-ML-DSA-65",
+          "issuer": "O=QBank, CN=QBank-Internal-CA-ML-DSA-65",
+          "signature_algorithm": "ML-DSA-65",
+          "public_key_algorithm": "ML-DSA-65",
+          "der_bytes": 5578
+        },
+        "mldsa_leaf_kms": {
+          "path": "/pki/internal/mldsa/kms.crt",
+          "subject": "O=QBank, CN=kms.qbank.local",
+          "issuer": "O=QBank, CN=QBank-Internal-CA-ML-DSA-65",
+          "signature_algorithm": "ML-DSA-65",
+          "public_key_algorithm": "ML-DSA-65",
+          "der_bytes": 5656
+        },
+        "slhdsa_ca": {
+          "path": "/pki/internal/slhdsa/ca.crt",
+          "subject": "O=QBank, CN=QBank-Internal-CA-SLH-DSA-CA-ML-DSA-LEAF",
+          "issuer": "O=QBank, CN=QBank-Internal-CA-SLH-DSA-CA-ML-DSA-LEAF",
+          "signature_algorithm": "SLH-DSA-SHA2-128f",
+          "public_key_algorithm": "SLH-DSA-SHA2-128f",
+          "der_bytes": 17459
+        },
+        "slhdsa_signed_leaf_kms": {
+          "path": "/pki/internal/slhdsa/kms.crt",
+          "subject": "O=QBank, CN=kms.qbank.local",
+          "issuer": "O=QBank, CN=QBank-Internal-CA-SLH-DSA-CA-ML-DSA-LEAF",
+          "signature_algorithm": "SLH-DSA-SHA2-128f",
+          "public_key_algorithm": "ML-DSA-65",
+          "der_bytes": 19448
+        }
+      },
+      "mtls_wire_probes_all_5_sidecars": [
+        {
+          "target": "kms:9443",
+          "mtls": true,
+          "offered_groups": "X25519MLKEM768",
+          "rc": 0,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "X25519MLKEM768",
+          "peer_signature_type": "mldsa65",
+          "verify": "0 (ok)",
+          "http_status": null,
+          "x_tls_curve_header": null,
+          "client_hello_bytes": 1400,
+          "server_hello_bytes": 1210,
+          "server_key_share_hex": "0x11ec",
+          "server_key_exchange_bytes": 1120,
+          "hello_retry_requests": 0,
+          "handshake_bytes_no_tickets": 65895,
+          "handshake_bytes_with_tickets": 105369,
+          "single_probe_ms": 12.96
+        },
+        {
+          "target": "identidad:9443",
+          "mtls": true,
+          "offered_groups": "X25519MLKEM768",
+          "rc": 0,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "X25519MLKEM768",
+          "peer_signature_type": "mldsa65",
+          "verify": "0 (ok)",
+          "http_status": null,
+          "x_tls_curve_header": null,
+          "client_hello_bytes": 1406,
+          "server_hello_bytes": 1210,
+          "server_key_share_hex": "0x11ec",
+          "server_key_exchange_bytes": 1120,
+          "hello_retry_requests": 0,
+          "handshake_bytes_no_tickets": 65919,
+          "handshake_bytes_with_tickets": 105393,
+          "single_probe_ms": 14.02
+        },
+        {
+          "target": "compensacion:9443",
+          "mtls": true,
+          "offered_groups": "X25519MLKEM768",
+          "rc": 0,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "X25519MLKEM768",
+          "peer_signature_type": "mldsa65",
+          "verify": "0 (ok)",
+          "http_status": null,
+          "x_tls_curve_header": null,
+          "client_hello_bytes": 1409,
+          "server_hello_bytes": 1210,
+          "server_key_share_hex": "0x11ec",
+          "server_key_exchange_bytes": 1120,
+          "hello_retry_requests": 0,
+          "handshake_bytes_no_tickets": 65931,
+          "handshake_bytes_with_tickets": 105405,
+          "single_probe_ms": 13.83
+        },
+        {
+          "target": "pagos-a:9443",
+          "mtls": true,
+          "offered_groups": "X25519MLKEM768",
+          "rc": 0,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "X25519MLKEM768",
+          "peer_signature_type": "mldsa65",
+          "verify": "0 (ok)",
+          "http_status": null,
+          "x_tls_curve_header": null,
+          "client_hello_bytes": 1404,
+          "server_hello_bytes": 1210,
+          "server_key_share_hex": "0x11ec",
+          "server_key_exchange_bytes": 1120,
+          "hello_retry_requests": 0,
+          "handshake_bytes_no_tickets": 65911,
+          "handshake_bytes_with_tickets": 105385,
+          "single_probe_ms": 14.55
+        },
+        {
+          "target": "pagos-b:9443",
+          "mtls": true,
+          "offered_groups": "X25519MLKEM768",
+          "rc": 0,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "X25519MLKEM768",
+          "peer_signature_type": "mldsa65",
+          "verify": "0 (ok)",
+          "http_status": null,
+          "x_tls_curve_header": null,
+          "client_hello_bytes": 1404,
+          "server_hello_bytes": 1210,
+          "server_key_share_hex": "0x11ec",
+          "server_key_exchange_bytes": 1120,
+          "hello_retry_requests": 0,
+          "handshake_bytes_no_tickets": 65911,
+          "handshake_bytes_with_tickets": 105385,
+          "single_probe_ms": 13.58
+        }
+      ],
+      "negative_control_retired_mldsa_ca_rejected": {
+        "rc": 0,
+        "http_status": null,
+        "rejected": true
+      },
+      "mtls_handshake_benchmark_200": {
+        "target": "kms:9443",
+        "mtls": true,
+        "groups_requested": "X25519MLKEM768",
+        "negotiated": {
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "X25519MLKEM768",
+          "peer_signature_type": "mldsa65",
+          "verify_return_code": "0 (ok)"
+        },
+        "warmup_discarded": 20,
+        "count_planned": 200,
+        "completed": 200,
+        "errors": 0,
+        "elapsed_seconds": 0.497,
+        "handshakes_per_second": 402.35,
+        "latency_ms": {
+          "median": 2.348,
+          "p95": 3.493,
+          "mean": 2.469,
+          "min": 1.631,
+          "max": 4.918
+        }
+      },
+      "functional_flows_during_trial": {
+        "summary": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate_pct": 100.0,
+          "tls_curve_observed": "X25519",
+          "token_alg": "ML-DSA-65",
+          "token_signature_bytes": 3309
+        },
+        "jwks_active_alg_preserved": "ML-DSA-65"
+      },
+      "restored_reference_verified": {
+        "mtls_verify": "0 (ok)",
+        "handshake_bytes_no_tickets": 26417
+      }
+    }
+  },
+  "generated_utc": "2026-12-06T20:45:49.091Z",
+  "business_code_verification": {
+    "baseline_commit": "4bc318a68b0afe4d25e0ec4c3840897dac405438",
+    "head_commit": "4bc318a68b0afe4d25e0ec4c3840897dac405438",
+    "servicios_diff_lines": 0,
+    "servicios_working_tree_clean": true,
+    "zero_business_lines_modified": true
+  },
+  "final_reference_state": {
+    "summary": {
+      "passed": 6,
+      "total": 6,
+      "pass_rate_pct": 100.0,
+      "tls_curve_observed": "X25519",
+      "token_alg": "ML-DSA-65",
+      "token_signature_bytes": 3309
+    },
+    "topology_health": {
+      "pasarela_a": {
+        "status": "ok",
+        "gateway": "pasarela-a",
+        "external_groups": "X25519MLKEM768:X25519",
+        "internal_groups": "X25519MLKEM768"
+      },
+      "pasarela_b": {
+        "status": "ok",
+        "gateway": "pasarela-b",
+        "external_groups": "X25519MLKEM768:X25519",
+        "internal_groups": "X25519MLKEM768"
+      },
+      "kms": {
+        "status": "ok",
+        "service": "kms",
+        "active_alg": "ML-KEM-768",
+        "active_key_id": "kek-mlkem768-v1",
+        "rsa_kek_state": "custody_disabled",
+        "readable_key_ids": [
+          "kek-mlkem768-v1",
+          "kek-mlkem1024-v1"
+        ],
+        "key_protection_note": "Entorno experimental sin HSM: KEK privadas únicamente en memoria volátil del proceso."
+      },
+      "compensacion": {
+        "status": "ok",
+        "service": "compensacion",
+        "cms_sign_alg": "ML-DSA-65",
+        "pending_orders": 0,
+        "settled_batches": 51
+      },
+      "jwks_active_alg": "ML-DSA-65"
+    },
+    "business_code_verification_after": {
+      "baseline_commit": "4bc318a68b0afe4d25e0ec4c3840897dac405438",
+      "head_commit": "4bc318a68b0afe4d25e0ec4c3840897dac405438",
+      "servicios_diff_lines": 0,
+      "servicios_working_tree_clean": true,
+      "zero_business_lines_modified": true
+    }
+  }
+}
