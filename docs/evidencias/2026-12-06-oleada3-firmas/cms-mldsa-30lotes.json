@@ -1,0 +1,26 @@
+{
+  "batches_planned": 30,
+  "orders_per_batch": 10,
+  "completed": 30,
+  "errors": 0,
+  "cms_alg": "ML-DSA-65",
+  "cms_der_bytes_median": 11658,
+  "cms_der_bytes_min": 11658,
+  "cms_der_bytes_max": 11658,
+  "duration_ms": {
+    "median": 895.78,
+    "p95": 1281.57,
+    "mean": 818.22,
+    "stdev": 322.93,
+    "min": 248.64,
+    "max": 1366.77
+  },
+  "comparison_vs_classical_rsa2048": {
+    "classical_p50_ms": 593.81,
+    "classical_p95_ms": 1038.53,
+    "classical_der_bytes": 3793,
+    "der_delta_bytes": 7865,
+    "der_ratio": 3.07,
+    "sig_ratio_mldsa65_3309B_vs_rsa2048_256B": 12.93
+  }
+}
