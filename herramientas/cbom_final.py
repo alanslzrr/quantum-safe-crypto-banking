@@ -169,7 +169,9 @@ def main() -> int:
         "9/9 activos priorizados migrados (8 alta + 1 media), 5 conservados y 4 excepciones justificadas."
     )
 
-    # Eliminar los 4 activos latentes de la línea base que ahora ya están activos (mantener solo ML-KEM-1024 y SLH-DSA como latentes OE5)
+    # Eliminar los 3 activos latentes de la línea base que pasaron a activos en Oleadas 2–4
+    # y registrar de forma explícita los 3 activos latentes reservados para OE5
+    # (ML-KEM-1024, SLH-DSA-SHA2-128s y HQC-128 experimental vía oqs-provider).
     new_components = []
     comparison_rows = []
     migrated_count = 0
@@ -182,6 +184,12 @@ def main() -> int:
         if props.get("qbank:state") == "latente":
             if "ML-DSA-65" in c["name"] or "ML-KEM-768" in c["name"]:
                 continue  # Ya pasaron de latentes a activos en Oleadas 2–4
+            # Actualizar descripción de ML-KEM-1024 para reflejar OE5
+            c["properties"] = [
+                {"name": "qbank:state", "value": "latente"},
+                {"name": "qbank:oe5_scope", "value": "kms_y_tls_hibrido"},
+                {"name": "qbank:note", "value": "Disponible en KMS y OpenSSL 3.6.5 (SecP384r1MLKEM1024) para la prueba de cripto-agilidad OE5."},
+            ]
             new_components.append(c)
             continue
 
@@ -229,6 +237,49 @@ def main() -> int:
             })
         new_components.append(c)
 
+    # Añadir SLH-DSA-SHA2-128s (FIPS 205) y HQC-128 (experimental vía oqs-provider)
+    # como activos latentes declarados para la fase de cripto-agilidad (OE5).
+    new_components.extend([
+        {
+            "bom-ref": "qbank-latent-oe5-slhdsa",
+            "name": "SLH-DSA-SHA2-128s (FIPS 205 · latente para CMS y CA raíz en OE5)",
+            "type": "cryptographic-asset",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "signature",
+                    "parameterSetIdentifier": "128s",
+                    "nistQuantumSecurityLevel": 1,
+                },
+            },
+            "properties": [
+                {"name": "qbank:state", "value": "latente"},
+                {"name": "qbank:oe5_scope", "value": "cms_y_ca_raiz"},
+                {"name": "qbank:note", "value": "Firma basada en hashes disponible en OpenSSL 3.6.5 (sin estado); reservada para respaldo ante quiebra de retículos en OE5."},
+            ],
+        },
+        {
+            "bom-ref": "qbank-latent-oe5-hqc",
+            "name": "HQC-128 / x25519_hqc1 (latente experimental vía oqs-provider 0.12.0 para OE5)",
+            "type": "cryptographic-asset",
+            "cryptoProperties": {
+                "assetType": "algorithm",
+                "algorithmProperties": {
+                    "primitive": "kem",
+                    "parameterSetIdentifier": "128",
+                    "nistQuantumSecurityLevel": 1,
+                },
+            },
+            "properties": [
+                {"name": "qbank:state", "value": "latente"},
+                {"name": "qbank:maturity", "value": "experimental"},
+                {"name": "qbank:provider", "value": "oqs-provider 0.12.0 / liboqs 0.16.0"},
+                {"name": "qbank:oe5_scope", "value": "tls_aislado_oqs"},
+                {"name": "qbank:note", "value": "KEM basado en códigos (seleccionado por NIST como respaldo a ML-KEM); reservado para prueba experimental aislada en OE5."},
+            ],
+        },
+    ])
+
     final_bom["components"] = new_components
     cbom_str = json.dumps(final_bom, indent=2, ensure_ascii=False)
     err = JsonStrictValidator(SchemaVersion.V1_6).validate_str(cbom_str)
@@ -245,7 +296,11 @@ def main() -> int:
         "medium_priority_migrated": "1/1 (100.0%)",
         "conserved_quantum_safe_assets": conserved_count,
         "justified_exceptions_remaining": exception_count,
-        "latent_oe5_assets_remaining": ["SLH-DSA (compensacion)", "ML-KEM-1024 (kms)"],
+        "latent_oe5_assets_remaining": [
+            "ML-KEM-1024 (KMS y TLS híbrido SecP384r1MLKEM1024)",
+            "SLH-DSA-SHA2-128s (CMS y CA raíz en OpenSSL 3.6.5)",
+            "HQC-128 / x25519_hqc1 (experimental vía oqs-provider 0.12.0 en entorno aislado)",
+        ],
         "theia_post_migration_finding": {
             "theia_rsa_certificates_detected_in_pki": len(theia_certs),
             "theia_pqc_certificates_detected": len(theia_pqc_certs_detected),

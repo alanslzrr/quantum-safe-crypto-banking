@@ -6,8 +6,9 @@
   "conserved_quantum_safe_assets": 5,
   "justified_exceptions_remaining": 4,
   "latent_oe5_assets_remaining": [
-    "SLH-DSA (compensacion)",
-    "ML-KEM-1024 (kms)"
+    "ML-KEM-1024 (KMS y TLS híbrido SecP384r1MLKEM1024)",
+    "SLH-DSA-SHA2-128s (CMS y CA raíz en OpenSSL 3.6.5)",
+    "HQC-128 / x25519_hqc1 (experimental vía oqs-provider 0.12.0 en entorno aislado)"
   ],
   "theia_post_migration_finding": {
     "theia_rsa_certificates_detected_in_pki": 15,
