@@ -1,0 +1,227 @@
+{
+  "schema_validated": "CycloneDX 1.6 (strict)",
+  "prioritized_assets_migrated": "9/9 (100.0%)",
+  "high_priority_migrated": "8/8 (100.0%)",
+  "medium_priority_migrated": "1/1 (100.0%)",
+  "conserved_quantum_safe_assets": 5,
+  "justified_exceptions_remaining": 4,
+  "latent_oe5_assets_remaining": [
+    "SLH-DSA (compensacion)",
+    "ML-KEM-1024 (kms)"
+  ],
+  "theia_post_migration_finding": {
+    "theia_rsa_certificates_detected_in_pki": 15,
+    "theia_pqc_certificates_detected": 0,
+    "theia_unknown_algorithm_errors": 25,
+    "openssl36_internal_mldsa65_certificates_verified": 8,
+    "openssl36_cms_mldsa65_certificates_verified": 2,
+    "note": "Confirmada empíricamente la predicción de Fase 2: CBOMkit-theia v1.1.2 lanza 25 errores 'x.509 certificate has unknown algorithm' y detecta 0 certificados X.509 ML-DSA-65/SLH-DSA (solo parsea los RSA-2048 externos y archivados), por lo que OpenSSL 3.6.5 resulta imprescindible para acreditar los 10 certificados PQC activos (8 mTLS + 2 CMS)."
+  },
+  "pqaudit_external_scores": {
+    "pasarela-a:8443": 80,
+    "pasarela-b:8443": 80
+  },
+  "live_runtime_verification": {
+    "pasarela_a_external_groups": "X25519MLKEM768:X25519",
+    "pasarela_a_internal_groups": "X25519MLKEM768",
+    "jwks_active_alg": "ML-DSA-65",
+    "pagos_a_pacs_alg": "ML-DSA-65",
+    "pagos_b_pacs_alg": "ML-DSA-65",
+    "compensacion_cms_alg": "ML-DSA-65",
+    "kms_active_alg": "ML-KEM-768",
+    "kms_rsa_kek_state": "custody_disabled"
+  },
+  "tls_probes": [
+    {
+      "target": "pasarela-a:8443",
+      "mtls": false,
+      "protocol": "TLSv1.3",
+      "cipher": null,
+      "negotiated_group": "X25519MLKEM768",
+      "peer_signature_type": "rsa_pss_rsae_sha256",
+      "verify": "0 (ok)"
+    },
+    {
+      "target": "pasarela-b:8443",
+      "mtls": false,
+      "protocol": "TLSv1.3",
+      "cipher": null,
+      "negotiated_group": "X25519MLKEM768",
+      "peer_signature_type": "rsa_pss_rsae_sha256",
+      "verify": "0 (ok)"
+    },
+    {
+      "target": "identidad:9443",
+      "mtls": true,
+      "protocol": "TLSv1.3",
+      "cipher": null,
+      "negotiated_group": "X25519MLKEM768",
+      "peer_signature_type": "mldsa65",
+      "verify": "0 (ok)"
+    },
+    {
+      "target": "pagos-a:9443",
+      "mtls": true,
+      "protocol": "TLSv1.3",
+      "cipher": null,
+      "negotiated_group": "X25519MLKEM768",
+      "peer_signature_type": "mldsa65",
+      "verify": "0 (ok)"
+    },
+    {
+      "target": "pagos-b:9443",
+      "mtls": true,
+      "protocol": "TLSv1.3",
+      "cipher": null,
+      "negotiated_group": "X25519MLKEM768",
+      "peer_signature_type": "mldsa65",
+      "verify": "0 (ok)"
+    },
+    {
+      "target": "compensacion:9443",
+      "mtls": true,
+      "protocol": "TLSv1.3",
+      "cipher": null,
+      "negotiated_group": "X25519MLKEM768",
+      "peer_signature_type": "mldsa65",
+      "verify": "0 (ok)"
+    },
+    {
+      "target": "kms:9443",
+      "mtls": true,
+      "protocol": "TLSv1.3",
+      "cipher": null,
+      "negotiated_group": "X25519MLKEM768",
+      "peer_signature_type": "mldsa65",
+      "verify": "0 (ok)"
+    }
+  ],
+  "comparison_by_asset": [
+    {
+      "bom_ref": "qbank-kms-dek-aes256gcm",
+      "priority": "baja",
+      "before": "AES-256-GCM (cifrado de datos en sobre KMS)",
+      "after": "AES-256-GCM (cifrado de datos en sobre KMS)",
+      "status": "conservado_resistente"
+    },
+    {
+      "bom_ref": "qbank-tls-aead-aes256gcm",
+      "priority": "baja",
+      "before": "AES-256-GCM (cifrado simétrico TLS 1.3)",
+      "after": "AES-256-GCM (cifrado simétrico TLS 1.3)",
+      "status": "conservado_resistente"
+    },
+    {
+      "bom_ref": "qbank-cms-cert-rsa2048",
+      "priority": "alta",
+      "before": "Certificado X.509 CMS de compensación (RSA-2048)",
+      "after": "Certificado X.509 ML-DSA-65 dedicado de firma CMS (QBank-CMS-CA-ML-DSA-65)",
+      "status": "migrado_oleada_3"
+    },
+    {
+      "bom_ref": "qbank-ext-tls-cert-rsa2048",
+      "priority": "excepcion",
+      "before": "Certificado X.509 externo RSA-2048 (pasarelas)",
+      "after": "Certificado X.509 externo RSA-2048 (pasarelas)",
+      "status": "excepcion_justificada"
+    },
+    {
+      "bom_ref": "qbank-int-pki-cert-rsa2048",
+      "priority": "alta",
+      "before": "Certificados X.509 internos mTLS (RSA-2048)",
+      "after": "Certificados X.509 ML-DSA-65 de la PKI interna mTLS (CA + 7 hojas)",
+      "status": "migrado_oleada_2"
+    },
+    {
+      "bom_ref": "qbank-fineract-db-connection",
+      "priority": "excepcion",
+      "before": "Conexión JDBC Fineract → PostgreSQL (core_net)",
+      "after": "Conexión JDBC Fineract → PostgreSQL (core_net)",
+      "status": "excepcion_justificada"
+    },
+    {
+      "bom_ref": "qbank-fineract-internal-crypto",
+      "priority": "excepcion",
+      "before": "Criptografía interna de Apache Fineract (Java 21 / Spring Security)",
+      "after": "Criptografía interna de Apache Fineract (Java 21 / Spring Security)",
+      "status": "excepcion_justificada"
+    },
+    {
+      "bom_ref": "qbank-jws-es256",
+      "priority": "media",
+      "before": "ECDSA P-256 / ES256 (firma de tokens JWS)",
+      "after": "ML-DSA-65 (firma de tokens JWS RFC 9964)",
+      "status": "migrado_oleada_3"
+    },
+    {
+      "bom_ref": "qbank-pacs008-es256",
+      "priority": "alta",
+      "before": "ECDSA P-256 / ES256 (firma de órdenes ISO 20022 pacs.008)",
+      "after": "ML-DSA-65 (firma de órdenes ISO 20022 pacs.008)",
+      "status": "migrado_oleada_3"
+    },
+    {
+      "bom_ref": "qbank-cms-rsa2048",
+      "priority": "alta",
+      "before": "RSA-2048 (firma CMS de lotes de liquidación)",
+      "after": "ML-DSA-65 con SHA-512 (firma CMS RFC 9882 de lotes de liquidación)",
+      "status": "migrado_oleada_3"
+    },
+    {
+      "bom_ref": "qbank-int-pki-rsa2048",
+      "priority": "alta",
+      "before": "RSA-2048 (firma de certificados de la PKI interna)",
+      "after": "ML-DSA-65 (firma de certificados de la PKI interna mTLS)",
+      "status": "migrado_oleada_2"
+    },
+    {
+      "bom_ref": "qbank-kms-kek-rsa2048",
+      "priority": "alta",
+      "before": "RSA-2048 OAEP-SHA256 (envoltura de DEK en KMS)",
+      "after": "ML-KEM-768 + HKDF-SHA256 + AES-256-GCM (envoltura de DEK en KMS)",
+      "status": "migrado_oleada_4"
+    },
+    {
+      "bom_ref": "qbank-kms-hash-sha256",
+      "priority": "baja",
+      "before": "SHA-256 (resumen y derivación en firmas, OAEP y HKDF)",
+      "after": "SHA-256 (resumen y derivación en firmas, OAEP y HKDF)",
+      "status": "conservado_resistente"
+    },
+    {
+      "bom_ref": "qbank-ext-tls-protocol",
+      "priority": "baja",
+      "before": "TLS 1.3 (canal externo de pasarelas)",
+      "after": "TLS 1.3 (canal externo de pasarelas)",
+      "status": "conservado_resistente"
+    },
+    {
+      "bom_ref": "qbank-int-mtls-protocol",
+      "priority": "baja",
+      "before": "TLS 1.3 mTLS (malla interna de sidecars)",
+      "after": "TLS 1.3 mTLS (malla interna de sidecars)",
+      "status": "conservado_resistente"
+    },
+    {
+      "bom_ref": "qbank-ext-tls-x25519",
+      "priority": "alta",
+      "before": "X25519 (TLS externo)",
+      "after": "X25519MLKEM768 (TLS externo híbrido, fallback X25519 para cliente heredado)",
+      "status": "migrado_oleada_1"
+    },
+    {
+      "bom_ref": "qbank-int-tls-x25519",
+      "priority": "alta",
+      "before": "X25519 (mTLS interno entre servicios)",
+      "after": "X25519MLKEM768 (mTLS interno estricto entre servicios)",
+      "status": "migrado_oleada_1"
+    },
+    {
+      "bom_ref": "qbank-legacy-client-tls-x25519",
+      "priority": "excepcion",
+      "before": "X25519 / OpenSSL 3.0.22 (cliente heredado clásico)",
+      "after": "X25519 / OpenSSL 3.0.22 (cliente heredado clásico)",
+      "status": "excepcion_justificada"
+    }
+  ]
+}
