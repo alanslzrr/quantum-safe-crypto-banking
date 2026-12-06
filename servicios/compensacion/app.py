@@ -22,10 +22,10 @@ from pathlib import Path
 from typing import Any
 
 import httpx
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
 
-app = FastAPI(title="QBank Cámara de Compensación", version="0.1.0")
+app = FastAPI(title="QBank Cámara de Compensación", version="0.2.0")
 
 OPENSSL_BIN = "/opt/openssl/bin/openssl"
 CMS_PKI_DIR = Path(os.environ.get("CMS_PKI_DIR", "/pki/cms"))
@@ -131,6 +131,21 @@ def _sign_cms_der(payload_bytes: bytes, alg: str) -> bytes:
                 f"Error firmando lote CMS ({alg}): {res.stderr.decode(errors='replace')}"
             )
         return out_f.read_bytes()
+
+
+class CmsPolicyUpdate(BaseModel):
+    cms_sign_alg: str
+
+
+@app.post("/admin/politica")
+def update_policy(upd: CmsPolicyUpdate, request: Request) -> dict[str, Any]:
+    global CMS_SIGN_ALG
+    if request.headers.get("x-client-dn") or (request.client and request.client.host not in ("127.0.0.1", "::1")):
+        raise HTTPException(status_code=403, detail="Solo administración local")
+    if upd.cms_sign_alg not in CMS_PROFILES:
+        raise HTTPException(status_code=400, detail=f"CMS_SIGN_ALG no soportado: {upd.cms_sign_alg}")
+    CMS_SIGN_ALG = upd.cms_sign_alg
+    return health()
 
 
 @app.get("/health")
@@ -286,11 +301,16 @@ async def close_and_settle_batch() -> dict[str, Any]:
             [(batch_id, o["end_to_end_id"]) for o in orders_list],
         )
 
+    pacs_counts: dict[str, int] = {}
+    for o in orders_list:
+        pacs_counts[o["pacs_sig_alg"]] = pacs_counts.get(o["pacs_sig_alg"], 0) + 1
+
     return {
         "batch_id": batch_id,
         "cms_alg": CMS_SIGN_ALG,
         "cms_der_bytes": len(cms_der),
         "orders_count": len(orders_list),
+        "pacs_algs_counts": pacs_counts,
         "net_positions": batch_payload["net_positions"],
         "cms_der_b64": cms_der_b64,
         "deliveries": delivery_results,

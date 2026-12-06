@@ -28,7 +28,7 @@ import httpx
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec, mldsa, utils
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from pydantic import BaseModel
 
 ENTITY_ID = os.environ.get("ENTITY_ID", "entidad-a")
@@ -60,7 +60,12 @@ CMS_VERIFY_ALGS = [
 OPENSSL_BIN = "/opt/openssl/bin/openssl"
 CMS_PKI_DIR = Path(os.environ.get("CMS_PKI_DIR", "/pki/cms"))
 
-app = FastAPI(title=f"QBank Pagos ({ENTITY_ID})", version="0.1.0")
+# Política anti-rebaja por emisor (en cuanto un emisor migra a ML-DSA-65, se rechaza ES256 de ese emisor)
+PACS_ISSUER_POLICY: dict[str, list[str]] = {}
+_JWKS_META: dict[str, Any] = {}
+_JWKS_LAST_FETCH: float = 0.0
+
+app = FastAPI(title=f"QBank Pagos ({ENTITY_ID})", version="0.2.0")
 
 # Claves de firma pacs.008 propias de la entidad (efímeras en memoria, nunca en Git)
 def _b64u(data: bytes) -> str:
@@ -187,14 +192,21 @@ def _verify_jwk_signature(jwk: dict[str, Any], signing_input: bytes, sig_raw: by
 
 
 async def _load_jwks(force: bool = False) -> dict[str, dict[str, Any]]:
-    global _JWKS_CACHE
-    if _JWKS_CACHE and not force:
+    global _JWKS_CACHE, _JWKS_META, _JWKS_LAST_FETCH
+    now_f = time.time()
+    if _JWKS_CACHE and not force and (now_f - _JWKS_LAST_FETCH) < 2.0:
         return _JWKS_CACHE
     async with httpx.AsyncClient(timeout=10.0) as client:
         r = await client.get(f"{EGRESS_BASE}/identidad/.well-known/jwks.json")
         r.raise_for_status()
         data = r.json()
     _JWKS_CACHE = {k["kid"]: k for k in data.get("keys", [])}
+    _JWKS_META = {
+        "active_alg": data.get("active_alg"),
+        "verify_algs": data.get("verify_algs", []),
+        "cutover_ts": data.get("cutover_ts"),
+    }
+    _JWKS_LAST_FETCH = now_f
     return _JWKS_CACHE
 
 
@@ -222,8 +234,19 @@ async def verify_bearer_token(authorization: str | None = Header(default=None)) 
     if jwk is None:
         keys = await _load_jwks(force=True)
         jwk = keys.get(kid)
+    # Vinculación estricta kid/alg (impide confusión de algoritmos)
     if jwk is None or jwk.get("alg") != alg:
-        raise HTTPException(status_code=401, detail=f"Clave JWS desconocida: {kid}")
+        raise HTTPException(status_code=401, detail=f"Par kid/alg JWS inválido o desconocido: kid={kid}, alg={alg}")
+
+    # Anti-rebaja por emisor en JWS: tras la hora de corte (cutover_ts) a ML-DSA-65,
+    # los tokens ES256 emitidos ANTES siguen válidos hasta expirar su TTL, pero se rechaza
+    # cualquier token ES256 con iat >= cutover_ts.
+    cutover_ts = _JWKS_META.get("cutover_ts")
+    if cutover_ts is not None and alg == "ES256" and int(payload.get("iat", 0)) >= int(cutover_ts):
+        raise HTTPException(
+            status_code=401,
+            detail="Rebaja JWS rechazada: emisor migrado a ML-DSA-65 (iat >= cutover_ts)",
+        )
 
     try:
         _verify_jwk_signature(jwk, f"{parts[0]}.{parts[1]}".encode("ascii"), sig_raw)
@@ -370,6 +393,24 @@ class SettlementBatchRequest(BaseModel):
     cms_der_b64: str
 
 
+class PagosPolicyUpdate(BaseModel):
+    pacs_sign_alg: str | None = None
+    pacs_verify_algs: list[str] | None = None
+    pacs_issuer_policy: dict[str, list[str]] | None = None
+    jws_verify_algs: list[str] | None = None
+    cms_verify_algs: list[str] | None = None
+    flush_jwks_cache: bool = False
+
+
+class SamplePacsRequest(BaseModel):
+    end_to_end_id: str
+    from_account_id: int = 1
+    to_account_id: int = 1
+    amount: str = "5.00"
+    alg: str = "ML-DSA-65"
+    tamper_xml: bool = False
+
+
 @app.get("/health")
 def health() -> dict[str, Any]:
     return {
@@ -378,8 +419,80 @@ def health() -> dict[str, Any]:
         "entity_id": ENTITY_ID,
         "fineract_tenant": FINERACT_TENANT_ID,
         "pacs_sign_alg": PACS_SIGN_ALG,
+        "pacs_verify_algs": PACS_VERIFY_ALGS,
+        "pacs_issuer_policy": PACS_ISSUER_POLICY,
         "jws_verify_algs": JWS_VERIFY_ALGS,
         "cms_verify_algs": CMS_VERIFY_ALGS,
+    }
+
+
+@app.post("/admin/politica")
+def update_policy(upd: PagosPolicyUpdate, request: Request) -> dict[str, Any]:
+    global PACS_SIGN_ALG, PACS_VERIFY_ALGS, PACS_ISSUER_POLICY, JWS_VERIFY_ALGS, CMS_VERIFY_ALGS, _JWKS_LAST_FETCH
+    if request.headers.get("x-client-dn") or (request.client and request.client.host not in ("127.0.0.1", "::1")):
+        raise HTTPException(status_code=403, detail="Solo administración local")
+    if upd.pacs_sign_alg is not None:
+        if upd.pacs_sign_alg not in ("ES256", "ML-DSA-65"):
+            raise HTTPException(status_code=400, detail="PACS_SIGN_ALG inválido")
+        PACS_SIGN_ALG = upd.pacs_sign_alg
+    if upd.pacs_verify_algs is not None:
+        PACS_VERIFY_ALGS = list(upd.pacs_verify_algs)
+    if upd.pacs_issuer_policy is not None:
+        PACS_ISSUER_POLICY = dict(upd.pacs_issuer_policy)
+    if upd.jws_verify_algs is not None:
+        JWS_VERIFY_ALGS = list(upd.jws_verify_algs)
+    if upd.cms_verify_algs is not None:
+        CMS_VERIFY_ALGS = list(upd.cms_verify_algs)
+    if upd.flush_jwks_cache:
+        _JWKS_LAST_FETCH = 0.0
+    return health()
+
+
+@app.post("/admin/firmar-pacs-muestra")
+def sign_sample_pacs(req: SamplePacsRequest, request: Request) -> dict[str, Any]:
+    """Solo administración local: firma una muestra pacs.008 con las claves vivas en memoria para pruebas de rebaja/manipulación."""
+    if request.headers.get("x-client-dn") or (request.client and request.client.host not in ("127.0.0.1", "::1")):
+        raise HTTPException(status_code=403, detail="Solo administración local")
+    xml_bytes = _build_pacs008_xml(
+        req.end_to_end_id, req.from_account_id, req.to_account_id, Decimal(req.amount), "EUR"
+    )
+    if req.alg == "ES256":
+        sig_der = EC_PACS_PRIV.sign(xml_bytes, ec.ECDSA(hashes.SHA256()))
+        r_int, s_int = utils.decode_dss_signature(sig_der)
+        sig_raw = r_int.to_bytes(32, "big") + s_int.to_bytes(32, "big")
+        kid = f"{ENTITY_ID}-es256-v1"
+    elif req.alg == "ML-DSA-65":
+        sig_raw = MLDSA_PACS_PRIV.sign(xml_bytes)
+        kid = f"{ENTITY_ID}-mldsa65-v1"
+    else:
+        raise HTTPException(status_code=400, detail="Algoritmo inválido")
+    out_xml = xml_bytes.replace(req.amount.encode("ascii"), b"9.99", 1) if req.tamper_xml else xml_bytes
+    return {
+        "end_to_end_id": req.end_to_end_id,
+        "source_entity": ENTITY_ID,
+        "kid": kid,
+        "alg": req.alg,
+        "xml_b64": base64.b64encode(out_xml).decode("ascii"),
+        "signature_b64": base64.b64encode(sig_raw).decode("ascii"),
+    }
+
+
+@app.get("/api/v1/diagnostico/cabeceras")
+async def header_size_diagnostic(
+    request: Request,
+    token: dict[str, Any] = Depends(verify_bearer_token),
+    x_qbank_pacs_signature: str | None = Header(default=None),
+) -> dict[str, Any]:
+    """Permite medir el paso real de cabeceras grandes (JWS ML-DSA + firma pacs.008) por pasarela -> sidecar -> ASGI."""
+    auth_hdr = request.headers.get("authorization", "")
+    total_hdr_bytes = sum(len(k.encode("latin-1")) + len(v.encode("latin-1")) + 4 for k, v in request.headers.items())
+    return {
+        "status": "ok",
+        "jws_alg": token["header"]["alg"],
+        "jws_kid": token["header"]["kid"],
+        "authorization_header_bytes": len(auth_hdr.encode("latin-1")),
+        "pacs_signature_header_bytes": len(x_qbank_pacs_signature.encode("latin-1")) if x_qbank_pacs_signature else 0,
+        "total_request_headers_bytes": total_hdr_bytes,
     }
 
 
@@ -713,6 +826,20 @@ async def _load_peer_keys(force: bool = False) -> dict[str, dict[str, Any]]:
 async def receive_pacs008(msg: IncomingPacs008) -> dict[str, Any]:
     if msg.alg not in PACS_VERIFY_ALGS:
         raise HTTPException(status_code=400, detail=f"Algoritmo pacs.008 no permitido: {msg.alg}")
+
+    # Política anti-rebaja por emisor: una vez migrado un emisor a ML-DSA-65 se rechazan sus firmas clásicas
+    issuer_allowed = PACS_ISSUER_POLICY.get(msg.source_entity)
+    if issuer_allowed is not None and msg.alg not in issuer_allowed:
+        raise HTTPException(
+            status_code=403,
+            detail=f"Rebaja rechazada para emisor {msg.source_entity}: algoritmo {msg.alg} no permitido (requerido: {issuer_allowed})",
+        )
+    if not msg.kid.startswith(f"{msg.source_entity}-"):
+        raise HTTPException(
+            status_code=403,
+            detail=f"Identificador de clave {msg.kid} no pertenece al emisor {msg.source_entity}",
+        )
+
     xml_bytes = base64.b64decode(msg.xml_b64)
     sig_raw = base64.b64decode(msg.signature_b64)
 
@@ -721,8 +848,9 @@ async def receive_pacs008(msg: IncomingPacs008) -> dict[str, Any]:
     if jwk is None:
         peer_keys = await _load_peer_keys(force=True)
         jwk = peer_keys.get(msg.kid)
+    # Vinculación estricta kid/alg
     if jwk is None or jwk.get("alg") != msg.alg:
-        raise HTTPException(status_code=400, detail=f"Clave pública de emisor desconocida: {msg.kid}")
+        raise HTTPException(status_code=400, detail=f"Par kid/alg pacs.008 inválido: kid={msg.kid}, alg={msg.alg}")
 
     try:
         _verify_jwk_signature(jwk, xml_bytes, sig_raw)
@@ -744,6 +872,11 @@ async def receive_pacs008(msg: IncomingPacs008) -> dict[str, Any]:
     dst_entity = tx.findtext("p:CdtrAgt", namespaces=ns)
     dst_acc = int(tx.findtext("p:CdtrAcct", namespaces=ns) or "0")
 
+    if src_entity != msg.source_entity:
+        raise HTTPException(
+            status_code=403,
+            detail=f"Discrepancia de emisor entre envoltura ({msg.source_entity}) y XML ({src_entity})",
+        )
     if dst_entity != ENTITY_ID:
         raise HTTPException(status_code=400, detail="Orden dirigida a otra entidad")
 
