@@ -1,0 +1,74 @@
+{
+  "ml_dsa_65_jws_bytes": 4703,
+  "ml_dsa_65_pacs_sig_b64_bytes": 4412,
+  "before_default_nginx_4x8k": {
+    "A_jws_mldsa_solo": {
+      "http_status": "HTTP/1.1 200 OK",
+      "raw_request_bytes": 4841
+    },
+    "B_jws_mldsa_y_pacs_header": {
+      "http_status": "HTTP/1.1 200 OK",
+      "raw_request_bytes": 9279
+    },
+    "C_linea_unica_mayor_8kb": {
+      "http_status": "HTTP/1.1 400 Bad Request",
+      "raw_request_bytes": 13267,
+      "error": "400 Request Header Or Cookie Too Large (nginx/1.30.8 default large_client_header_buffers 4 8k)"
+    },
+    "D_bloque_cabeceras_mayor_16kb": {
+      "http_status": "HTTP/1.1 200 OK",
+      "raw_request_bytes": 18149,
+      "note": "uvicorn con httptools acepta >16 KB; con parser puro h11 el límite por defecto es 16 KB (431)."
+    }
+  },
+  "after_hardened_nginx_4x16k": {
+    "A_jws_mldsa_solo": {
+      "http_status": "HTTP/1.1 200 OK",
+      "raw_request_bytes": 4841,
+      "response": {
+        "status": "ok",
+        "jws_alg": "ML-DSA-65",
+        "jws_kid": "id-mldsa65-v1",
+        "authorization_header_bytes": 4710,
+        "pacs_signature_header_bytes": 0,
+        "total_request_headers_bytes": 4870
+      }
+    },
+    "B_jws_mldsa_y_pacs_header": {
+      "http_status": "HTTP/1.1 200 OK",
+      "raw_request_bytes": 9279,
+      "response": {
+        "status": "ok",
+        "jws_alg": "ML-DSA-65",
+        "jws_kid": "id-mldsa65-v1",
+        "authorization_header_bytes": 4710,
+        "pacs_signature_header_bytes": 4412,
+        "total_request_headers_bytes": 9308
+      }
+    },
+    "C_linea_unica_mayor_8kb": {
+      "http_status": "HTTP/1.1 200 OK",
+      "raw_request_bytes": 13267,
+      "response": {
+        "status": "ok",
+        "jws_alg": "ML-DSA-65",
+        "jws_kid": "id-mldsa65-v1",
+        "authorization_header_bytes": 4710,
+        "pacs_signature_header_bytes": 8400,
+        "total_request_headers_bytes": 13296
+      }
+    },
+    "D_bloque_cabeceras_mayor_16kb": {
+      "http_status": "HTTP/1.1 200 OK",
+      "raw_request_bytes": 18149,
+      "response": {
+        "status": "ok",
+        "jws_alg": "ML-DSA-65",
+        "jws_kid": "id-mldsa65-v1",
+        "authorization_header_bytes": 4710,
+        "pacs_signature_header_bytes": 4412,
+        "total_request_headers_bytes": 18178
+      }
+    }
+  }
+}
