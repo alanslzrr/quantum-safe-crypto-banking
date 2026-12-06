@@ -32,6 +32,9 @@ events {
 http {
     access_log off;
     client_max_body_size 4m;
+    large_client_header_buffers 4 16k;
+    proxy_buffer_size 16k;
+    proxy_buffers 8 16k;
     keepalive_timeout 30;
     resolver 127.0.0.11 valid=5s ipv6=off;
 

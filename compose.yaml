@@ -99,8 +99,8 @@ services:
     environment:
       SERVICE_NAME: identidad
       TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519MLKEM768}
-      JWS_SIGN_ALG: ${JWS_SIGN_ALG:-ES256}
-      JWS_VERIFY_ALGS: ${JWS_VERIFY_ALGS:-ES256}
+      JWS_SIGN_ALG: ${JWS_SIGN_ALG:-ML-DSA-65}
+      JWS_VERIFY_ALGS: ${JWS_VERIFY_ALGS:-ES256,ML-DSA-65}
     volumes:
       - ./servicios/identidad/app.py:/app/app.py:ro
       - ./infra/servicios/entrypoint_sidecar.sh:/usr/local/bin/entrypoint_sidecar.sh:ro
@@ -120,7 +120,7 @@ services:
     environment:
       SERVICE_NAME: compensacion
       TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519MLKEM768}
-      CMS_SIGN_ALG: ${CMS_SIGN_ALG:-RSA-2048}
+      CMS_SIGN_ALG: ${CMS_SIGN_ALG:-ML-DSA-65}
     volumes:
       - ./servicios/compensacion/app.py:/app/app.py:ro
       - ./infra/servicios/entrypoint_sidecar.sh:/usr/local/bin/entrypoint_sidecar.sh:ro
@@ -148,7 +148,7 @@ services:
       PEER_SERVICE: pagos-b
       FINERACT_TENANT_ID: entidad_a
       TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519MLKEM768}
-      PACS_SIGN_ALG: ${PACS_SIGN_ALG:-ES256}
+      PACS_SIGN_ALG: ${PACS_SIGN_ALG:-ML-DSA-65}
       PACS_VERIFY_ALGS: ${PACS_VERIFY_ALGS:-ES256,ML-DSA-65}
       JWS_VERIFY_ALGS: ${JWS_VERIFY_ALGS:-ES256,ML-DSA-65}
       CMS_VERIFY_ALGS: ${CMS_VERIFY_ALGS:-RSA-2048,ML-DSA-65,SLH-DSA-SHA2-128f}
@@ -179,7 +179,7 @@ services:
       PEER_SERVICE: pagos-a
       FINERACT_TENANT_ID: entidad_b
       TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519MLKEM768}
-      PACS_SIGN_ALG: ${PACS_SIGN_ALG:-ES256}
+      PACS_SIGN_ALG: ${PACS_SIGN_ALG:-ML-DSA-65}
       PACS_VERIFY_ALGS: ${PACS_VERIFY_ALGS:-ES256,ML-DSA-65}
       JWS_VERIFY_ALGS: ${JWS_VERIFY_ALGS:-ES256,ML-DSA-65}
       CMS_VERIFY_ALGS: ${CMS_VERIFY_ALGS:-RSA-2048,ML-DSA-65,SLH-DSA-SHA2-128f}
