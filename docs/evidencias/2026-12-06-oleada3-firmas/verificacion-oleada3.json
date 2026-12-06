@@ -1,0 +1,130 @@
+{
+  "key_separation": {
+    "all_keys_distinct_from_mtls": true,
+    "application_keys_sha256": {
+      "jws_identidad_mldsa65": "b3fc9880cb91fcb3ae4cc1de5b98cf8c493d6af3001e2873d3c013685beab0b6",
+      "pacs_entidad_a_mldsa65": "cc10118605998732eb0b65b49a5d00a6f92a0bb35f68d66bee35ee4d6f2d7123",
+      "pacs_entidad_b_mldsa65": "f7ea1bcfe46ebb20e6eecc11eda559b73364365b7391efdd9dcb038fa8eb3069",
+      "cms_compensacion_mldsa65": "2b2789621460a44398f88b52ff2f8e1147f875822af5464752c6d706d17cfe73"
+    },
+    "wave2_mtls_keys_sha256": {
+      "mtls_identidad_mldsa65": "7c7abfdebb37e9c7c914de03e601cadbb2ccf542c189a218ca8351f2ed32acfb",
+      "mtls_pagos-a_mldsa65": "d2dccd083cb425e8bc507dc574ab38ebfce53ade5c779698a31845fbf2512bf7",
+      "mtls_pagos-b_mldsa65": "1d22d83bbc96666e03a66fa9eb8c7f2d54c65df2da919c25b90582bd7275947b",
+      "mtls_compensacion_mldsa65": "eb50496a992ca6c7589f391a1ab6f310f8b19ffa8c377692840eed590537df8b"
+    },
+    "cms_mldsa_cert_info": {
+      "subject": "O=QBank, CN=compensacion.qbank.local",
+      "issuer": "O=QBank, CN=QBank-CMS-CA-ML-DSA-65",
+      "sha256 fingerprint": "6D:93:6B:3D:DA:D4:27:06:CF:BA:13:4B:AC:AE:61:E5:52:03:63:9E:51:AF:84:D9:9B:BE:1E:78:1A:3C:C4:1D"
+    },
+    "mtls_compensacion_cert_info": {
+      "subject": "O=QBank, CN=compensacion.qbank.local",
+      "issuer": "O=QBank, CN=QBank-Internal-CA-ML-DSA-65",
+      "sha256 fingerprint": "B1:9A:2C:83:59:A9:CC:EF:B7:26:15:50:EA:62:D7:0D:5B:92:0F:F7:98:16:27:38:C1:69:D5:2E:3B:2F:6F:55"
+    }
+  },
+  "jws_checks": {
+    "jwks_dual_kids": [
+      "id-es256-v1",
+      "id-mldsa65-v1"
+    ],
+    "es256_signature_bytes": 64,
+    "es256_token_bytes": 374,
+    "mldsa65_signature_bytes": 3309,
+    "mldsa65_token_bytes": 4703,
+    "sig_ratio_vs_es256": 51.7,
+    "pre_cutover_es256_still_valid": {
+      "http_status": 200,
+      "jws_alg": "ES256"
+    },
+    "new_mldsa65_valid": {
+      "http_status": 200,
+      "jws_alg": "ML-DSA-65"
+    },
+    "expired_token_rejected": {
+      "http_status": 401,
+      "detail": "Token caducado"
+    },
+    "tampered_mldsa65_rejected": {
+      "http_status": 401,
+      "detail": "Firma JWS inválida"
+    },
+    "kid_alg_confusion_rejected": {
+      "http_status": 401,
+      "detail": "Par kid/alg JWS inválido o desconocido: kid=id-mldsa65-v1, alg=ES256"
+    },
+    "post_cutover_downgrade_rejected": {
+      "http_status": 401,
+      "detail": "Rebaja JWS rechazada: emisor migrado a ML-DSA-65 (iat >= cutover_ts)"
+    }
+  },
+  "pacs_and_cms_checks": {
+    "pacs_es256_sig_bytes": 64,
+    "pacs_mldsa65_sig_bytes": 3309,
+    "pacs_sig_ratio_vs_es256": 51.7,
+    "pacs_per_issuer_downgrade_rejected": {
+      "http_status": 403,
+      "detail": "Rebaja rechazada para emisor entidad-a: algoritmo ES256 no permitido (requerido: ['ML-DSA-65'])"
+    },
+    "pacs_tampered_xml_rejected": {
+      "http_status": 400,
+      "detail": "Firma pacs.008 inválida"
+    },
+    "mixed_cms_batch": {
+      "batch_id": "LOTE-1796559457-7ea7c854",
+      "cms_alg": "ML-DSA-65",
+      "orders_count": 4,
+      "pacs_algs_counts": {
+        "ES256": 2,
+        "ML-DSA-65": 2
+      },
+      "net_positions": {
+        "entidad-a": "-40.00",
+        "entidad-b": "40.00"
+      },
+      "cms_der_bytes": 10400,
+      "openssl_inspection": {
+        "has_signed_attrs": true,
+        "uses_sha512": true,
+        "uses_mldsa65": true,
+        "cms_der_bytes": 10400
+      },
+      "fineract_balances_after": {
+        "entidad_a": "950.00",
+        "entidad_b": "1050.00"
+      },
+      "idempotent_replay_ok": true
+    },
+    "historical_rsa2048_cms_still_verifies": {
+      "batch_id": "LOTE-1796559450-51be0d60",
+      "cms_der_bytes": 1959,
+      "http_status": 200,
+      "already_settled": true
+    },
+    "cms_tampered_der_rejected": {
+      "http_status": 400,
+      "detail": "Firma CMS inválida (ML-DSA-65): CMS Verification failure\n2090829BFFFF0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider"
+    }
+  },
+  "rollback_verification": {
+    "new_es256_token_ok": true,
+    "new_es256_pacs_ok": true,
+    "new_rsa2048_cms_ok": true,
+    "canary_mldsa65_token_still_verifies": true,
+    "canary_mldsa65_cms_still_verifies": true
+  },
+  "negative_tests_summary": {
+    "total": 7,
+    "rejected": 7,
+    "cases": [
+      {"id": 1, "name": "jws_expired_token", "http_status": 401},
+      {"id": 2, "name": "jws_tampered_payload", "http_status": 401},
+      {"id": 3, "name": "jws_kid_alg_confusion", "http_status": 401},
+      {"id": 4, "name": "jws_post_cutover_downgrade", "http_status": 401},
+      {"id": 5, "name": "pacs008_per_issuer_downgrade", "http_status": 403},
+      {"id": 6, "name": "pacs008_tampered_xml", "http_status": 400},
+      {"id": 7, "name": "cms_tampered_der", "http_status": 400}
+    ]
+  }
+}

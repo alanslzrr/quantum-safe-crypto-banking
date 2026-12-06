@@ -2,7 +2,7 @@
 
 [Seguimiento de esta fase · issue #7](https://github.com/alanslzrr/quantum-safe-crypto-banking/issues/7)
 
-**Estado previsto · 9 de diciembre · OE3 y OE4.** Una vez verificada la PKI interna, migraremos a ML-DSA las firmas que seguirán viajando con cada objeto, incluso después de cerrar la conexión. Prepararemos primero a los verificadores para reconocer las claves nuevas y verificar las firmas clásicas aún válidas.
+**Estado actual · completada el 6 de diciembre de 2026** (previsto 9 de diciembre · OE3 y OE4). Hemos migrado a `ML-DSA-65` los tokens JWS (RFC 9964, `4.703 B`), las órdenes `pacs.008` (`3.309 B`, `51,70×` vs `ES256`) y los lotes CMS (RFC 9882 con `-md sha512` y atributos firmados, `11.658 B` DER para 10 órdenes, `12,93×` en firma vs `RSA-2048`) con claves separadas de mTLS, política anti-rebaja por emisor verificada (`403`/`401`), ajuste de cabeceras HTTP en nginx (`4 8k → 4 16k`), **`0/1.730` fallos** bajo carga (`19/19` cambios `in_flight`), lote mixto `ES256 + ML-DSA-65`, lote histórico `RSA-2048` verificable, vuelta atrás validada y `6/6` flujos + cliente heredado `OK`. [Evidencia de Oleada 3](../evidencias/2026-12-06-oleada3-firmas/README.md)
 
 | Objeto | Cómo verificaremos el canario |
 |---|---|
