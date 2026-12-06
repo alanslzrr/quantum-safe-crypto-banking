@@ -60,8 +60,8 @@ elif [[ "$ACTION" == "cert" ]]; then
     set -euo pipefail
     cp '${CONF}' '${CONF}.pki.bak'
     sed -E -i \
-      -e 's#/pki/internal/(rsa/|mldsa/)?${NAME}\.crt#/pki/internal/${PROFILE}/${NAME}.crt#g' \
-      -e 's#/pki/internal/(rsa/|mldsa/)?${NAME}\.key#/pki/internal/${PROFILE}/${NAME}.key#g' \
+      -e 's#/pki/internal/(rsa/|mldsa/|slhdsa/)?${NAME}\.crt#/pki/internal/${PROFILE}/${NAME}.crt#g' \
+      -e 's#/pki/internal/(rsa/|mldsa/|slhdsa/)?${NAME}\.key#/pki/internal/${PROFILE}/${NAME}.key#g' \
       '${CONF}'
     /opt/nginx/sbin/nginx -t -c '${CONF}' >/dev/null 2>&1
     /opt/nginx/sbin/nginx -s reload -c '${CONF}'
