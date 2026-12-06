@@ -1,0 +1,223 @@
+{
+  "trial": "4_tls_hqc_experimental_oqs",
+  "title": "ML-KEM -> HQC experimental (x25519_hqc1 y hqc1) en mTLS ML-DSA-65 vía oqs-provider 0.12.0",
+  "config_before": {
+    "tls_internal_groups": "X25519MLKEM768",
+    "openssl_providers": [
+      "default (OpenSSL 3.6.5)"
+    ]
+  },
+  "config_after": {
+    "tls_internal_groups": "x25519_hqc1 / hqc1",
+    "openssl_conf": "/opt/openssl/ssl/openssl-oqs.cnf",
+    "openssl_providers": [
+      "default (OpenSSL 3.6.5)",
+      "oqsprovider 0.12.0 (liboqs 0.16.0)"
+    ]
+  },
+  "operational_scope": "Entorno aislado con imagen qbank-referencia:0.1 y certificados mTLS ML-DSA-65 reales de QBank. A diferencia de ML-KEM-1024 y SLH-DSA, HQC requiere activar oqs-provider vía OPENSSL_CONF (reinicio rodante del sidecar, no basta nginx -s reload); 0 líneas de lógica de negocio.",
+  "window": {
+    "start_utc": "2026-12-06T20:46:13.288Z",
+    "end_utc": "2026-12-06T20:46:17.804Z",
+    "sidecar_start_seconds": 0.363,
+    "total_trial_seconds": 4.516
+  },
+  "negative_control_without_oqs_provider": {
+    "nginx_t_rc": 1,
+    "nginx_t_error": "nginx: [emerg] SSL_CTX_set1_curves_list(\"x25519_hqc1\") failed\nnginx: configuration file /tmp/nginx-hqc-ing.conf test failed",
+    "hqc_available_in_default_provider": false
+  },
+  "providers_loaded": "Providers:\n  default\n    name: OpenSSL Default Provider\n    version: 3.6.5\n    status: active\n  oqsprovider\n    name: OpenSSL OQS Provider\n    version: 0.12.0\n    status: active",
+  "sidecar_to_sidecar_mtls_mldsa65": {
+    "x25519_hqc1": {
+      "http_status": 200,
+      "response": {
+        "status": "ok",
+        "service": "kms-aislado",
+        "tls_curve": "x25519_hqc1",
+        "tls_protocol": "TLSv1.3",
+        "client_dn": "CN=pagos-a.qbank.local,O=QBank"
+      }
+    },
+    "hqc1": {
+      "http_status": 200,
+      "response": {
+        "status": "ok",
+        "service": "kms-aislado",
+        "tls_curve": "hqc1",
+        "tls_protocol": "TLSv1.3",
+        "client_dn": "CN=pagos-a.qbank.local,O=QBank"
+      }
+    }
+  },
+  "comparison_same_isolated_host": {
+    "X25519MLKEM768": {
+      "wire": {
+        "group_requested": "X25519MLKEM768",
+        "rc": 0,
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "negotiated_group": "X25519MLKEM768",
+        "peer_signature_type": "mldsa65",
+        "verify": "0 (ok)",
+        "client_hello_bytes": 1486,
+        "server_hello_bytes": 1210,
+        "server_key_share_hex": "0x11ec",
+        "server_key_exchange_bytes": 1120,
+        "hello_retry_requests": 0,
+        "handshake_bytes_no_tickets": 26594
+      },
+      "benchmark_200_mtls": {
+        "target": "127.0.0.1:19443",
+        "mtls": true,
+        "groups_requested": "X25519MLKEM768",
+        "negotiated": {
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "X25519MLKEM768",
+          "peer_signature_type": "mldsa65",
+          "verify_return_code": "0 (ok)"
+        },
+        "warmup_discarded": 20,
+        "count_planned": 200,
+        "completed": 200,
+        "errors": 0,
+        "elapsed_seconds": 0.377,
+        "handshakes_per_second": 530.35,
+        "latency_ms": {
+          "median": 1.734,
+          "p95": 2.935,
+          "mean": 1.863,
+          "min": 1.034,
+          "max": 3.988
+        }
+      }
+    },
+    "SecP384r1MLKEM1024": {
+      "wire": {
+        "group_requested": "SecP384r1MLKEM1024",
+        "rc": 0,
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "negotiated_group": "SecP384r1MLKEM1024",
+        "peer_signature_type": "mldsa65",
+        "verify": "0 (ok)",
+        "client_hello_bytes": 1935,
+        "server_hello_bytes": 1755,
+        "server_key_share_hex": "0x11ed",
+        "server_key_exchange_bytes": 1665,
+        "hello_retry_requests": 0,
+        "handshake_bytes_no_tickets": 27588
+      },
+      "benchmark_200_mtls": {
+        "target": "127.0.0.1:19443",
+        "mtls": true,
+        "groups_requested": "SecP384r1MLKEM1024",
+        "negotiated": {
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "SecP384r1MLKEM1024",
+          "peer_signature_type": "mldsa65",
+          "verify_return_code": "0 (ok)"
+        },
+        "warmup_discarded": 20,
+        "count_planned": 200,
+        "completed": 200,
+        "errors": 0,
+        "elapsed_seconds": 0.601,
+        "handshakes_per_second": 332.72,
+        "latency_ms": {
+          "median": 2.885,
+          "p95": 3.774,
+          "mean": 2.98,
+          "min": 2.184,
+          "max": 5.253
+        }
+      }
+    },
+    "x25519_hqc1": {
+      "wire": {
+        "group_requested": "x25519_hqc1",
+        "rc": 0,
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "negotiated_group": "x25519_hqc1",
+        "peer_signature_type": "mldsa65",
+        "verify": "0 (ok)",
+        "client_hello_bytes": 2543,
+        "server_hello_bytes": 4555,
+        "server_key_share_hex": "0xfe35",
+        "server_key_exchange_bytes": 4465,
+        "hello_retry_requests": 0,
+        "handshake_bytes_no_tickets": 30982
+      },
+      "benchmark_200_mtls": {
+        "target": "127.0.0.1:19443",
+        "mtls": true,
+        "groups_requested": "x25519_hqc1",
+        "negotiated": {
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "x25519_hqc1",
+          "peer_signature_type": "mldsa65",
+          "verify_return_code": "0 (ok)"
+        },
+        "warmup_discarded": 20,
+        "count_planned": 200,
+        "completed": 200,
+        "errors": 0,
+        "elapsed_seconds": 1.116,
+        "handshakes_per_second": 179.28,
+        "latency_ms": {
+          "median": 5.471,
+          "p95": 6.535,
+          "mean": 5.554,
+          "min": 4.94,
+          "max": 7.215
+        }
+      }
+    },
+    "hqc1": {
+      "wire": {
+        "group_requested": "hqc1",
+        "rc": 0,
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "negotiated_group": "hqc1",
+        "peer_signature_type": "mldsa65",
+        "verify": "0 (ok)",
+        "client_hello_bytes": 2511,
+        "server_hello_bytes": 4523,
+        "server_key_share_hex": "0xfe33",
+        "server_key_exchange_bytes": 4433,
+        "hello_retry_requests": 0,
+        "handshake_bytes_no_tickets": 30932
+      },
+      "benchmark_200_mtls": {
+        "target": "127.0.0.1:19443",
+        "mtls": true,
+        "groups_requested": "hqc1",
+        "negotiated": {
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "negotiated_group": "hqc1",
+          "peer_signature_type": "mldsa65",
+          "verify_return_code": "0 (ok)"
+        },
+        "warmup_discarded": 20,
+        "count_planned": 200,
+        "completed": 200,
+        "errors": 0,
+        "elapsed_seconds": 1.059,
+        "handshakes_per_second": 188.91,
+        "latency_ms": {
+          "median": 5.187,
+          "p95": 5.962,
+          "mean": 5.274,
+          "min": 4.833,
+          "max": 6.525
+        }
+      }
+    }
+  }
+}
