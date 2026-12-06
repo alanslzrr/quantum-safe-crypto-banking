@@ -116,6 +116,8 @@ def _init_db() -> None:
                 account_id INTEGER PRIMARY KEY,
                 client_id INTEGER NOT NULL,
                 envelope_json TEXT NOT NULL,
+                wrap_alg TEXT NOT NULL DEFAULT 'RSA-2048',
+                version INTEGER NOT NULL DEFAULT 1,
                 created_at INTEGER NOT NULL
             )
             """
@@ -127,6 +129,8 @@ def _init_db() -> None:
                 direction TEXT NOT NULL,
                 pacs_sig_alg TEXT NOT NULL,
                 envelope_json TEXT NOT NULL,
+                wrap_alg TEXT NOT NULL DEFAULT 'RSA-2048',
+                version INTEGER NOT NULL DEFAULT 1,
                 created_at INTEGER NOT NULL
             )
             """
@@ -142,6 +146,13 @@ def _init_db() -> None:
             )
             """
         )
+        # Migración segura de columnas en bases ya existentes
+        for tbl in ("clientes_pii", "ordenes_auditoria"):
+            cols = {r["name"] for r in conn.execute(f"PRAGMA table_info({tbl})").fetchall()}
+            if "wrap_alg" not in cols:
+                conn.execute(f"ALTER TABLE {tbl} ADD COLUMN wrap_alg TEXT NOT NULL DEFAULT 'RSA-2048'")
+            if "version" not in cols:
+                conn.execute(f"ALTER TABLE {tbl} ADD COLUMN version INTEGER NOT NULL DEFAULT 1")
 
 
 _init_db()
@@ -273,12 +284,27 @@ async def _kms_encrypt(data: dict[str, Any], aad: str) -> dict[str, Any]:
         return r.json()
 
 
-async def _kms_decrypt(envelope: dict[str, Any]) -> dict[str, Any]:
+async def _kms_decrypt(envelope: dict[str, Any], expected_aad: str | None = None) -> dict[str, Any]:
+    payload = dict(envelope)
+    if expected_aad is not None:
+        payload["expected_aad"] = expected_aad
     async with httpx.AsyncClient(timeout=15.0) as client:
-        r = await client.post(f"{EGRESS_BASE}/kms/api/v1/decrypt", json=envelope)
-        r.raise_for_status()
+        r = await client.post(f"{EGRESS_BASE}/kms/api/v1/decrypt", json=payload)
+        if r.status_code >= 400:
+            raise HTTPException(status_code=r.status_code, detail=f"KMS decrypt rechazado: {r.text}")
         plain = base64.b64decode(r.json()["plaintext_b64"]).decode("utf-8")
         return json.loads(plain)
+
+
+async def _kms_rewrap(envelope: dict[str, Any], target_alg: str) -> dict[str, Any]:
+    async with httpx.AsyncClient(timeout=15.0) as client:
+        r = await client.post(
+            f"{EGRESS_BASE}/kms/api/v1/rewrap",
+            json={"envelope": envelope, "target_alg": target_alg},
+        )
+        if r.status_code >= 400:
+            raise HTTPException(status_code=r.status_code, detail=f"KMS rewrap rechazado: {r.text}")
+        return r.json()
 
 
 def _sign_pacs008(xml_bytes: bytes) -> tuple[str, str, bytes]:
@@ -411,6 +437,12 @@ class SamplePacsRequest(BaseModel):
     tamper_xml: bool = False
 
 
+class RewrapBatchRequest(BaseModel):
+    target_alg: str = "ML-KEM-768"
+    batch_limit: int = 100
+    simulate_cas_conflict_once: bool = False
+
+
 @app.get("/health")
 def health() -> dict[str, Any]:
     return {
@@ -474,6 +506,136 @@ def sign_sample_pacs(req: SamplePacsRequest, request: Request) -> dict[str, Any]
         "alg": req.alg,
         "xml_b64": base64.b64encode(out_xml).decode("ascii"),
         "signature_b64": base64.b64encode(sig_raw).decode("ascii"),
+    }
+
+
+@app.get("/admin/inventario-sobres")
+def envelope_inventory(request: Request) -> dict[str, Any]:
+    if request.headers.get("x-client-dn") or (request.client and request.client.host not in ("127.0.0.1", "::1")):
+        raise HTTPException(status_code=403, detail="Solo administración local")
+    summary: dict[str, Any] = {"entity_id": ENTITY_ID, "tables": {}, "total_by_alg": {}, "total_bytes": 0}
+    with _db() as conn:
+        for tbl in ("clientes_pii", "ordenes_auditoria"):
+            rows = conn.execute(f"SELECT wrap_alg, LENGTH(envelope_json) AS sz FROM {tbl}").fetchall()
+            counts: dict[str, int] = {}
+            tbl_bytes = 0
+            for r in rows:
+                alg = r["wrap_alg"]
+                counts[alg] = counts.get(alg, 0) + 1
+                summary["total_by_alg"][alg] = summary["total_by_alg"].get(alg, 0) + 1
+                tbl_bytes += int(r["sz"] or 0)
+            summary["tables"][tbl] = {"counts": counts, "total_rows": len(rows), "total_bytes": tbl_bytes}
+            summary["total_bytes"] += tbl_bytes
+    return summary
+
+
+@app.post("/admin/revolver-sobres")
+async def rewrap_envelopes_cas(req: RewrapBatchRequest, request: Request) -> dict[str, Any]:
+    """Reenvuelve por lotes sobres KMS antiguos mediante CAS (WHERE pk=? AND version=?),
+    idempotente, reanudable y sin modificar el bloque AES-256-GCM de datos."""
+    import statistics
+
+    if request.headers.get("x-client-dn") or (request.client and request.client.host not in ("127.0.0.1", "::1")):
+        raise HTTPException(status_code=403, detail="Solo administración local")
+
+    rewrapped = 0
+    cas_conflicts = 0
+    cas_retries_ok = 0
+    ciphertext_unchanged = 0
+    bytes_before_list: list[int] = []
+    bytes_after_list: list[int] = []
+    latencies_ms: list[float] = []
+    simulated_used = False
+
+    tables = (("clientes_pii", "account_id"), ("ordenes_auditoria", "end_to_end_id"))
+    remaining_budget = req.batch_limit
+
+    for tbl, pk_col in tables:
+        if remaining_budget <= 0:
+            break
+        with _db() as conn:
+            candidates = conn.execute(
+                f"SELECT {pk_col} AS pk FROM {tbl} WHERE wrap_alg != ? LIMIT ?",
+                (req.target_alg, remaining_budget),
+            ).fetchall()
+
+        for cand in candidates:
+            pk_val = cand["pk"]
+            remaining_budget -= 1
+            for attempt in range(3):
+                t0 = time.perf_counter()
+                with _db() as conn:
+                    row = conn.execute(
+                        f"SELECT envelope_json, wrap_alg, version FROM {tbl} WHERE {pk_col} = ?",
+                        (pk_val,),
+                    ).fetchone()
+                if row is None or row["wrap_alg"] == req.target_alg:
+                    break
+                old_json = row["envelope_json"]
+                old_ver = int(row["version"])
+                old_env = json.loads(old_json)
+
+                new_env_resp = await _kms_rewrap(old_env, req.target_alg)
+                # Verificar que AES-256-GCM (ciphertext_b64 + data_nonce_b64) no fue tocado
+                assert new_env_resp["ciphertext_b64"] == old_env["ciphertext_b64"]
+                assert new_env_resp["data_nonce_b64"] == old_env["data_nonce_b64"]
+                # Guardar el sobre limpio (sin metadatos transitorios de respuesta)
+                stored_env = {
+                    k: new_env_resp[k]
+                    for k in (
+                        "key_id", "wrap_alg", "envelope_version", "wrapped_dek_b64",
+                        "kem_ct_b64", "wrap_nonce_b64", "data_nonce_b64", "ciphertext_b64", "aad", "sizes",
+                    )
+                    if k in new_env_resp
+                }
+                new_json = json.dumps(stored_env)
+
+                # Simulación determinista de carrera concurrente (solo si se pide explícitamente en prueba)
+                if req.simulate_cas_conflict_once and not simulated_used and attempt == 0:
+                    simulated_used = True
+                    with _db() as conn:
+                        conn.execute(
+                            f"UPDATE {tbl} SET version = version + 1 WHERE {pk_col} = ? AND version = ?",
+                            (pk_val, old_ver),
+                        )
+
+                # Control de concurrencia optimista (Compare-And-Swap)
+                with _db() as conn:
+                    cur = conn.execute(
+                        f"UPDATE {tbl} SET envelope_json = ?, wrap_alg = ?, version = version + 1 WHERE {pk_col} = ? AND version = ?",
+                        (new_json, req.target_alg, pk_val, old_ver),
+                    )
+                    updated = cur.rowcount
+
+                if updated == 1:
+                    latencies_ms.append((time.perf_counter() - t0) * 1000.0)
+                    bytes_before_list.append(len(old_json.encode("utf-8")))
+                    bytes_after_list.append(len(new_json.encode("utf-8")))
+                    rewrapped += 1
+                    ciphertext_unchanged += 1
+                    if attempt > 0:
+                        cas_retries_ok += 1
+                    break
+                cas_conflicts += 1
+
+    inv = envelope_inventory(request)
+    s_lat = sorted(latencies_ms)
+    p95 = s_lat[int((len(s_lat) - 1) * 0.95)] if s_lat else 0.0
+    return {
+        "entity_id": ENTITY_ID,
+        "target_alg": req.target_alg,
+        "rewrapped": rewrapped,
+        "ciphertext_unchanged_verified": ciphertext_unchanged,
+        "cas_conflicts": cas_conflicts,
+        "cas_retries_ok": cas_retries_ok,
+        "bytes_before_total": sum(bytes_before_list),
+        "bytes_after_total": sum(bytes_after_list),
+        "bytes_avg_before": round(statistics.mean(bytes_before_list), 1) if bytes_before_list else 0.0,
+        "bytes_avg_after": round(statistics.mean(bytes_after_list), 1) if bytes_after_list else 0.0,
+        "rewrap_ms_median": round(statistics.median(latencies_ms), 2) if latencies_ms else 0.0,
+        "rewrap_ms_p95": round(p95, 2),
+        "remaining_non_target": sum(v for k, v in inv["total_by_alg"].items() if k != req.target_alg),
+        "inventory_after": inv["total_by_alg"],
     }
 
 
@@ -601,8 +763,17 @@ async def create_client(
     )
     with _db() as conn:
         conn.execute(
-            "INSERT OR REPLACE INTO clientes_pii (account_id, client_id, envelope_json, created_at) VALUES (?, ?, ?, ?)",
-            (account_id, client_id, json.dumps(pii_envelope), int(time.time())),
+            """
+            INSERT INTO clientes_pii (account_id, client_id, envelope_json, wrap_alg, version, created_at)
+            VALUES (?, ?, ?, ?, 1, ?)
+            ON CONFLICT(account_id) DO UPDATE SET
+                client_id = excluded.client_id,
+                envelope_json = excluded.envelope_json,
+                wrap_alg = excluded.wrap_alg,
+                version = clientes_pii.version + 1,
+                created_at = excluded.created_at
+            """,
+            (account_id, client_id, json.dumps(pii_envelope), pii_envelope["wrap_alg"], int(time.time())),
         )
 
     balance = acc_info.get("summary", {}).get("accountBalance", 0)
@@ -642,7 +813,7 @@ async def get_balance(
         ).fetchone()
     if row:
         env = json.loads(row["envelope_json"])
-        dec = await _kms_decrypt(env)
+        dec = await _kms_decrypt(env, expected_aad=f"pii-{ENTITY_ID}-{account_id}")
         kms_decrypt_ok = dec.get("account_id") == account_id
         kms_wrap_alg = env.get("wrap_alg")
 
@@ -771,8 +942,15 @@ async def interbank_transfer(
     )
     with _db() as conn:
         conn.execute(
-            "INSERT OR REPLACE INTO ordenes_auditoria (end_to_end_id, direction, pacs_sig_alg, envelope_json, created_at) VALUES (?, 'OUT', ?, ?, ?)",
-            (end_to_end_id, alg, json.dumps(audit_env), int(time.time())),
+            """
+            INSERT INTO ordenes_auditoria (end_to_end_id, direction, pacs_sig_alg, envelope_json, wrap_alg, version, created_at)
+            VALUES (?, 'OUT', ?, ?, ?, 1, ?)
+            ON CONFLICT(end_to_end_id) DO UPDATE SET
+                envelope_json = excluded.envelope_json,
+                wrap_alg = excluded.wrap_alg,
+                version = ordenes_auditoria.version + 1
+            """,
+            (end_to_end_id, alg, json.dumps(audit_env), audit_env["wrap_alg"], int(time.time())),
         )
 
     # 4. Remitir pacs.008 firmado a la entidad receptora vía sidecar mTLS
@@ -904,8 +1082,15 @@ async def receive_pacs008(msg: IncomingPacs008) -> dict[str, Any]:
     )
     with _db() as conn:
         conn.execute(
-            "INSERT OR REPLACE INTO ordenes_auditoria (end_to_end_id, direction, pacs_sig_alg, envelope_json, created_at) VALUES (?, 'IN', ?, ?, ?)",
-            (end_to_end_id, msg.alg, json.dumps(audit_env), int(time.time())),
+            """
+            INSERT INTO ordenes_auditoria (end_to_end_id, direction, pacs_sig_alg, envelope_json, wrap_alg, version, created_at)
+            VALUES (?, 'IN', ?, ?, ?, 1, ?)
+            ON CONFLICT(end_to_end_id) DO UPDATE SET
+                envelope_json = excluded.envelope_json,
+                wrap_alg = excluded.wrap_alg,
+                version = ordenes_auditoria.version + 1
+            """,
+            (end_to_end_id, msg.alg, json.dumps(audit_env), audit_env["wrap_alg"], int(time.time())),
         )
 
     async with httpx.AsyncClient(timeout=20.0) as client:
