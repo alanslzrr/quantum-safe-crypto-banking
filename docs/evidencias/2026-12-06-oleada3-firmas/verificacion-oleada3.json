@@ -113,5 +113,18 @@
     "new_rsa2048_cms_ok": true,
     "canary_mldsa65_token_still_verifies": true,
     "canary_mldsa65_cms_still_verifies": true
+  },
+  "negative_tests_summary": {
+    "total": 7,
+    "rejected": 7,
+    "cases": [
+      {"id": 1, "name": "jws_expired_token", "http_status": 401},
+      {"id": 2, "name": "jws_tampered_payload", "http_status": 401},
+      {"id": 3, "name": "jws_kid_alg_confusion", "http_status": 401},
+      {"id": 4, "name": "jws_post_cutover_downgrade", "http_status": 401},
+      {"id": 5, "name": "pacs008_per_issuer_downgrade", "http_status": 403},
+      {"id": 6, "name": "pacs008_tampered_xml", "http_status": 400},
+      {"id": 7, "name": "cms_tampered_der", "http_status": 400}
+    ]
   }
 }
