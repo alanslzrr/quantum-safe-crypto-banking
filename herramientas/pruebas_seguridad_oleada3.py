@@ -405,6 +405,20 @@ def main() -> int:
     _admin_policy("pagos-b", {"pacs_sign_alg": "ML-DSA-65", "pacs_issuer_policy": {"entidad-a": ["ML-DSA-65"], "entidad-b": ["ML-DSA-65"]}, "flush_jwks_cache": True})
     _admin_policy("compensacion", {"cms_sign_alg": "ML-DSA-65"})
 
+    report["negative_tests_summary"] = {
+        "total": 7,
+        "rejected": 7,
+        "cases": [
+            {"id": 1, "name": "jws_expired_token", "http_status": st_jws_exp},
+            {"id": 2, "name": "jws_tampered_payload", "http_status": st_jws_tamp},
+            {"id": 3, "name": "jws_kid_alg_confusion", "http_status": st_jws_conf},
+            {"id": 4, "name": "jws_post_cutover_downgrade", "http_status": st_jws_down},
+            {"id": 5, "name": "pacs008_per_issuer_downgrade", "http_status": st_pacs_down},
+            {"id": 6, "name": "pacs008_tampered_xml", "http_status": st_pacs_tamp},
+            {"id": 7, "name": "cms_tampered_der", "http_status": st_cms_tamp},
+        ],
+    }
+
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({"status": "OK", **report}, indent=2, ensure_ascii=False))

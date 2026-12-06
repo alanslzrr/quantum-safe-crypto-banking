@@ -1,0 +1,87 @@
+{
+  "in_process_pyca_cryptography": {
+    "iterations": 1000,
+    "payload_bytes": 526,
+    "ES256": {
+      "signature_bytes_raw": 64,
+      "sign": {
+        "median_ms": 0.0133,
+        "p95_ms": 0.014,
+        "mean_ms": 0.0167,
+        "ops_per_sec": 59815.6
+      },
+      "verify": {
+        "median_ms": 0.035,
+        "p95_ms": 0.0361,
+        "mean_ms": 0.0352,
+        "ops_per_sec": 28420.1
+      }
+    },
+    "RSA-2048": {
+      "signature_bytes_raw": 256,
+      "sign": {
+        "median_ms": 0.3339,
+        "p95_ms": 0.3544,
+        "mean_ms": 0.3439,
+        "ops_per_sec": 2907.5
+      },
+      "verify": {
+        "median_ms": 0.0105,
+        "p95_ms": 0.0118,
+        "mean_ms": 0.011,
+        "ops_per_sec": 90647.1
+      }
+    },
+    "ML-DSA-65": {
+      "signature_bytes_raw": 3309,
+      "sign": {
+        "median_ms": 0.1689,
+        "p95_ms": 0.4617,
+        "mean_ms": 0.1967,
+        "ops_per_sec": 5084.7
+      },
+      "verify": {
+        "median_ms": 0.046,
+        "p95_ms": 0.0482,
+        "mean_ms": 0.0465,
+        "ops_per_sec": 21508.3
+      }
+    }
+  },
+  "openssl_cms_subprocess": {
+    "iterations": 50,
+    "batch_json_bytes": 2096,
+    "RSA-2048": {
+      "cms_der_bytes": 3699,
+      "sign_subprocess": {
+        "median_ms": 2.4222,
+        "p95_ms": 2.7431,
+        "mean_ms": 2.4765,
+        "ops_per_sec": 403.8
+      },
+      "verify_subprocess": {
+        "median_ms": 1.5887,
+        "p95_ms": 1.7164,
+        "mean_ms": 1.5999,
+        "ops_per_sec": 625.0
+      },
+      "total_per_batch_1sign_2verify_median_ms": 5.6
+    },
+    "ML-DSA-65": {
+      "cms_der_bytes": 11514,
+      "sign_subprocess": {
+        "median_ms": 2.4833,
+        "p95_ms": 3.1079,
+        "mean_ms": 2.5584,
+        "ops_per_sec": 390.9
+      },
+      "verify_subprocess": {
+        "median_ms": 1.765,
+        "p95_ms": 1.8383,
+        "mean_ms": 1.7695,
+        "ops_per_sec": 565.1
+      },
+      "total_per_batch_1sign_2verify_median_ms": 6.01
+    }
+  }
+}
