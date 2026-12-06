@@ -64,7 +64,7 @@ services:
     container_name: qbank-pki-init
     environment:
       PKI_OUT_DIR: /pki
-      INTERNAL_PKI_PROFILE: ${INTERNAL_PKI_PROFILE:-RSA-2048}
+      INTERNAL_PKI_PROFILE: ${INTERNAL_PKI_PROFILE:-ML-DSA-65}
     volumes:
       - ./infra/pki/generar_pki.sh:/usr/local/bin/generar_pki.sh:ro
       - qbank_pki:/pki

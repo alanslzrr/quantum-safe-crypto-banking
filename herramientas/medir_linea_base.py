@@ -19,14 +19,14 @@ import json
 import os
 import platform
 import random
-import ssl
 import statistics
 import subprocess
 import sys
+import threading
 import time
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 import cryptography
 
@@ -37,11 +37,8 @@ OPENSSL_BIN = "/opt/openssl/bin/openssl"
 NGINX_BIN = "/opt/nginx/sbin/nginx"
 TLS_BENCH_SCRIPT = str(Path(__file__).resolve().parent / "medir_tls_handshakes.py")
 
-
-def _ctx() -> ssl.SSLContext:
-    ctx = ssl.create_default_context(cafile=CA_FILE)
-    ctx.minimum_version = ssl.TLSVersion.TLSv1_3
-    return ctx
+_CLIENT_GROUPS: str | None = None
+_TLS36_LOCAL = threading.local()
 
 
 def _call(
@@ -51,6 +48,24 @@ def _call(
     body: dict | None = None,
     token: str | None = None,
 ) -> tuple[int, dict, dict]:
+    if _CLIENT_GROUPS:
+        cli = getattr(_TLS36_LOCAL, "client", None)
+        if cli is None:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from arnes_continuidad import OpenSSL36HTTPClient
+
+            cli = OpenSSL36HTTPClient(CA_FILE, _CLIENT_GROUPS)
+            _TLS36_LOCAL.client = cli
+        parsed = urlparse(base)
+        host = parsed.hostname or "pasarela-a"
+        port = parsed.port or 8443
+        return cli.request(host, port, method, path, body=body, token=token, timeout=60.0)
+
+    import ssl
+    import urllib.request
+
+    ctx = ssl.create_default_context(cafile=CA_FILE)
+    ctx.minimum_version = ssl.TLSVersion.TLSv1_3
     headers = {"Accept": "application/json"}
     data = None
     if body is not None:
@@ -59,7 +74,7 @@ def _call(
     if token:
         headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(f"{base}{path}", data=data, headers=headers, method=method)
-    with urllib.request.urlopen(req, context=_ctx(), timeout=60) as resp:
+    with urllib.request.urlopen(req, context=ctx, timeout=60) as resp:
         return resp.status, dict(resp.headers.items()), json.loads(resp.read().decode("utf-8"))
 
 
@@ -243,8 +258,12 @@ def main() -> int:
     parser.add_argument("--host-cpus", default=os.environ.get("QBANK_HOST_CPUS", "unknown"))
     parser.add_argument("--host-mem-gib", default=os.environ.get("QBANK_HOST_MEM_GIB", "unknown"))
     parser.add_argument("--docker-version", default=os.environ.get("QBANK_DOCKER_VERSION", "unknown"))
+    parser.add_argument("--client-groups", default="", help="Grupos TLS 1.3 OpenSSL 3.6.5 para el cliente de carga (p. ej. X25519MLKEM768)")
     parser.add_argument("--out", default="")
     args = parser.parse_args()
+
+    global _CLIENT_GROUPS
+    _CLIENT_GROUPS = args.client_groups.strip() or None
 
     # 1. Autenticación y comprobación de estado inicial
     _, hdr_tok, tok_a = _call(
@@ -432,7 +451,7 @@ def main() -> int:
             "fineract_image": "apache/fineract:1.12.1",
             "postgres_image": "postgres:16-alpine",
             "gateway_health": gw_health,
-            "tls_curve_client_observed": hdr_tok.get("X-TLS-Curve"),
+            "tls_curve_client_observed": hdr_tok.get("X-TLS-Curve") or hdr_tok.get("x-tls-curve"),
         },
         "workload_config": {
             "runs": args.runs,
