@@ -1,0 +1,174 @@
+{
+  "checks": {
+    "flujo_1_alta_cliente": {
+      "status": "OK",
+      "expected": {
+        "entidad_a_1": "1000.00",
+        "entidad_a_2": "500.00",
+        "entidad_b_1": "1000.00"
+      },
+      "observed": {
+        "entidad_a_1": {
+          "account_id": 372,
+          "balance": "1000.00",
+          "kms_wrap_alg": "ML-KEM-768"
+        },
+        "entidad_a_2": {
+          "account_id": 373,
+          "balance": "500.00",
+          "kms_wrap_alg": "ML-KEM-768"
+        },
+        "entidad_b_1": {
+          "account_id": 170,
+          "balance": "1000.00",
+          "kms_wrap_alg": "ML-KEM-768"
+        }
+      }
+    },
+    "flujo_2_consulta_saldo": {
+      "status": "OK",
+      "expected": {
+        "a1": "1000.00",
+        "b1": "1000.00",
+        "kms_decrypt_ok": true
+      },
+      "observed": {
+        "a1": {
+          "entity_id": "entidad-a",
+          "account_id": 372,
+          "account_no": "000000372",
+          "currency": "EUR",
+          "balance": "1000.00",
+          "jws_alg": "ML-DSA-65",
+          "kms_decrypt_ok": true,
+          "kms_wrap_alg": "ML-KEM-768"
+        },
+        "b1": {
+          "entity_id": "entidad-b",
+          "account_id": 170,
+          "account_no": "000000170",
+          "currency": "EUR",
+          "balance": "1000.00",
+          "jws_alg": "ML-DSA-65",
+          "kms_decrypt_ok": true,
+          "kms_wrap_alg": "ML-KEM-768"
+        }
+      }
+    },
+    "flujo_3_transferencia_interna": {
+      "status": "OK",
+      "expected": {
+        "from_balance_after": "850.00",
+        "to_balance_after": "650.00"
+      },
+      "observed": {
+        "entity_id": "entidad-a",
+        "transfer_id": 10089,
+        "amount": "150.00",
+        "currency": "EUR",
+        "from_balance_after": "850.00",
+        "to_balance_after": "650.00",
+        "jws_alg": "ML-DSA-65"
+      }
+    },
+    "flujo_4_transferencia_interbancaria": {
+      "status": "OK",
+      "expected": {
+        "order_ab": "ACCEPTED (100.00 EUR)",
+        "order_ba": "ACCEPTED (30.00 EUR)"
+      },
+      "observed": {
+        "order_ab": {
+          "end_to_end_id": "E2E-entidad-a-69183b326f",
+          "pacs_sig_alg": "ML-DSA-65",
+          "pacs_sig_bytes": 3309,
+          "kms_wrap_alg": "ML-KEM-768"
+        },
+        "order_ba": {
+          "end_to_end_id": "E2E-entidad-b-485d71d9b0",
+          "pacs_sig_alg": "ML-DSA-65",
+          "pacs_sig_bytes": 3309,
+          "kms_wrap_alg": "ML-KEM-768"
+        }
+      }
+    },
+    "flujo_5_liquidacion_lotes": {
+      "status": "OK",
+      "expected": {
+        "net_positions": {
+          "entidad-a": "-70.00",
+          "entidad-b": "70.00"
+        },
+        "a1_balance_after": "780.00",
+        "b1_balance_after": "1070.00",
+        "idempotent_replay": true
+      },
+      "observed": {
+        "batch_id": "LOTE-1796589956-b8844be5",
+        "cms_alg": "ML-DSA-65",
+        "cms_der_bytes": 9989,
+        "net_positions": {
+          "entidad-a": "-70.00",
+          "entidad-b": "70.00"
+        },
+        "a1_balance_after": "780.00",
+        "b1_balance_after": "1070.00",
+        "replay_already_settled": true,
+        "a1_balance_after_replay": "780.00"
+      }
+    },
+    "cliente_heredado": {
+      "status": "OK",
+      "client_openssl": "OpenSSL 3.0.22 25 Aug 2026",
+      "tls_curve_observed": "X25519",
+      "tls_protocol_observed": "TLSv1.3",
+      "token_alg": "ML-DSA-65",
+      "from_account_id": 374,
+      "to_account_id": 375,
+      "from_balance_after": "450.00",
+      "to_balance_after": "250.00"
+    }
+  },
+  "topology_health": {
+    "pasarela_a": {
+      "status": "ok",
+      "gateway": "pasarela-a",
+      "external_groups": "X25519MLKEM768:X25519",
+      "internal_groups": "X25519MLKEM768"
+    },
+    "pasarela_b": {
+      "status": "ok",
+      "gateway": "pasarela-b",
+      "external_groups": "X25519MLKEM768:X25519",
+      "internal_groups": "X25519MLKEM768"
+    },
+    "kms": {
+      "status": "ok",
+      "service": "kms",
+      "active_alg": "ML-KEM-768",
+      "active_key_id": "kek-mlkem768-v1",
+      "rsa_kek_state": "custody_disabled",
+      "readable_key_ids": [
+        "kek-mlkem768-v1",
+        "kek-mlkem1024-v1"
+      ],
+      "key_protection_note": "Entorno experimental sin HSM: KEK privadas únicamente en memoria volátil del proceso."
+    },
+    "compensacion": {
+      "status": "ok",
+      "service": "compensacion",
+      "cms_sign_alg": "ML-DSA-65",
+      "pending_orders": 0,
+      "settled_batches": 50
+    },
+    "jwks_active_alg": "ML-DSA-65"
+  },
+  "summary": {
+    "passed": 6,
+    "total": 6,
+    "pass_rate_pct": 100.0,
+    "tls_curve_observed": "X25519",
+    "token_alg": "ML-DSA-65",
+    "token_signature_bytes": 3309
+  }
+}
