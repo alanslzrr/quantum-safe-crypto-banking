@@ -18,10 +18,10 @@ from typing import Any
 
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec, mldsa, utils
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
 
-app = FastAPI(title="QBank Identidad", version="0.1.0")
+app = FastAPI(title="QBank Identidad", version="0.2.0")
 
 JWS_SIGN_ALG = os.environ.get("JWS_SIGN_ALG", "ES256")
 if JWS_SIGN_ALG not in ("ES256", "ML-DSA-65"):
@@ -32,6 +32,7 @@ JWS_VERIFY_ALGS = [
     for a in os.environ.get("JWS_VERIFY_ALGS", JWS_SIGN_ALG).split(",")
     if a.strip()
 ]
+JWS_CUTOVER_TS: int | None = None
 
 # Clientes autorizados en el laboratorio (clásico y moderno)
 DEMO_CLIENTS = {
@@ -77,6 +78,16 @@ class TokenRequest(BaseModel):
     tenant: str = "entidad-a"
     subject: str = "operador-prueba"
     ttl_seconds: int = 3600
+    force_alg: str | None = None
+    force_kid: str | None = None
+    force_iat: int | None = None
+
+
+class PolicyUpdate(BaseModel):
+    jws_sign_alg: str | None = None
+    jws_verify_algs: list[str] | None = None
+    set_cutover_now: bool = False
+    clear_cutover: bool = False
 
 
 def _sign_jws(header: dict[str, Any], payload: dict[str, Any]) -> tuple[str, int]:
@@ -105,8 +116,27 @@ def health() -> dict[str, Any]:
         "service": "identidad",
         "jws_sign_alg": JWS_SIGN_ALG,
         "jws_verify_algs": JWS_VERIFY_ALGS,
+        "jws_cutover_ts": JWS_CUTOVER_TS,
         "active_kid": "id-es256-v1" if JWS_SIGN_ALG == "ES256" else "id-mldsa65-v1",
     }
+
+
+@app.post("/admin/politica")
+def update_policy(upd: PolicyUpdate, request: Request) -> dict[str, Any]:
+    global JWS_SIGN_ALG, JWS_VERIFY_ALGS, JWS_CUTOVER_TS
+    if request.headers.get("x-client-dn") or (request.client and request.client.host not in ("127.0.0.1", "::1")):
+        raise HTTPException(status_code=403, detail="Solo administración local")
+    if upd.jws_sign_alg is not None:
+        if upd.jws_sign_alg not in ("ES256", "ML-DSA-65"):
+            raise HTTPException(status_code=400, detail="Algoritmo JWS inválido")
+        JWS_SIGN_ALG = upd.jws_sign_alg
+    if upd.jws_verify_algs is not None:
+        JWS_VERIFY_ALGS = [a for a in upd.jws_verify_algs if a in ("ES256", "ML-DSA-65")]
+    if upd.set_cutover_now:
+        JWS_CUTOVER_TS = int(time.time())
+    if upd.clear_cutover:
+        JWS_CUTOVER_TS = None
+    return health()
 
 
 @app.get("/.well-known/jwks.json")
@@ -119,21 +149,26 @@ def jwks() -> dict[str, Any]:
     return {
         "active_alg": JWS_SIGN_ALG,
         "verify_algs": JWS_VERIFY_ALGS,
+        "cutover_ts": JWS_CUTOVER_TS,
         "keys": keys,
     }
 
 
 @app.post("/oauth/token")
-def issue_token(req: TokenRequest) -> dict[str, Any]:
+def issue_token(req: TokenRequest, request: Request) -> dict[str, Any]:
     expected = DEMO_CLIENTS.get(req.client_id)
     if expected is None or expected != req.client_secret:
         raise HTTPException(status_code=401, detail="Credenciales de cliente inválidas")
     if req.tenant not in ("entidad-a", "entidad-b"):
         raise HTTPException(status_code=400, detail="Entidad inválida")
 
-    now = int(time.time())
-    kid = "id-es256-v1" if JWS_SIGN_ALG == "ES256" else "id-mldsa65-v1"
-    header = {"alg": JWS_SIGN_ALG, "typ": "JWT", "kid": kid}
+    is_local = (not request.headers.get("x-client-dn")) and (
+        request.client is not None and request.client.host in ("127.0.0.1", "::1")
+    )
+    alg = req.force_alg if (req.force_alg and is_local) else JWS_SIGN_ALG
+    now = req.force_iat if (req.force_iat is not None and is_local) else int(time.time())
+    kid = req.force_kid if (req.force_kid and is_local) else ("id-es256-v1" if alg == "ES256" else "id-mldsa65-v1")
+    header = {"alg": alg, "typ": "JWT", "kid": kid}
     payload = {
         "iss": "https://identidad.qbank.local",
         "sub": req.subject,
@@ -148,7 +183,7 @@ def issue_token(req: TokenRequest) -> dict[str, Any]:
         "access_token": token,
         "token_type": "Bearer",
         "expires_in": req.ttl_seconds,
-        "alg": JWS_SIGN_ALG,
+        "alg": alg,
         "kid": kid,
         "signature_bytes": sig_bytes,
         "token_bytes": len(token.encode("ascii")),
