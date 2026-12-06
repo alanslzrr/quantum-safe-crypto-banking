@@ -1,0 +1,142 @@
+{
+  "status": "OK",
+  "envelope_anatomy": {
+    "rsa2048_json_bytes": 812,
+    "rsa2048_sizes": {
+      "public_key_bytes": 294,
+      "wrapped_dek_bytes": 256,
+      "kem_ciphertext_bytes": 0,
+      "ciphertext_bytes": 91
+    },
+    "mlkem768_json_bytes": 2002,
+    "mlkem768_sizes": {
+      "public_key_bytes": 1184,
+      "wrapped_dek_bytes": 48,
+      "kem_ciphertext_bytes": 1088,
+      "ciphertext_bytes": 91
+    },
+    "rewrapped_without_reencrypting_aes_data": true,
+    "ciphertext_identical_after_rewrap": true,
+    "data_nonce_identical_after_rewrap": true,
+    "rewrapped_decrypts_after_rsa_custody_disable": true
+  },
+  "negative_tests_summary": {
+    "total": 5,
+    "rejected": 5,
+    "cases": [
+      {
+        "id": 1,
+        "name": "envelope_cross_record_transplant",
+        "http_status": 403,
+        "detail": "Trasplante de sobre KMS rechazado: aad=pii-entidad-a-9002 != expected_aad=pii-entidad-a-9999"
+      },
+      {
+        "id": 2,
+        "name": "envelope_tampered_aad",
+        "http_status": 400,
+        "detail": "Fallo de autenticación al desenvolver DEK (ML-KEM-768 / kek-mlkem768-v1): AAD o sobre alterado"
+      },
+      {
+        "id": 3,
+        "name": "envelope_wrap_alg_key_id_mismatch",
+        "http_status": 400,
+        "detail": "Discrepancia algoritmo/clave en sobre KMS: wrap_alg=RSA-2048, key_id=kek-mlkem768-v1 (ML-KEM-768)"
+      },
+      {
+        "id": 4,
+        "name": "envelope_tampered_mlkem_ciphertext",
+        "http_status": 400,
+        "detail": "Fallo de autenticación al desenvolver DEK (ML-KEM-768 / kek-mlkem768-v1): AAD o sobre alterado"
+      },
+      {
+        "id": 5,
+        "name": "rsa_envelope_after_kek_custody_disabled",
+        "http_status": 410,
+        "detail": "KEK RSA-2048 retirada (custody_disabled): no se permite abrir sobres RSA"
+      }
+    ]
+  },
+  "microbenchmark_in_process": {
+    "iterations": 1000,
+    "RSA-2048-OAEP": {
+      "wrap": {
+        "median_ms": 0.012,
+        "p95_ms": 0.0128,
+        "mean_ms": 0.0123
+      },
+      "unwrap": {
+        "median_ms": 0.3362,
+        "p95_ms": 0.3482,
+        "mean_ms": 0.3426
+      }
+    },
+    "ML-KEM-768-HKDF-AESGCM": {
+      "wrap": {
+        "median_ms": 0.0114,
+        "p95_ms": 0.0118,
+        "mean_ms": 0.0114
+      },
+      "unwrap": {
+        "median_ms": 0.0155,
+        "p95_ms": 0.0162,
+        "mean_ms": 0.0155
+      }
+    }
+  },
+  "envelope_inventories_post_contract": {
+    "pagos-a": {
+      "entity_id": "entidad-a",
+      "tables": {
+        "clientes_pii": {
+          "counts": {
+            "ML-KEM-768": 8
+          },
+          "total_rows": 8,
+          "total_bytes": 16880
+        },
+        "ordenes_auditoria": {
+          "counts": {
+            "ML-KEM-768": 327
+          },
+          "total_rows": 327,
+          "total_bytes": 701379
+        }
+      },
+      "total_by_alg": {
+        "ML-KEM-768": 335
+      },
+      "total_bytes": 718259
+    },
+    "pagos-b": {
+      "entity_id": "entidad-b",
+      "tables": {
+        "clientes_pii": {
+          "counts": {
+            "ML-KEM-768": 3
+          },
+          "total_rows": 3,
+          "total_bytes": 6330
+        },
+        "ordenes_auditoria": {
+          "counts": {
+            "ML-KEM-768": 327
+          },
+          "total_rows": 327,
+          "total_bytes": 702432
+        }
+      },
+      "total_by_alg": {
+        "ML-KEM-768": 330
+      },
+      "total_bytes": 708762
+    },
+    "compensacion": {
+      "service": "compensacion",
+      "total_by_alg": {
+        "ML-KEM-768": 327
+      },
+      "total_rows": 327,
+      "total_bytes": 723978
+    }
+  }
+}

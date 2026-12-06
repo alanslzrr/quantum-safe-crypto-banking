@@ -2,7 +2,7 @@
 
 [Seguimiento de esta fase · issue #8](https://github.com/alanslzrr/quantum-safe-crypto-banking/issues/8)
 
-**Estado previsto · 9 de diciembre · OE3 y OE4.** Partiremos del KMS clásico y de una muestra de datos de prueba ya cifrados. Mantendremos el cifrado simétrico de los datos. En el KMS usaremos ML-KEM para establecer el secreto del que derivaremos la clave con la que envolveremos la clave de datos.
+**Estado actual · completada el 6 de diciembre de 2026** (previsto 9 de diciembre · OE3 y OE4). Hemos migrado el KMS a `ML-KEM-768 + HKDF-SHA256 + AES-256-GCM` con vinculación AAD contextual, reenvuelto los `275` sobres antiguos por lotes CAS sin recifrar datos `AES-256-GCM` (`0/1.407` fallos bajo carga, `0` sobres RSA restantes, `5/5` negativas rechazadas, `6/6` flujos + heredado `OK`), generado el **CBOM final CycloneDX 1.6** (`9/9` activos priorizados migrados y `4` excepciones justificadas) y ejecutado la **medición OE4 poscuántica** (`5 × 1.000` ops: **`19,08 ± 0,32 TPS`**, `-1,5 %` vs clásico, `p50 = 101,94 ms`, `30` CMS `ML-DSA-65` `592,21 ms`, `0` errores). [Evidencia de Oleada 4, CBOM final y OE4 poscuántico](../evidencias/2026-12-06-oleada4-kms/README.md)
 
 ## Despliegue y verificación
 
