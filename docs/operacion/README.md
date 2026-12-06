@@ -13,7 +13,7 @@ Partimos de un banco clásico reproducible y de una política conocida para cada
 | Orden | Cambio previsto | Comprobación específica para extender el canario |
 |---|---|---|
 | 1 | Activaremos TLS 1.3 con `X25519MLKEM768` en los extremos compatibles mediante recarga en caliente (`nginx -s reload`) en patrón **expandir → conmutar → contraer** ([aplicar_tls_vivo.sh](../../herramientas/aplicar_tls_vivo.sh)). | Verificado el 4 de diciembre de 2026 ([evidencia Oleada 1](../evidencias/2026-12-04-oleada1-tls-hibrido/README.md)): `ServerHello key_share` `0x11ec` (`1.120 B`, `HRR=0`), cliente heredado en `X25519` (`0x001d`), `0/1.825` fallos bajo carga, `pqaudit 30→80/100`. |
-| 2 | Introduciremos la PKI interna y los certificados ML-DSA en mTLS. | Verificaremos las identidades de ambos extremos y la confianza durante la coexistencia de credenciales. |
+| 2 | Introduciremos la PKI interna y los certificados `ML-DSA-65` en mTLS mediante almacén dual (`trust-bundle.crt`) y recarga en caliente ([aplicar_pki_vivo.sh](../../herramientas/aplicar_pki_vivo.sh)). | Verificado el 6 de diciembre de 2026 ([evidencia Oleada 2](../evidencias/2026-12-06-oleada2-pki-interna/README.md)): `8/8` sondas mTLS bidireccionales `mldsa65` `OK`, `2` controles negativos rechazados, `0/2.119` fallos (`62/63` recargas con tráfico `in_flight`), `6/6` flujos + heredado `OK`. |
 | 3 | Migraremos la firma de pagos, lotes y tokens. | Verificaremos artefactos nuevos y anteriores con la clave y la política correspondientes. Comprobaremos el procesamiento del pago, del lote y del token. |
 | 4 | Introduciremos ML-KEM en la protección de claves de datos. | Leeremos tanto un registro anterior como uno escrito durante el canario y comprobaremos que se recupera su contenido de prueba. |
 
@@ -25,6 +25,16 @@ Para migrar el grupo TLS sin provocar rechazos transitorios entre pares mTLS, ej
 2. **Canario en `pasarela-a`:** cambiar `pasarela-a` a `ext=X25519MLKEM768:X25519` e `int=X25519MLKEM768:X25519`, dejando `pasarela-b` en `X25519`. Verificar con `herramientas/verificar_negociacion_tls.py` que el cliente moderno negocia `0x11ec` en `pasarela-a`, `0x001d` en `pasarela-b` y el cliente heredado sigue en `0x001d`.
 3. **Extensión dual y contracción interna:** extender `X25519MLKEM768:X25519` a `pasarela-b` y a los *egress* de los 5 *sidecars*; tras drenar 1 s, contraer el mTLS interno a `X25519MLKEM768` estricto conservando `X25519MLKEM768:X25519` en el borde externo para el cliente heredado.
 4. **Vuelta atrás en caliente (orden inverso):** reabrir el *ingress* de los 5 *sidecars* a `X25519MLKEM768:X25519`, esperar 1 s, revertir las pasarelas y los *egress* internos a `X25519`, esperar 1 s y contraer el *ingress* interno a `X25519`. Verificado bajo carga real con `0/361` errores.
+
+### Procedimiento verificado · Oleada 2 (PKI interna `ML-DSA-65` sin interrupción)
+
+Para rotar las identidades mTLS internas sin rechazar conexiones entre servicios en distinto estado, aplicamos el mismo patrón **expandir → conmutar → contraer** sobre el almacén de confianza (`/pki/internal/trust-bundle.crt`) y los certificados hoja con `herramientas/preparar_pki_dual.sh` y `herramientas/aplicar_pki_vivo.sh`:
+
+1. **Preparar PKI dual sin tocar producción:** archivar `RSA-2048` en `/pki/internal/rsa/`, emitir la nueva CA `ML-DSA-65` y los 7 certificados hoja en `/pki/internal/mldsa/`, y construir `trust-rsa.crt`, `trust-dual.crt` y `trust-mldsa.crt`.
+2. **Expandir confianza:** sustituir atómicamente `trust-bundle.crt` por `trust-dual.crt` (`CA RSA-2048 + CA ML-DSA-65`) y recargar con `nginx -s reload` los 7 nodos (`kms`, `identidad`, `compensacion`, `pagos-a`, `pagos-b`, `pasarela-a`, `pasarela-b`).
+3. **Canario en Entidad A:** conmutar únicamente `pagos-a` y `pasarela-a` a sus hojas `ML-DSA-65` (preservando intacto `/pki/external/` en las pasarelas). Verificar con `herramientas/verificar_pki_mtls.py canary` la interoperabilidad mixta (`pasarela-a [ML-DSA-65] ↔ identidad [RSA-2048]` y `pagos-a [ML-DSA-65]`).
+4. **Extensión y contracción:** migrar los 5 nodos restantes a `ML-DSA-65`, esperar 1 s y contraer `trust-bundle.crt` a `trust-mldsa.crt` retirando la CA RSA-2048. Acreditar el rechazo de certificados no confiables y del certificado RSA-2048 retirado.
+5. **Vuelta atrás en caliente (orden inverso):** reabrir `trust-dual.crt` en los 7 nodos, esperar 1 s, revertir las 7 hojas a `/pki/internal/rsa/`, esperar 1 s y contraer `trust-bundle.crt` a `trust-rsa.crt`. Verificado bajo carga real con `0/486` errores.
 
 En cada oleada registraremos si los cinco flujos completan sus operaciones, si el cliente heredado sigue funcionando y si hubo transacciones fallidas durante la ventana. Extenderemos el cambio cuando hayamos superado las pruebas de la oleada y repetiremos las comprobaciones tras la extensión.
 

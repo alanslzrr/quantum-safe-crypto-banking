@@ -1,0 +1,989 @@
+{
+  "started_at_utc": "2026-12-06T11:12:05.406814+00:00",
+  "finished_at_utc": "2026-12-06T11:13:26.616182+00:00",
+  "modern_workers": 3,
+  "modern_groups_offered": "X25519MLKEM768:X25519",
+  "legacy_groups_offered": "X25519",
+  "total_attempted": 2119,
+  "total_succeeded": 2119,
+  "total_failed": 0,
+  "overall_error_rate_pct": 0.0,
+  "reloads_summary": {
+    "total_reloads": 63,
+    "reloads_with_in_flight_traffic": 62,
+    "reloads_with_1s_window_traffic": 63,
+    "max_in_flight_at_reload": 4,
+    "total_failed_during_reloads": 0
+  },
+  "reloads_trace": [
+    {
+      "ts_utc": "2026-12-06T11:12:12.736Z",
+      "event": "trust:dual:reload:kms",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 25,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:13.216Z",
+      "event": "trust:dual:reload:identidad",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 29,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:13.577Z",
+      "event": "trust:dual:reload:compensacion",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 30,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:13.884Z",
+      "event": "trust:dual:reload:pagos-a",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 25,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:14.463Z",
+      "event": "trust:dual:reload:pagos-b",
+      "in_flight_total": 3,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 18,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:15.371Z",
+      "event": "trust:dual:reload:pasarela-a",
+      "in_flight_total": 2,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 21,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:16.051Z",
+      "event": "trust:dual:reload:pasarela-b",
+      "in_flight_total": 2,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 29,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:22.486Z",
+      "event": "cert:mldsa:reload:pagos-a",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 29,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:22.822Z",
+      "event": "cert:mldsa:reload:pasarela-a",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 31,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:31.742Z",
+      "event": "cert:mldsa:reload:kms",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 34,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:32.059Z",
+      "event": "cert:mldsa:reload:identidad",
+      "in_flight_total": 2,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 30,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:32.392Z",
+      "event": "cert:mldsa:reload:compensacion",
+      "in_flight_total": 0,
+      "in_flight_modern": 0,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 31,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:32.730Z",
+      "event": "cert:mldsa:reload:pagos-b",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 30,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:33.048Z",
+      "event": "cert:mldsa:reload:pasarela-b",
+      "in_flight_total": 2,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 31,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:40.754Z",
+      "event": "trust:mldsa:reload:kms",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 26,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:41.059Z",
+      "event": "trust:mldsa:reload:identidad",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 31,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:41.418Z",
+      "event": "trust:mldsa:reload:compensacion",
+      "in_flight_total": 2,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 30,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:41.772Z",
+      "event": "trust:mldsa:reload:pagos-a",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 31,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:42.103Z",
+      "event": "trust:mldsa:reload:pagos-b",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 29,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:42.484Z",
+      "event": "trust:mldsa:reload:pasarela-a",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 27,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:42.853Z",
+      "event": "trust:mldsa:reload:pasarela-b",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 24,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:51.663Z",
+      "event": "trust:dual:reload:kms",
+      "in_flight_total": 2,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 24,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:52.008Z",
+      "event": "trust:dual:reload:identidad",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 22,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:52.376Z",
+      "event": "trust:dual:reload:compensacion",
+      "in_flight_total": 3,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 25,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:52.837Z",
+      "event": "trust:dual:reload:pagos-a",
+      "in_flight_total": 3,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 29,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:53.203Z",
+      "event": "trust:dual:reload:pagos-b",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 30,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:53.575Z",
+      "event": "trust:dual:reload:pasarela-a",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 31,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:53.925Z",
+      "event": "trust:dual:reload:pasarela-b",
+      "in_flight_total": 3,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 33,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:55.256Z",
+      "event": "cert:rsa:reload:pasarela-a",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 30,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:55.566Z",
+      "event": "cert:rsa:reload:pasarela-b",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 32,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:55.887Z",
+      "event": "cert:rsa:reload:pagos-a",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 30,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:56.211Z",
+      "event": "cert:rsa:reload:pagos-b",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 31,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:56.514Z",
+      "event": "cert:rsa:reload:compensacion",
+      "in_flight_total": 3,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 28,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:56.838Z",
+      "event": "cert:rsa:reload:identidad",
+      "in_flight_total": 3,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 28,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:57.146Z",
+      "event": "cert:rsa:reload:kms",
+      "in_flight_total": 3,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 29,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:58.759Z",
+      "event": "trust:rsa:reload:kms",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 26,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:59.120Z",
+      "event": "trust:rsa:reload:identidad",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 27,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:59.437Z",
+      "event": "trust:rsa:reload:compensacion",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 28,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:12:59.815Z",
+      "event": "trust:rsa:reload:pagos-a",
+      "in_flight_total": 2,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 32,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:00.161Z",
+      "event": "trust:rsa:reload:pagos-b",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 28,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:00.494Z",
+      "event": "trust:rsa:reload:pasarela-a",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 25,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:00.826Z",
+      "event": "trust:rsa:reload:pasarela-b",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 28,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:09.799Z",
+      "event": "trust:dual:reload:kms",
+      "in_flight_total": 2,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 27,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:10.100Z",
+      "event": "trust:dual:reload:identidad",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 25,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:10.388Z",
+      "event": "trust:dual:reload:compensacion",
+      "in_flight_total": 3,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 29,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:10.692Z",
+      "event": "trust:dual:reload:pagos-a",
+      "in_flight_total": 3,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 36,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:11.011Z",
+      "event": "trust:dual:reload:pagos-b",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 34,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:11.311Z",
+      "event": "trust:dual:reload:pasarela-a",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 32,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:11.604Z",
+      "event": "trust:dual:reload:pasarela-b",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 32,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:12.925Z",
+      "event": "cert:mldsa:reload:kms",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 36,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:13.253Z",
+      "event": "cert:mldsa:reload:identidad",
+      "in_flight_total": 2,
+      "in_flight_modern": 1,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 33,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:13.571Z",
+      "event": "cert:mldsa:reload:compensacion",
+      "in_flight_total": 2,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 30,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:13.867Z",
+      "event": "cert:mldsa:reload:pagos-a",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 31,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:14.175Z",
+      "event": "cert:mldsa:reload:pagos-b",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 30,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:14.500Z",
+      "event": "cert:mldsa:reload:pasarela-a",
+      "in_flight_total": 2,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 33,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:14.812Z",
+      "event": "cert:mldsa:reload:pasarela-b",
+      "in_flight_total": 3,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 32,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:16.497Z",
+      "event": "trust:mldsa:reload:kms",
+      "in_flight_total": 2,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 27,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:16.829Z",
+      "event": "trust:mldsa:reload:identidad",
+      "in_flight_total": 2,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 28,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:17.127Z",
+      "event": "trust:mldsa:reload:compensacion",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 28,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:17.418Z",
+      "event": "trust:mldsa:reload:pagos-a",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 29,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:17.731Z",
+      "event": "trust:mldsa:reload:pagos-b",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 26,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:18.057Z",
+      "event": "trust:mldsa:reload:pasarela-a",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 28,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T11:13:18.375Z",
+      "event": "trust:mldsa:reload:pasarela-b",
+      "in_flight_total": 1,
+      "in_flight_modern": 1,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 27,
+      "failed_in_1s_window": 0
+    }
+  ],
+  "cms_settlement": {
+    "http_status": 200,
+    "x_tls_curve": "X25519MLKEM768",
+    "batch_id": "LOTE-1796555606-bae8ee30",
+    "orders_count": 499,
+    "cms_alg": "RSA-2048",
+    "cms_der_bytes": 103555,
+    "net_positions": {
+      "entidad-a": "-58.00",
+      "entidad-b": "58.00"
+    }
+  },
+  "reconciliation": {
+    "ok": true,
+    "max_discrepancy_eur": "0.00",
+    "accounts": [
+      {
+        "entity": "entidad-a",
+        "account_id": 135,
+        "expected_eur": "1993.00",
+        "observed_eur": "1993.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-a",
+        "account_id": 136,
+        "expected_eur": "1989.00",
+        "observed_eur": "1989.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-a",
+        "account_id": 137,
+        "expected_eur": "1987.00",
+        "observed_eur": "1987.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-a",
+        "account_id": 138,
+        "expected_eur": "1979.00",
+        "observed_eur": "1979.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-a",
+        "account_id": 139,
+        "expected_eur": "1989.00",
+        "observed_eur": "1989.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-a",
+        "account_id": 140,
+        "expected_eur": "2005.00",
+        "observed_eur": "2005.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-a",
+        "account_id": 141,
+        "expected_eur": "1999.00",
+        "observed_eur": "1999.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-a",
+        "account_id": 142,
+        "expected_eur": "2001.00",
+        "observed_eur": "2001.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-b",
+        "account_id": 63,
+        "expected_eur": "2018.00",
+        "observed_eur": "2018.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-b",
+        "account_id": 64,
+        "expected_eur": "2034.00",
+        "observed_eur": "2034.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-b",
+        "account_id": 65,
+        "expected_eur": "2006.00",
+        "observed_eur": "2006.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      }
+    ]
+  },
+  "by_stage": {
+    "01_linea_base_oleada1": {
+      "window_utc": {
+        "start": "2026-12-06T11:12:05.412581+00:00",
+        "end": "2026-12-06T11:12:11.574786+00:00"
+      },
+      "total_attempted": 188,
+      "total_succeeded": 188,
+      "total_failed": 0,
+      "by_client": {
+        "moderno": {
+          "attempted": 146,
+          "succeeded": 146,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 82.62,
+          "p95_ms": 266.52,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519MLKEM768": 96
+            },
+            "pasarela-b": {
+              "X25519MLKEM768": 50
+            }
+          },
+          "sample_errors": []
+        },
+        "heredado": {
+          "attempted": 42,
+          "succeeded": 42,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 63.57,
+          "p95_ms": 168.14,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519": 42
+            }
+          },
+          "sample_errors": []
+        }
+      }
+    },
+    "02_expandir_confianza": {
+      "window_utc": {
+        "start": "2026-12-06T11:12:11.984031+00:00",
+        "end": "2026-12-06T11:12:22.164974+00:00"
+      },
+      "total_attempted": 224,
+      "total_succeeded": 224,
+      "total_failed": 0,
+      "by_client": {
+        "moderno": {
+          "attempted": 174,
+          "succeeded": 174,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 122.0,
+          "p95_ms": 332.96,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519MLKEM768": 109
+            },
+            "pasarela-b": {
+              "X25519MLKEM768": 65
+            }
+          },
+          "sample_errors": []
+        },
+        "heredado": {
+          "attempted": 50,
+          "succeeded": 50,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 110.04,
+          "p95_ms": 292.2,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519": 50
+            }
+          },
+          "sample_errors": []
+        }
+      }
+    },
+    "03_canario_a": {
+      "window_utc": {
+        "start": "2026-12-06T11:12:22.297634+00:00",
+        "end": "2026-12-06T11:12:31.441381+00:00"
+      },
+      "total_attempted": 257,
+      "total_succeeded": 257,
+      "total_failed": 0,
+      "by_client": {
+        "moderno": {
+          "attempted": 200,
+          "succeeded": 200,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 93.84,
+          "p95_ms": 243.02,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519MLKEM768": 138
+            },
+            "pasarela-b": {
+              "X25519MLKEM768": 62
+            }
+          },
+          "sample_errors": []
+        },
+        "heredado": {
+          "attempted": 57,
+          "succeeded": 57,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 83.9,
+          "p95_ms": 126.16,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519": 57
+            }
+          },
+          "sample_errors": []
+        }
+      }
+    },
+    "04_extension_mldsa": {
+      "window_utc": {
+        "start": "2026-12-06T11:12:31.550546+00:00",
+        "end": "2026-12-06T11:12:39.158318+00:00"
+      },
+      "total_attempted": 215,
+      "total_succeeded": 215,
+      "total_failed": 0,
+      "by_client": {
+        "moderno": {
+          "attempted": 170,
+          "succeeded": 170,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 87.06,
+          "p95_ms": 207.47,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-b": {
+              "X25519MLKEM768": 59
+            },
+            "pasarela-a": {
+              "X25519MLKEM768": 111
+            }
+          },
+          "sample_errors": []
+        },
+        "heredado": {
+          "attempted": 45,
+          "succeeded": 45,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 85.36,
+          "p95_ms": 128.18,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519": 45
+            }
+          },
+          "sample_errors": []
+        }
+      }
+    },
+    "05_contraer_mldsa": {
+      "window_utc": {
+        "start": "2026-12-06T11:12:39.209744+00:00",
+        "end": "2026-12-06T11:12:50.982315+00:00"
+      },
+      "total_attempted": 291,
+      "total_succeeded": 291,
+      "total_failed": 0,
+      "by_client": {
+        "moderno": {
+          "attempted": 228,
+          "succeeded": 228,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 108.5,
+          "p95_ms": 304.47,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-b": {
+              "X25519MLKEM768": 70
+            },
+            "pasarela-a": {
+              "X25519MLKEM768": 158
+            }
+          },
+          "sample_errors": []
+        },
+        "heredado": {
+          "attempted": 63,
+          "succeeded": 63,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 113.41,
+          "p95_ms": 192.25,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519": 63
+            }
+          },
+          "sample_errors": []
+        }
+      }
+    },
+    "06_vuelta_atras": {
+      "window_utc": {
+        "start": "2026-12-06T11:12:51.030878+00:00",
+        "end": "2026-12-06T11:13:09.356794+00:00"
+      },
+      "total_attempted": 486,
+      "total_succeeded": 486,
+      "total_failed": 0,
+      "by_client": {
+        "moderno": {
+          "attempted": 382,
+          "succeeded": 382,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 105.18,
+          "p95_ms": 238.69,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-b": {
+              "X25519MLKEM768": 133
+            },
+            "pasarela-a": {
+              "X25519MLKEM768": 249
+            }
+          },
+          "sample_errors": []
+        },
+        "heredado": {
+          "attempted": 104,
+          "succeeded": 104,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 93.97,
+          "p95_ms": 171.07,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519": 104
+            }
+          },
+          "sample_errors": []
+        }
+      }
+    },
+    "07_despliegue_final": {
+      "window_utc": {
+        "start": "2026-12-06T11:13:09.390455+00:00",
+        "end": "2026-12-06T11:13:26.428303+00:00"
+      },
+      "total_attempted": 458,
+      "total_succeeded": 458,
+      "total_failed": 0,
+      "by_client": {
+        "moderno": {
+          "attempted": 366,
+          "succeeded": 366,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 102.82,
+          "p95_ms": 229.22,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519MLKEM768": 235
+            },
+            "pasarela-b": {
+              "X25519MLKEM768": 131
+            }
+          },
+          "sample_errors": []
+        },
+        "heredado": {
+          "attempted": 92,
+          "succeeded": 92,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 102.26,
+          "p95_ms": 163.76,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519": 92
+            }
+          },
+          "sample_errors": []
+        }
+      }
+    }
+  }
+}

@@ -244,6 +244,7 @@ def main() -> int:
     ap.add_argument("--cafile", default="/pki/external/ca.crt")
     ap.add_argument("--seed", type=int, default=20261204)
     ap.add_argument("--pause-ms", type=int, default=40, help="Pausa breve entre ops por worker")
+    ap.add_argument("--reload-log", default="", help="Fichero JSONL opcional con marcas de recarga (ts_utc, ts_epoch, event)")
     args = ap.parse_args()
 
     control_file = Path(args.control_file)
@@ -351,6 +352,7 @@ def main() -> int:
             seq += 1
             r = rng.random()
             t0 = time.perf_counter()
+            t_start_epoch = time.time()
             ts = _now_iso()
             op_type = "saldo"
             target_gw = "pasarela-a"
@@ -419,10 +421,13 @@ def main() -> int:
             except Exception as exc:
                 err = str(exc)
 
+            t_end_epoch = time.time()
             lat_ms = round((time.perf_counter() - t0) * 1000.0, 2)
             record(
                 {
                     "ts": ts,
+                    "t_start_epoch": t_start_epoch,
+                    "t_end_epoch": t_end_epoch,
                     "stage": stage,
                     "client_type": "moderno",
                     "gateway": target_gw,
@@ -446,6 +451,7 @@ def main() -> int:
                 break
             seq += 1
             t0 = time.perf_counter()
+            t_start_epoch = time.time()
             ts = _now_iso()
             ok = False
             status_code = 0
@@ -482,10 +488,13 @@ def main() -> int:
             except Exception as exc:
                 err = str(exc)
 
+            t_end_epoch = time.time()
             lat_ms = round((time.perf_counter() - t0) * 1000.0, 2)
             record(
                 {
                     "ts": ts,
+                    "t_start_epoch": t_start_epoch,
+                    "t_end_epoch": t_end_epoch,
                     "stage": stage,
                     "client_type": "heredado",
                     "gateway": "pasarela-a",
@@ -570,6 +579,36 @@ def main() -> int:
             "by_client": by_client,
         }
 
+    # Correlación exacta de cada recarga con las peticiones en curso (in_flight)
+    reloads_trace: list[dict] = []
+    if args.reload_log and Path(args.reload_log).exists():
+        for raw_line in Path(args.reload_log).read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line:
+                continue
+            item = json.loads(line)
+            ts_r = float(item["ts_epoch"])
+            in_flight = [e for e in events if e["t_start_epoch"] <= ts_r <= e["t_end_epoch"]]
+            window_1s = [e for e in events if (ts_r - 0.5) <= e["t_end_epoch"] and e["t_start_epoch"] <= (ts_r + 0.5)]
+            reloads_trace.append(
+                {
+                    "ts_utc": item["ts_utc"],
+                    "event": item["event"],
+                    "in_flight_total": len(in_flight),
+                    "in_flight_modern": sum(1 for e in in_flight if e["client_type"] == "moderno"),
+                    "in_flight_legacy": sum(1 for e in in_flight if e["client_type"] == "heredado"),
+                    "ops_in_1s_window": len(window_1s),
+                    "failed_in_1s_window": sum(1 for e in window_1s if not e["ok"]),
+                }
+            )
+    reloads_summary = {
+        "total_reloads": len(reloads_trace),
+        "reloads_with_in_flight_traffic": sum(1 for r in reloads_trace if r["in_flight_total"] > 0),
+        "reloads_with_1s_window_traffic": sum(1 for r in reloads_trace if r["ops_in_1s_window"] > 0),
+        "max_in_flight_at_reload": max((r["in_flight_total"] for r in reloads_trace), default=0),
+        "total_failed_during_reloads": sum(r["failed_in_1s_window"] for r in reloads_trace),
+    }
+
     total_attempted = len(events)
     total_failed = sum(1 for e in events if not e["ok"])
     summary = {
@@ -582,6 +621,8 @@ def main() -> int:
         "total_succeeded": total_attempted - total_failed,
         "total_failed": total_failed,
         "overall_error_rate_pct": round(100.0 * total_failed / total_attempted, 4) if total_attempted else 0.0,
+        "reloads_summary": reloads_summary,
+        "reloads_trace": reloads_trace,
         "cms_settlement": {
             "http_status": st_cms,
             "x_tls_curve": hdr_cms.get("x-tls-curve"),
@@ -611,6 +652,7 @@ def main() -> int:
                 "reconciliation_ok": summary["reconciliation"]["ok"],
                 "max_discrepancy_eur": summary["reconciliation"]["max_discrepancy_eur"],
                 "cms_orders_settled": cms_resp.get("orders_count"),
+                "reloads_summary": reloads_summary,
                 "stages": {
                     k: {
                         "attempted": v["total_attempted"],
