@@ -1,0 +1,593 @@
+{
+  "started_at_utc": "2026-12-06T12:12:38.968275+00:00",
+  "finished_at_utc": "2026-12-06T12:13:35.380163+00:00",
+  "modern_workers": 3,
+  "modern_groups_offered": "X25519MLKEM768:X25519",
+  "legacy_groups_offered": "X25519",
+  "total_attempted": 1730,
+  "total_succeeded": 1730,
+  "total_failed": 0,
+  "overall_error_rate_pct": 0.0,
+  "reloads_summary": {
+    "total_reloads": 19,
+    "reloads_with_in_flight_traffic": 19,
+    "reloads_with_1s_window_traffic": 19,
+    "max_in_flight_at_reload": 4,
+    "total_failed_during_reloads": 0
+  },
+  "reloads_trace": [
+    {
+      "ts_utc": "2026-12-06T12:12:45.616Z",
+      "event": "jws:mldsa65:identidad",
+      "in_flight_total": 2,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 33,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T12:12:51.916Z",
+      "event": "pacs:mldsa65:pagos-a",
+      "in_flight_total": 3,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 35,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T12:12:53.245Z",
+      "event": "antidowngrade:entidad-a:pagos-b",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 34,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T12:13:00.565Z",
+      "event": "pacs:mldsa65:pagos-b",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 30,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T12:13:01.871Z",
+      "event": "cms:mldsa65:compensacion",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 32,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T12:13:08.209Z",
+      "event": "antidowngrade:strict:pagos-a",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 32,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T12:13:08.512Z",
+      "event": "antidowngrade:strict:pagos-b",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 32,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T12:13:15.821Z",
+      "event": "rollback:relax:pagos-a",
+      "in_flight_total": 2,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 36,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T12:13:16.115Z",
+      "event": "rollback:relax:pagos-b",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 34,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T12:13:17.409Z",
+      "event": "rollback:es256:identidad",
+      "in_flight_total": 3,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 30,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T12:13:17.702Z",
+      "event": "rollback:es256:pagos-a",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 32,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T12:13:17.984Z",
+      "event": "rollback:es256:pagos-b",
+      "in_flight_total": 3,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 35,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T12:13:18.265Z",
+      "event": "rollback:rsa2048:compensacion",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 34,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T12:13:25.597Z",
+      "event": "final:mldsa65:identidad",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 30,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T12:13:25.881Z",
+      "event": "final:mldsa65:pagos-a",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 30,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T12:13:26.190Z",
+      "event": "final:mldsa65:pagos-b",
+      "in_flight_total": 3,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 0,
+      "ops_in_1s_window": 31,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T12:13:26.491Z",
+      "event": "final:mldsa65:compensacion",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 32,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T12:13:27.812Z",
+      "event": "final:antidowngrade:pagos-a",
+      "in_flight_total": 4,
+      "in_flight_modern": 3,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 32,
+      "failed_in_1s_window": 0
+    },
+    {
+      "ts_utc": "2026-12-06T12:13:28.096Z",
+      "event": "final:antidowngrade:pagos-b",
+      "in_flight_total": 3,
+      "in_flight_modern": 2,
+      "in_flight_legacy": 1,
+      "ops_in_1s_window": 32,
+      "failed_in_1s_window": 0
+    }
+  ],
+  "cms_settlement": {
+    "http_status": 200,
+    "x_tls_curve": "X25519MLKEM768",
+    "batch_id": "LOTE-1796559215-1e471947",
+    "orders_count": 411,
+    "cms_alg": "ML-DSA-65",
+    "cms_der_bytes": 94693,
+    "net_positions": {
+      "entidad-a": "-62.00",
+      "entidad-b": "62.00"
+    }
+  },
+  "reconciliation": {
+    "ok": true,
+    "max_discrepancy_eur": "0.00",
+    "accounts": [
+      {
+        "entity": "entidad-a",
+        "account_id": 229,
+        "expected_eur": "1986.00",
+        "observed_eur": "1986.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-a",
+        "account_id": 230,
+        "expected_eur": "1986.00",
+        "observed_eur": "1986.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-a",
+        "account_id": 231,
+        "expected_eur": "1986.00",
+        "observed_eur": "1986.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-a",
+        "account_id": 232,
+        "expected_eur": "1982.00",
+        "observed_eur": "1982.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-a",
+        "account_id": 233,
+        "expected_eur": "1993.00",
+        "observed_eur": "1993.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-a",
+        "account_id": 234,
+        "expected_eur": "2005.00",
+        "observed_eur": "2005.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-a",
+        "account_id": 235,
+        "expected_eur": "1999.00",
+        "observed_eur": "1999.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-a",
+        "account_id": 236,
+        "expected_eur": "2001.00",
+        "observed_eur": "2001.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-b",
+        "account_id": 108,
+        "expected_eur": "2028.00",
+        "observed_eur": "2028.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-b",
+        "account_id": 109,
+        "expected_eur": "2032.00",
+        "observed_eur": "2032.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      },
+      {
+        "entity": "entidad-b",
+        "account_id": 110,
+        "expected_eur": "2002.00",
+        "observed_eur": "2002.00",
+        "discrepancy_eur": "0.00",
+        "ok": true
+      }
+    ]
+  },
+  "by_stage": {
+    "01_clasico_firmas": {
+      "window_utc": {
+        "start": "2026-12-06T12:12:38.974135+00:00",
+        "end": "2026-12-06T12:12:45.377086+00:00"
+      },
+      "total_attempted": 219,
+      "total_succeeded": 219,
+      "total_failed": 0,
+      "by_client": {
+        "moderno": {
+          "attempted": 174,
+          "succeeded": 174,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 66.99,
+          "p95_ms": 196.21,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519MLKEM768": 114
+            },
+            "pasarela-b": {
+              "X25519MLKEM768": 60
+            }
+          },
+          "sample_errors": []
+        },
+        "heredado": {
+          "attempted": 45,
+          "succeeded": 45,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 61.0,
+          "p95_ms": 96.1,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519": 45
+            }
+          },
+          "sample_errors": []
+        }
+      }
+    },
+    "02_identidad_mldsa": {
+      "window_utc": {
+        "start": "2026-12-06T12:12:45.540879+00:00",
+        "end": "2026-12-06T12:12:51.681367+00:00"
+      },
+      "total_attempted": 199,
+      "total_succeeded": 199,
+      "total_failed": 0,
+      "by_client": {
+        "moderno": {
+          "attempted": 155,
+          "succeeded": 155,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 76.65,
+          "p95_ms": 211.52,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-b": {
+              "X25519MLKEM768": 57
+            },
+            "pasarela-a": {
+              "X25519MLKEM768": 98
+            }
+          },
+          "sample_errors": []
+        },
+        "heredado": {
+          "attempted": 44,
+          "succeeded": 44,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 62.39,
+          "p95_ms": 99.86,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519": 44
+            }
+          },
+          "sample_errors": []
+        }
+      }
+    },
+    "03_canario_pagos_a": {
+      "window_utc": {
+        "start": "2026-12-06T12:12:51.818912+00:00",
+        "end": "2026-12-06T12:13:00.355800+00:00"
+      },
+      "total_attempted": 276,
+      "total_succeeded": 276,
+      "total_failed": 0,
+      "by_client": {
+        "moderno": {
+          "attempted": 219,
+          "succeeded": 219,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 78.07,
+          "p95_ms": 183.69,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-b": {
+              "X25519MLKEM768": 72
+            },
+            "pasarela-a": {
+              "X25519MLKEM768": 147
+            }
+          },
+          "sample_errors": []
+        },
+        "heredado": {
+          "attempted": 57,
+          "succeeded": 57,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 73.7,
+          "p95_ms": 100.96,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519": 57
+            }
+          },
+          "sample_errors": []
+        }
+      }
+    },
+    "04_extension_pagos_b_cms": {
+      "window_utc": {
+        "start": "2026-12-06T12:13:00.405351+00:00",
+        "end": "2026-12-06T12:13:07.973819+00:00"
+      },
+      "total_attempted": 231,
+      "total_succeeded": 231,
+      "total_failed": 0,
+      "by_client": {
+        "moderno": {
+          "attempted": 182,
+          "succeeded": 182,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 81.02,
+          "p95_ms": 210.77,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-b": {
+              "X25519MLKEM768": 58
+            },
+            "pasarela-a": {
+              "X25519MLKEM768": 124
+            }
+          },
+          "sample_errors": []
+        },
+        "heredado": {
+          "attempted": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 74.78,
+          "p95_ms": 104.8,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519": 49
+            }
+          },
+          "sample_errors": []
+        }
+      }
+    },
+    "05_politica_estricta": {
+      "window_utc": {
+        "start": "2026-12-06T12:13:07.992569+00:00",
+        "end": "2026-12-06T12:13:15.574079+00:00"
+      },
+      "total_attempted": 236,
+      "total_succeeded": 236,
+      "total_failed": 0,
+      "by_client": {
+        "moderno": {
+          "attempted": 187,
+          "succeeded": 187,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 80.28,
+          "p95_ms": 197.04,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-b": {
+              "X25519MLKEM768": 62
+            },
+            "pasarela-a": {
+              "X25519MLKEM768": 125
+            }
+          },
+          "sample_errors": []
+        },
+        "heredado": {
+          "attempted": 49,
+          "succeeded": 49,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 74.94,
+          "p95_ms": 117.15,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519": 49
+            }
+          },
+          "sample_errors": []
+        }
+      }
+    },
+    "06_vuelta_atras": {
+      "window_utc": {
+        "start": "2026-12-06T12:13:15.725720+00:00",
+        "end": "2026-12-06T12:13:25.371083+00:00"
+      },
+      "total_attempted": 282,
+      "total_succeeded": 282,
+      "total_failed": 0,
+      "by_client": {
+        "moderno": {
+          "attempted": 221,
+          "succeeded": 221,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 92.06,
+          "p95_ms": 212.47,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519MLKEM768": 143
+            },
+            "pasarela-b": {
+              "X25519MLKEM768": 78
+            }
+          },
+          "sample_errors": []
+        },
+        "heredado": {
+          "attempted": 61,
+          "succeeded": 61,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 74.8,
+          "p95_ms": 126.79,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519": 61
+            }
+          },
+          "sample_errors": []
+        }
+      }
+    },
+    "07_despliegue_final": {
+      "window_utc": {
+        "start": "2026-12-06T12:13:25.481548+00:00",
+        "end": "2026-12-06T12:13:35.214082+00:00"
+      },
+      "total_attempted": 287,
+      "total_succeeded": 287,
+      "total_failed": 0,
+      "by_client": {
+        "moderno": {
+          "attempted": 227,
+          "succeeded": 227,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 95.18,
+          "p95_ms": 218.38,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519MLKEM768": 153
+            },
+            "pasarela-b": {
+              "X25519MLKEM768": 74
+            }
+          },
+          "sample_errors": []
+        },
+        "heredado": {
+          "attempted": 60,
+          "succeeded": 60,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "p50_ms": 79.46,
+          "p95_ms": 133.27,
+          "observed_tls_curves_by_gateway": {
+            "pasarela-a": {
+              "X25519": 60
+            }
+          },
+          "sample_errors": []
+        }
+      }
+    }
+  }
+}
