@@ -32,6 +32,8 @@ docker compose up -d
 docker run --rm --network quantum-safe-crypto-banking_qbank_net \
   -v quantum-safe-crypto-banking_qbank_pki:/pki:ro -v "$PWD:/work:ro" \
   qbank-servicio:0.1 python3 /work/pruebas/test_flujos_linea_base.py
+# 4. Iniciar el panel de control interactivo (lee directamente docs/evidencias/)
+cd panel && npm install && npm run dev
 ```
 
 ## Mapa de documentación y entregables
@@ -39,6 +41,7 @@ docker run --rm --network quantum-safe-crypto-banking_qbank_net \
 | Si queremos… | Consultamos… |
 |---|---|
 | Leer la memoria académica completa (8 apartados y bibliografía) | [Memoria de QBank](docs/memoria.md) |
+| Abrir el panel de control interactivo (`Rendimiento`, `Transición`, `Seguridad`, `Flexibilidad`) | [Panel de control (`panel/`)](panel/package.json) |
 | Preparar la defensa y demostración en vivo | [Guion de presentación y demo](docs/presentacion/guion-demo.md) |
 | Entender la propuesta original, los cinco objetivos y el glosario | [Propuesta de la asignatura](docs/resumen.md) |
 | Ubicar los servicios, la frontera de Fineract y una orden interbancaria | [Arquitectura](docs/arquitectura/README.md) y [recorrido de un pago](docs/arquitectura/flujo-pagos.md) |
