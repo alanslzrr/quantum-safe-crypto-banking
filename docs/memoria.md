@@ -52,7 +52,7 @@ Conservamos el calendario inicial acordado y consignamos las fechas efectivas y 
 | Fase 5 · Oleada 3 · Firmas app (`JWS`, `pacs.008`, `CMS`) | 9 | 6 | #7 / PR #18 | [Oleada 3](evidencias/2026-12-06-oleada3-firmas/README.md) |
 | Fase 6 · Oleada 4 · KMS (`ML-KEM-768`), CBOM final + OE4 PQ | 9 | 6 | #8 / PR #19 | [Oleada 4, CBOM final y OE4](evidencias/2026-12-06-oleada4-kms/README.md) |
 | Fase 7 · Cripto-agilidad por configuración (OE5) + auditoría | 10 | 6 (auditoría 8) | #9 / PR #20 | [Cripto-agilidad OE5](evidencias/2026-12-06-oe5-agilidad/README.md) |
-| Fase 8 · Evaluación, panel, memoria y guion de demo | 10–11 | 8 | #10 | [Memoria](memoria.md) · [Panel](panel/index.html) · [Guion demo](presentacion/guion-demo.md) |
+| Fase 8 · Evaluación, panel, memoria y guion de demo | 10–11 | En cierre (8 dic.) | #10 | [Memoria](memoria.md) · [Guion demo](presentacion/guion-demo.md) (panel en diseño) |
 
 ---
 

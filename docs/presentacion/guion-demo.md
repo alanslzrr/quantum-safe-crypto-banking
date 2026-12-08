@@ -13,7 +13,7 @@
 | **2. Arquitectura y CBOM (OE1–OE2)** | `1,5 min` | Topología de `9` contenedores con *sidecars* `nginx 1.30.8` + `OpenSSL 3.6.5` y frontera `core_net`. Inventario manual congelado (`2f12303`), terceros solos (`38,89 %` global / `50 %` alta) vs unión (`94,44 %` / `100 %` alta), caída empírica de `CBOMkit-theia` tras migrar (`0/10` certs PQC vs `10/10` OpenSSL `3.6.5`) y `pqaudit 30 → 80/100`. |
 | **3. Migración en 4 oleadas (OE3)** | `1,5 min` | Patrón *expandir → conmutar → contraer* con canario y vuelta atrás en vivo: `7.081 / 7.081` ops (`0` fallos, `0,00 EUR` discrepancia), `9/9` activos migrados + `4` excepciones, cliente heredado siempre operativo, `14/14` pruebas negativas rechazadas (anti-rebaja por emisor, AAD contextual, custodia RSA y punto de no retorno). |
 | **4. Coste OE4 y cripto-agilidad OE5** | `2,0 min` | `3 × 5.000` ops (`0` errores): `19,37` / `18,48` / `19,08 TPS` (Welch `p = 0,085`, sin impacto extremo a extremo medible frente a Fineract/PostgreSQL `~100 ms`). El coste real son los tamaños (`2,2×`–`51,7×`) y mTLS (`+65,4 %`). OE5: `ML-KEM-1024`, `SLH-DSA-SHA2-128f` (CMS y CA raíz) y `HQC` (`oqs-provider`) con `0` líneas tocadas en `servicios/`. |
-| **5. Demostración en vivo** | `4,0 min` | Recorrido completo en terminal + apertura del [panel de control](../panel/index.html) (ver pasos abajo). |
+| **5. Demostración en vivo** | `4,0 min` | Recorrido completo en terminal + panel de control (ver pasos abajo). |
 | **6. Conclusiones y limitaciones** | `1,0 min` | Viable sin tocar el núcleo; límites honestos (sin HSM ni WAN, JDBC interno en claro, madurez CBOM) y próximos pasos. |
 
 ---
@@ -25,7 +25,6 @@
 ```bash
 docker compose up -d
 ./infra/fineract/bootstrap_tenants.sh
-open docs/panel/index.html   # Dejar abierto en el navegador como respaldo visual
 ```
 
 ### Paso 1 · Mostrar el estado poscuántico vivo y el grupo TLS negociado en el cable (`45 s`)
@@ -89,7 +88,7 @@ print(urllib.request.urlopen(req).read().decode())
 
 ### Paso 4 · Recorrido por el panel de control (`45 s`)
 
-Mostrar las 4 pestañas de [docs/panel/index.html](../panel/index.html):
+Mostrar las vistas principales del panel de control de QBank (en diseño):
 1. **OE4**: barras de TPS con IC 95 % solapados (`p = 0,085` Welch) y multiplicadores de tamaño (`2,22×` a `51,70×`).
 2. **OE3**: `7.081 / 0` fallos y `0,00 EUR` de discrepancia en las 4 oleadas.
 3. **OE2**: CBOM antes/después (`9/9` migrados) y hallazgo `CBOMkit-theia` (`0/10` PQC vs `10/10` OpenSSL `3.6.5`).
@@ -99,4 +98,4 @@ Mostrar las 4 pestañas de [docs/panel/index.html](../panel/index.html):
 
 ## 3. Plan de contingencia (sin Docker / sin conexión)
 
-Si Docker no estuviera disponible durante la defensa, [docs/panel/index.html](../panel/index.html) es `100 %` autocontenido (sin dependencias externas) y toda la evidencia bruta auditable reside en [docs/evidencias/](../evidencias/README.md) (`50` artefactos JSON/Markdown verificados).
+Si Docker no estuviera disponible durante la defensa, toda la evidencia bruta auditable reside en [docs/evidencias/](../evidencias/README.md) (`50` artefactos JSON/Markdown verificados) y el panel de control se diseñará para funcionar también sin conexión.
