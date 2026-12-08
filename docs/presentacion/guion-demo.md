@@ -88,14 +88,14 @@ print(urllib.request.urlopen(req).read().decode())
 
 ### Paso 4 · Recorrido por el panel de control (`45 s`)
 
-Mostrar las vistas principales del panel de control de QBank (en diseño):
-1. **OE4**: barras de TPS con IC 95 % solapados (`p = 0,085` Welch) y multiplicadores de tamaño (`2,22×` a `51,70×`).
-2. **OE3**: `7.081 / 0` fallos y `0,00 EUR` de discrepancia en las 4 oleadas.
-3. **OE2**: CBOM antes/después (`9/9` migrados) y hallazgo `CBOMkit-theia` (`0/10` PQC vs `10/10` OpenSSL `3.6.5`).
-4. **OE5**: tabla comparativa de los 4 KEM (`X25519MLKEM768`, `SecP384r1MLKEM1024`, `x25519_hqc1`, `hqc1`).
+Arrancar en local (`cd panel && npm run dev` o `npm run build && npm run start`) y recorrer las cuatro pestañas del [panel de control](../../panel/package.json), alimentado directamente desde [docs/evidencias/](../evidencias/README.md):
+1. **Rendimiento (OE4)**: comparativa por tanda (`TPS | p50 | p95`, Welch `p = 0,085`), latencia antes/después por flujo, multiplicadores de tamaño (`2,22×` a `51,70×`) y latencias TLS/mTLS (`Interna PQ 1,62 ms`).
+2. **Transición (OE3)**: `7.081 / 0` fallos y `0,00 EUR` de discrepancia en las 4 oleadas, `14 / 14` controles negativos rechazados y desglose del reenvoltura KMS (`717` nativos + `275` reenvueltos = `992` en `ML-KEM-768`, `0` RSA).
+3. **Seguridad (OE2)**: inventario filtrable de `21` activos (`9` migrados, `5` seguros, `4` excepciones, `3` respaldos OE5), índice NIST `30 → 80 / 100` y cobertura por capa (`CBOMkit-theia` `0/10` PQC vs. `10/10` con OpenSSL `3.6.5`).
+4. **Flexibilidad (OE5)**: `0` líneas tocadas en `servicios/` a lo largo de los `5` ensayos por configuración, comparativa de latencia y tamaño en red (`ML-KEM-768`, `ML-KEM-1024`, `x25519_hqc1`, `hqc1`) y tabla de ventanas de cambio (`0,071–2,044 s`).
 
 ---
 
 ## 3. Plan de contingencia (sin Docker / sin conexión)
 
-Si Docker no estuviera disponible durante la defensa, toda la evidencia bruta auditable reside en [docs/evidencias/](../evidencias/README.md) (`50` artefactos JSON/Markdown verificados) y el panel de control se diseñará para funcionar también sin conexión.
+Si Docker no estuviera disponible durante la defensa, toda la evidencia bruta auditable reside en [docs/evidencias/](../evidencias/README.md) (`50` artefactos JSON/Markdown verificados) y el panel en `panel/` funciona íntegramente en local sin conexión a Internet ni contenedores activos (lee los JSON del repositorio en tiempo de ejecución).
