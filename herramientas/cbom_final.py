@@ -237,18 +237,18 @@ def main() -> int:
             })
         new_components.append(c)
 
-    # Añadir SLH-DSA-SHA2-128s (FIPS 205) y HQC-128 (experimental vía oqs-provider)
+    # Añadir SLH-DSA-SHA2-128f (FIPS 205) y HQC-128 (experimental vía oqs-provider)
     # como activos latentes declarados para la fase de cripto-agilidad (OE5).
     new_components.extend([
         {
             "bom-ref": "qbank-latent-oe5-slhdsa",
-            "name": "SLH-DSA-SHA2-128s (FIPS 205 · latente para CMS y CA raíz en OE5)",
+            "name": "SLH-DSA-SHA2-128f (FIPS 205 · latente para CMS y CA raíz en OE5)",
             "type": "cryptographic-asset",
             "cryptoProperties": {
                 "assetType": "algorithm",
                 "algorithmProperties": {
                     "primitive": "signature",
-                    "parameterSetIdentifier": "128s",
+                    "parameterSetIdentifier": "128f",
                     "nistQuantumSecurityLevel": 1,
                 },
             },
@@ -298,7 +298,7 @@ def main() -> int:
         "justified_exceptions_remaining": exception_count,
         "latent_oe5_assets_remaining": [
             "ML-KEM-1024 (KMS y TLS híbrido SecP384r1MLKEM1024)",
-            "SLH-DSA-SHA2-128s (CMS y CA raíz en OpenSSL 3.6.5)",
+            "SLH-DSA-SHA2-128f (CMS y CA raíz en OpenSSL 3.6.5)",
             "HQC-128 / x25519_hqc1 (experimental vía oqs-provider 0.12.0 en entorno aislado)",
         ],
         "theia_post_migration_finding": {

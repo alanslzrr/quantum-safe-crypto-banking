@@ -2,7 +2,7 @@
 
 [Seguimiento de esta fase · issue #9](https://github.com/alanslzrr/quantum-safe-crypto-banking/issues/9)
 
-**Estado previsto · 10 de diciembre · OE5.** Partiremos del banco migrado. Para cada sustitución conservaremos la revisión del código de negocio, anotaremos las políticas, claves y certificados que debamos distribuir y mediremos una ventana de cambio. Contrastaremos la configuración declarada con el algoritmo que observemos en el canal o en el objeto.
+**Estado actual · completada el 6 de diciembre de 2026** (previsto 10 de diciembre · OE5). Hemos verificado las 4 sustituciones de algoritmo por configuración con **`0` líneas de código de negocio modificadas** (`git diff 4bc318a -- servicios/` vacío), ventana cronometrada y vuelta verificada al estado de referencia tras cada ensayo: `ML-KEM-1024` en TLS (`SecP384r1MLKEM1024`, `0,305 s`, `6/6` flujos), `ML-KEM-1024` en el KMS (`0,071 s`, lectura cruzada y reenvoltura sin recifrar datos, `6/6` flujos), `SLH-DSA-SHA2-128f` en CMS (`0,074 s`, `35.606 B` DER, JWS en `ML-DSA-65`, `6/6` flujos) y como CA raíz PKI mTLS + hojas `ML-DSA-65` (`2,044 s`, `21` recargas duales, `65.895 B` mTLS, `6/6` flujos; documentado el límite de hoja TLS 1.3 en OpenSSL `3.6.5`), y `HQC` experimental (`x25519_hqc1` / `hqc1`) en par *sidecar-to-sidecar* mTLS `ML-DSA-65` vía `oqs-provider 0.12.0` (`key_share 4.465 B`, `p50 = 5,471 ms`). [Evidencia de cripto-agilidad (OE5)](../evidencias/2026-12-06-oe5-agilidad/README.md)
 
 | Cambio previsto | Qué comprobaremos |
 |---|---|

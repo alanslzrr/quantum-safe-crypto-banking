@@ -1232,13 +1232,13 @@
     },
     {
       "bom-ref": "qbank-latent-oe5-slhdsa",
-      "name": "SLH-DSA-SHA2-128s (FIPS 205 · latente para CMS y CA raíz en OE5)",
+      "name": "SLH-DSA-SHA2-128f (FIPS 205 · latente para CMS y CA raíz en OE5)",
       "type": "cryptographic-asset",
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
           "primitive": "signature",
-          "parameterSetIdentifier": "128s",
+          "parameterSetIdentifier": "128f",
           "nistQuantumSecurityLevel": 1
         }
       },
