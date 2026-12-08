@@ -2,7 +2,7 @@
 
 [Seguimiento de esta fase · issue #10](https://github.com/alanslzrr/quantum-safe-crypto-banking/issues/10)
 
-**Estado actual · completada el 8 de diciembre de 2026** (previsto 10–11 de diciembre · OE1–OE5). Hemos consolidado las evidencias de los tres modos (`clásico`, `híbrido` y `poscuántico`) con contraste estadístico bilateral de Welch e IC 95 %, completado los ocho apartados de la [memoria académica](../memoria.md) (incluyendo el contraste con Project Leap, los tamaños de referencia, las desviaciones justificadas y la bibliografía ordenada por influencia en [docs/referencias/README.md](../referencias/README.md)), construido el [panel de control interactivo](../../panel/package.json) en Next.js con carga directa desde `docs/evidencias/` en cuatro vistas (`Rendimiento`, `Transición`, `Seguridad` y `Flexibilidad`), actualizado el [README raíz](../../README.md) y redactado el [guion de presentación y demostración en vivo](../presentacion/guion-demo.md).
+**Estado actual · completada el 8 de diciembre de 2026** (previsto 10–11 de diciembre · OE1–OE5). Hemos consolidado las evidencias de los tres modos (`clásico`, `híbrido` y `poscuántico`) con contraste estadístico bilateral de Welch e IC 95 %, ordenado la bibliografía por influencia en [docs/referencias/README.md](../referencias/README.md), construido el [panel de control interactivo](../../panel/package.json) en Next.js con carga directa desde `docs/evidencias/` en cuatro vistas (`Rendimiento`, `Transición`, `Seguridad` y `Flexibilidad`) y actualizado el [README raíz](../../README.md).
 
 ## Comparación de los tres estados
 

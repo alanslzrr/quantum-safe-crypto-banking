@@ -17,4 +17,4 @@ Podemos abrir un borrador para contrastar una decisión antes de terminar la imp
 - Si modificamos el intercambio entre dos servicios, actualizamos el [diagrama y la descripción de sus responsabilidades](docs/arquitectura/README.md).
 - Si elegimos entre alternativas con consecuencias para otra fase, registramos el motivo en las [decisiones de arquitectura](docs/decisiones/README.md).
 - Si ejecutamos una prueba, relacionamos la [ficha de fase](docs/fases/README.md) con la revisión de Git, la configuración, el resultado y las [evidencias](docs/evidencias/README.md).
-- Si alcanzamos un hito, lo anotamos en el [seguimiento](docs/seguimiento/README.md) y trasladamos a la [memoria](docs/memoria.md) las conclusiones que ya podamos sostener.
+- Si alcanzamos un hito, lo anotamos en el [seguimiento](docs/seguimiento/README.md) y enlazamos las evidencias verificadas que respaldan las conclusiones.

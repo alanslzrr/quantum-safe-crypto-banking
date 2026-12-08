@@ -1,51 +1,137 @@
 # QBank
 
-**Migración de un sistema bancario multientidad a criptografía poscuántica basada en retículos (ML-KEM y ML-DSA)**
+**Cómo migrar un banco a criptografía poscuántica sin detener el servicio ni reescribir su núcleo.**
 
-Estudiamos cómo migrar de forma gradual y sin interrupción de servicio la criptografía de clave pública de un banco de referencia construido sobre `apache/fineract:1.12.1` (dos entidades, sin modificar su núcleo Java), manteniendo operativo a un cliente heredado clásico y demostrando cripto-agilidad por configuración.
+QBank es un banco de referencia construido sobre [Apache Fineract](https://fineract.apache.org/) que modela dos entidades bancarias, transferencias entre ellas, cámara de compensación y un cliente con software antiguo. Su propósito es mostrar, con pruebas reproducibles, cómo pasar de la criptografía clásica a los nuevos estándares resistentes a la computación cuántica de forma gradual, segura y medible.
 
-**Estado actual · 8 de diciembre de 2026 (Fases 0–8 completadas).** Hemos ejecutado y verificado las cuatro oleadas de migración, los inventarios CBOM CycloneDX 1.6 (inicial y final), las mediciones OE4 de los tres modos (`clásico`, `híbrido` y `poscuántico`), las cuatro sustituciones de cripto-agilidad (OE5 con `0` líneas modificadas en `servicios/`), el panel de control y la memoria final.
+---
 
-## Resultados principales (OE1–OE5)
+## El problema que resuelve
 
-| Objetivo | Resultado verificado | Evidencia |
-|---|---|---|
-| **Prevalidación + Shor** | Imagen `qbank-referencia:0.1` (`OpenSSL 3.6.5`, `nginx 1.30.8`, `pyca/cryptography 51.0.1`, `oqs-provider 0.12.0`) y simulación de Shor en PennyLane (`N = 15, 21`). | [Fase 0](docs/evidencias/2026-12-04-prevalidacion/README.md) |
-| **OE1 · Línea base clásica** | `6/6` (`100 %`) flujos bancarios + cliente heredado sobre Fineract multientidad (`entidad_a` y `entidad_b`). | [Fase 1](docs/evidencias/2026-12-04-linea-base/README.md) |
-| **OE2 · CBOM y priorización** | CycloneDX 1.6 estricto (`100 %` exhaustividad en alta `8/8`, `94,44 %` global; terceros solos `38,89 %`), priorización Europol/Mosca (`Z = 5, 10, 15`), `pqaudit` `30 → 80/100`. | [CBOM inicial](docs/evidencias/2026-12-04-cbom-inicial/README.md) · [CBOM final](docs/evidencias/2026-12-06-oleada4-kms/README.md) |
-| **OE3 · Migración en 4 oleadas** | **`9/9` (`100 %`)** activos priorizados migrados + `4` excepciones justificadas; **`7.081 / 7.081` ops (`0` fallos)** bajo carga con `0,00 EUR` de discrepancia y cliente heredado operativo. | [O1](docs/evidencias/2026-12-04-oleada1-tls-hibrido/README.md) · [O2](docs/evidencias/2026-12-06-oleada2-pki-interna/README.md) · [O3](docs/evidencias/2026-12-06-oleada3-firmas/README.md) · [O4](docs/evidencias/2026-12-06-oleada4-kms/README.md) |
-| **OE4 · Coste en 3 modos** | `3 × 5.000` ops (`0` errores): `19,37` (clásico), `18,48` (híbrido) y `19,08` TPS (poscuántico; Welch `p = 0,085`, sin impacto extremo a extremo medible). El coste real está en tamaños (`2,22×`–`51,70×`) y establecimiento mTLS (`+65,4 %`). | [Comparativa OE4](docs/evidencias/2026-12-06-oleada4-kms/README.md) |
-| **OE5 · Cripto-agilidad** | `ML-KEM-1024` (TLS y KMS), `SLH-DSA-SHA2-128f` (CMS y CA raíz PKI) y `HQC` (`x25519_hqc1`/`hqc1` vía `oqs-provider`) con **`0` líneas modificadas en `servicios/`** y ventanas de `0,07–2,04 s`. | [Fase 7](docs/evidencias/2026-12-06-oe5-agilidad/README.md) |
+Hoy la banca protege sus comunicaciones, firmas de pagos y claves internas con algoritmos clásicos como RSA o criptografía de curva elíptica. Un ordenador cuántico con suficiente capacidad podrá romper esa protección.
 
-## Reproducción rápida
+El riesgo no empieza cuando exista ese ordenador, sino **ahora mismo**: un atacante puede capturar tráfico cifrado o copias de seguridad hoy y guardarlos para descifrarlos en el futuro (*cosechar hoy, descifrar mañana*). En banca, muchos datos y registros contables deben seguir siendo confidenciales e íntegros durante **5 a 15 años**, por lo que esperar a que la amenaza sea inmediata ya sería tarde.
+
+## Qué aporta QBank
+
+Aunque ya existen algoritmos resistentes a ordenadores cuánticos estandarizados por el NIST (**ML-KEM** para cifrado e intercambio de claves y **ML-DSA** para firmas digitales), trasladarlos a un banco real presenta tres obstáculos prácticos:
+
+- **No se puede parar el servicio** para actualizar toda la infraestructura a la vez.
+- **No es viable reescribir el núcleo bancario**, que suele ser software consolidado y crítico.
+- **No todos los clientes actualizan al mismo ritmo**: el banco debe convivir con sistemas antiguos durante años.
+
+QBank aborda esos tres obstáculos con una **hoja de ruta ejecutable de principio a fin**:
+
+1. **Aísla el cambio sin tocar el núcleo contable:** Apache Fineract y su base de datos permanecen intactos; la seguridad criptográfica se gestiona en las pasarelas y servicios que rodean al núcleo.
+2. **Aplica la migración por etapas bajo tráfico real:** cada cambio se introduce primero en una entidad, se verifica que todo siga funcionando sin descuadres contables y solo después se extiende al resto, manteniendo siempre la posibilidad de dar marcha atrás.
+3. **Mide el impacto real de forma honesta:** compara el mismo banco en tres momentos —clásico, intermedio y poscuántico— para separar qué cambia de verdad (el tamaño de los mensajes) de lo que apenas se nota (la velocidad percibida por el usuario).
+4. **Prepara al banco para cambios futuros:** demuestra que el sistema puede sustituir algoritmos por otros de respaldo cambiando únicamente su configuración, sin modificar el código de negocio.
+
+---
+
+## La migración paso a paso
+
+Para evitar riesgos, la transición se organiza en un orden progresivo: primero se conoce el punto de partida y después se protege el sistema desde fuera hacia dentro.
+
+1. **Diagnóstico e inventario:** antes de cambiar nada, se cataloga qué criptografía usa cada componente y cuáles son los puntos más urgentes según cuánto tiempo deben permanecer protegidos los datos.
+2. **Etapa 1 · Conexiones de red:** se protegen las comunicaciones externas e internas con intercambio de claves híbrido (`ML-KEM`), manteniendo compatibilidad para que los clientes con software antiguo puedan seguir operando sin errores.
+3. **Etapa 2 · Identidad entre servicios:** se renuevan los certificados internos con los que los servicios del banco se autentican entre sí, pasando a firmas poscuánticas (`ML-DSA`) mediante convivencia temporal entre certificados antiguos y nuevos.
+4. **Etapa 3 · Firmas de sesiones y pagos:** las sesiones de usuario, las órdenes de transferencia y los lotes de compensación pasan a firmarse con criptografía poscuántica, bloqueando intentos de degradar la seguridad a algoritmos antiguos.
+5. **Etapa 4 · Protección de datos almacenados:** el gestor de claves pasa a proteger los datos sensibles con `ML-KEM` y actualiza progresivamente los registros históricos sin interrumpir las operaciones en curso.
+6. **Prueba de flexibilidad:** una vez completada la migración, se ensaya el cambio a algoritmos alternativos de mayor nivel de seguridad o de familias matemáticas distintas (`ML-KEM-1024`, `SLH-DSA` y `HQC`) tocando únicamente configuración.
+
+---
+
+## Principales conclusiones
+
+Todos los resultados de QBank proceden de ejecuciones reales registradas en el repositorio:
+
+- **Cero cortes y cero descuadres contables:** durante las cuatro etapas de transición se procesaron **7.081 operaciones bajo carga continua** con **0 fallos**, **0,00 EUR** de discrepancia contable, **14 de 14** pruebas de manipulación rechazadas y el cliente antiguo funcionando al **100 %** en todo momento.
+- **La velocidad percibida apenas cambia:** tras medir 5.000 operaciones en cada estado del banco, el rendimiento pasó de **19,37** a **19,08 operaciones por segundo** (una diferencia estadísticamente no significativa). El verdadero coste no está en la velocidad de cálculo, sino en el **tamaño**: firmas y certificados crecen entre **2 y 52 veces**, lo que exige ajustar límites de red y cabeceras en servidores web.
+- **No basta con los escáneres automáticos actuales:** al auditar el inventario criptográfico, las herramientas automáticas de terceros solo detectaron una parte del sistema y fallaron al leer certificados poscuánticos. Combinar escaneo automático con inspección directa de configuración y tráfico fue clave para lograr visibilidad completa.
+- **Cambiar de algoritmo no requiere reescribir el banco:** las sustituciones a algoritmos alternativos se completaron en ventanas de **entre 0,07 y 2,04 segundos** sin modificar ni una sola línea del código de los servicios bancarios.
+
+---
+
+## Arquitectura del banco de referencia
+
+El banco divide claramente el acceso externo, los servicios que aplican las reglas de seguridad y el núcleo contable que gestiona cuentas y saldos:
+
+```mermaid
+flowchart LR
+  Legacy["Cliente antiguo<br/>(criptografía clásica)"]
+  Modern["Cliente moderno<br/>(criptografía poscuántica)"]
+
+  subgraph Edge["Borde de entrada"]
+    GW["Pasarelas de red<br/>Entidad A y Entidad B"]
+  end
+
+  subgraph Services["Servicios del banco (capa criptográfica)"]
+    ID["Identidad<br/>Sesiones y tokens"]
+    PAY["Pagos<br/>Transferencias A y B"]
+    CLR["Compensación<br/>Lotes entre entidades"]
+    KMS["Gestor de claves<br/>Cifrado de datos sensibles"]
+  end
+
+  subgraph Core["Núcleo bancario sin modificar"]
+    FIN["Apache Fineract<br/>Cuentas y contabilidad"]
+    DB["Base de datos<br/>PostgreSQL"]
+  end
+
+  Legacy --> GW
+  Modern --> GW
+  GW --> ID
+  GW --> PAY
+  PAY <--> CLR
+  PAY <--> KMS
+  CLR <--> KMS
+  PAY --> FIN
+  FIN --> DB
+```
+
+---
+
+## Cómo explorar y ejecutar QBank
+
+### 1. Ver los resultados en el panel interactivo (opción más rápida)
+
+El repositorio incluye un panel visual que lee directamente los resultados medidos del proyecto, sin necesidad de Docker ni conexión a Internet. Está organizado en cuatro vistas: **Rendimiento**, **Transición**, **Seguridad** y **Flexibilidad**.
 
 ```bash
-# 1. Construir imágenes locales (OpenSSL 3.6.5 + nginx 1.30.8 + Python 3.12 + pyca/cryptography 51.0.1)
+cd panel
+npm install
+npm run dev
+```
+
+### 2. Ejecutar el banco completo en local (Docker)
+
+Para levantar los dos bancos, las pasarelas, los servicios y verificar los flujos completos (incluido el cliente antiguo):
+
+```bash
+# 1. Construir las imágenes base con soporte poscuántico
 docker build -f infra/referencia/Dockerfile -t qbank-referencia:0.1 .
 docker build -f infra/servicios/Dockerfile -t qbank-servicio:0.1 .
 
-# 2. Arrancar la pila completa en estado poscuántico (o con variables para clásico)
+# 2. Arrancar toda la infraestructura e inicializar las dos entidades
 docker compose up -d
 ./infra/fineract/bootstrap_tenants.sh
 
-# 3. Verificar los 5 flujos bancarios + cliente heredado (OpenSSL 3.0.22)
+# 3. Ejecutar la batería de verificación de flujos bancarios
 docker run --rm --network quantum-safe-crypto-banking_qbank_net \
   -v quantum-safe-crypto-banking_qbank_pki:/pki:ro -v "$PWD:/work:ro" \
   qbank-servicio:0.1 python3 /work/pruebas/test_flujos_linea_base.py
-# 4. Iniciar el panel de control interactivo (lee directamente docs/evidencias/)
-cd panel && npm install && npm run dev
 ```
 
-## Mapa de documentación y entregables
+---
 
-| Si queremos… | Consultamos… |
+## Estructura del repositorio y documentación
+
+| Carpeta / Documento | Qué encontrarás |
 |---|---|
-| Leer la memoria académica completa (8 apartados y bibliografía) | [Memoria de QBank](docs/memoria.md) |
-| Abrir el panel de control interactivo (`Rendimiento`, `Transición`, `Seguridad`, `Flexibilidad`) | [Panel de control (`panel/`)](panel/package.json) |
-| Preparar la defensa y demostración en vivo | [Guion de presentación y demo](docs/presentacion/guion-demo.md) |
-| Entender la propuesta original, los cinco objetivos y el glosario | [Propuesta de la asignatura](docs/resumen.md) |
-| Ubicar los servicios, la frontera de Fineract y una orden interbancaria | [Arquitectura](docs/arquitectura/README.md) y [recorrido de un pago](docs/arquitectura/flujo-pagos.md) |
-| Revisar las decisiones de arquitectura y las fuentes bibliográficas | [Decisiones (ADR)](docs/decisiones/README.md) y [referencias](docs/referencias/README.md) |
-| Consultar el *runbook* validado de despliegue, reversión y OE5 | [Manual de operación](docs/operacion/README.md) |
-| Inspeccionar todos los artefactos brutos y la trazabilidad por hito | [Registro de evidencias](docs/evidencias/README.md), [plan de fases](docs/fases/README.md) y [bitácora](docs/seguimiento/README.md) |
-| Contribuir o revisar las normas del repositorio | [Guía de contribución](CONTRIBUTING.md) |
+| [Panel de control (`panel/`)](panel/package.json) | Aplicación web interactiva para explorar métricas, inventario criptográfico y pruebas de flexibilidad. |
+| [Arquitectura y flujo de pagos](docs/arquitectura/README.md) | Diseño técnico de los componentes, frontera con Fineract y [recorrido completo de una transferencia](docs/arquitectura/flujo-pagos.md). |
+| [Decisiones de arquitectura](docs/decisiones/README.md) | Motivos técnicos detrás de no modificar Fineract y del orden elegido para las etapas de migración. |
+| [Manual operativo](docs/operacion/README.md) | Procedimientos paso a paso para desplegar, verificar, revertir cambios y sustituir algoritmos. |
+| [Registro de evidencias](docs/evidencias/README.md) | Todos los datos medidos en bruto y los informes por etapa que respaldan cada cifra. |
+| [Referencias bibliográficas](docs/referencias/README.md) | Fuentes normativas y técnicas consultadas, ordenadas por su peso real en el proyecto. |
+| `servicios/`, `infra/`, `clientes/`, `herramientas/`, `pruebas/`, `experimentos/` | Código fuente de los microservicios, infraestructura Docker, cliente heredado, scripts de medición y demostración de Shor. |

@@ -1,6 +1,6 @@
 # Arquitectura de QBank
 
-Diseñamos un banco experimental con dos entidades que conservan sus propios clientes, cuentas y movimientos. Queremos observar una misma operación antes, durante y después de migrar su criptografía de clave pública. Describimos aquí la arquitectura prevista. Al desplegarla, enlazaremos las configuraciones y pruebas que permitan reproducir la arquitectura resultante. Partimos de la [propuesta académica](../resumen.md).
+Diseñamos un banco experimental con dos entidades que conservan sus propios clientes, cuentas y movimientos. Queremos observar una misma operación antes, durante y después de migrar su criptografía de clave pública. Describimos aquí la arquitectura prevista. Al desplegarla, enlazaremos las configuraciones y pruebas que permitan reproducir la arquitectura resultante.
 
 ## Contexto del sistema
 

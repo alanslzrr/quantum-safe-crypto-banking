@@ -2,7 +2,7 @@
 
 Organizamos el trabajo alrededor de tres estados medibles del mismo banco. Primero estableceremos la línea base clásica. Mediremos el estado híbrido al completar las oleadas de TLS y PKI. Mediremos el estado poscuántico al completar las oleadas de firmas y protección de claves. En cada medición indicaremos los algoritmos efectivos por activo y las excepciones clásicas. Conservaremos el grupo TLS híbrido allí donde corresponda.
 
-Tomamos las fechas del calendario inicial. Cuando ejecutemos una fase registraremos por separado la fecha real, la revisión del repositorio y las evidencias obtenidas. Todas las fichas parten del estado **planificado**. [Propuesta académica](../resumen.md)
+Tomamos las fechas del calendario inicial. Cuando ejecutemos una fase registraremos por separado la fecha real, la revisión del repositorio y las evidencias obtenidas. Todas las fichas parten del estado **planificado**.
 
 | Ficha | Fechas previstas en diciembre de 2026 | Qué esperamos obtener |
 |---|---|---|

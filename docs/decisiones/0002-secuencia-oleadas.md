@@ -4,7 +4,7 @@
 
 ## Contexto y elección
 
-Una misma orden de pago atraviesa un canal, depende de la identidad del emisor y puede permanecer en una cola de liquidación después de cambiar las claves. Para observar esos efectos construiremos y mediremos primero los cinco flujos con criptografía clásica. Después cambiaremos, en este orden, el establecimiento de claves de TLS, la autenticación mutua con la PKI interna, las firmas de aplicación y la protección de claves de datos. [Objetivos del proyecto](../resumen.md)
+Una misma orden de pago atraviesa un canal, depende de la identidad del emisor y puede permanecer en una cola de liquidación después de cambiar las claves. Para observar esos efectos construiremos y mediremos primero los cinco flujos con criptografía clásica. Después cambiaremos, en este orden, el establecimiento de claves de TLS, la autenticación mutua con la PKI interna, las firmas de aplicación y la protección de claves de datos.
 
 ## Alternativa considerada
 

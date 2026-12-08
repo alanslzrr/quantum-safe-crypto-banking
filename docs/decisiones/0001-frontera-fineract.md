@@ -4,7 +4,7 @@
 
 ## Contexto y elección
 
-Necesitamos dos entidades que ejecuten operaciones bancarias antes de introducir criptografía poscuántica. Usaremos una instalación multientidad de Apache Fineract con su imagen oficial. Situaremos pasarelas nginx delante de los puntos de acceso y desarrollaremos fuera del núcleo los servicios de identidad, pagos, compensación y gestión de claves. Con esta distribución podremos modificar la política criptográfica en los componentes que controlamos. [Propuesta académica](../resumen.md)
+Necesitamos dos entidades que ejecuten operaciones bancarias antes de introducir criptografía poscuántica. Usaremos una instalación multientidad de Apache Fineract con su imagen oficial. Situaremos pasarelas nginx delante de los puntos de acceso y desarrollaremos fuera del núcleo los servicios de identidad, pagos, compensación y gestión de claves. Con esta distribución podremos modificar la política criptográfica en los componentes que controlamos.
 
 ## Alternativa considerada
 
