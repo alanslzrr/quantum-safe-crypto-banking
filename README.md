@@ -14,7 +14,7 @@ Estudiamos cómo migrar de forma gradual y sin interrupción de servicio la crip
 | **OE1 · Línea base clásica** | `6/6` (`100 %`) flujos bancarios + cliente heredado sobre Fineract multientidad (`entidad_a` y `entidad_b`). | [Fase 1](docs/evidencias/2026-12-04-linea-base/README.md) |
 | **OE2 · CBOM y priorización** | CycloneDX 1.6 estricto (`100 %` exhaustividad en alta `8/8`, `94,44 %` global; terceros solos `38,89 %`), priorización Europol/Mosca (`Z = 5, 10, 15`), `pqaudit` `30 → 80/100`. | [CBOM inicial](docs/evidencias/2026-12-04-cbom-inicial/README.md) · [CBOM final](docs/evidencias/2026-12-06-oleada4-kms/README.md) |
 | **OE3 · Migración en 4 oleadas** | **`9/9` (`100 %`)** activos priorizados migrados + `4` excepciones justificadas; **`7.081 / 7.081` ops (`0` fallos)** bajo carga con `0,00 EUR` de discrepancia y cliente heredado operativo. | [O1](docs/evidencias/2026-12-04-oleada1-tls-hibrido/README.md) · [O2](docs/evidencias/2026-12-06-oleada2-pki-interna/README.md) · [O3](docs/evidencias/2026-12-06-oleada3-firmas/README.md) · [O4](docs/evidencias/2026-12-06-oleada4-kms/README.md) |
-| **OE4 · Coste en 3 modos** | `3 × 5.000` ops (`0` errores): `19,37` (clásico), `18,48` (híbrido) y `19,08` TPS (poscuántico; Welch `p = 0,085`, sin impacto extremo a extremo medible). El coste real está en tamaños (`2,22×`–`51,70×`) y establecimiento mTLS (`+65,4 %`). | [Comparativa OE4](docs/evidencias/2026-12-06-oleada4-kms/README.md) · [Panel](docs/panel/index.html) |
+| **OE4 · Coste en 3 modos** | `3 × 5.000` ops (`0` errores): `19,37` (clásico), `18,48` (híbrido) y `19,08` TPS (poscuántico; Welch `p = 0,085`, sin impacto extremo a extremo medible). El coste real está en tamaños (`2,22×`–`51,70×`) y establecimiento mTLS (`+65,4 %`). | [Comparativa OE4](docs/evidencias/2026-12-06-oleada4-kms/README.md) |
 | **OE5 · Cripto-agilidad** | `ML-KEM-1024` (TLS y KMS), `SLH-DSA-SHA2-128f` (CMS y CA raíz PKI) y `HQC` (`x25519_hqc1`/`hqc1` vía `oqs-provider`) con **`0` líneas modificadas en `servicios/`** y ventanas de `0,07–2,04 s`. | [Fase 7](docs/evidencias/2026-12-06-oe5-agilidad/README.md) |
 
 ## Reproducción rápida
@@ -32,9 +32,6 @@ docker compose up -d
 docker run --rm --network quantum-safe-crypto-banking_qbank_net \
   -v quantum-safe-crypto-banking_qbank_pki:/pki:ro -v "$PWD:/work:ro" \
   qbank-servicio:0.1 python3 /work/pruebas/test_flujos_linea_base.py
-
-# 4. Regenerar el panel de control a partir de los JSON de evidencias
-python3 herramientas/generar_panel.py
 ```
 
 ## Mapa de documentación y entregables
@@ -42,7 +39,6 @@ python3 herramientas/generar_panel.py
 | Si queremos… | Consultamos… |
 |---|---|
 | Leer la memoria académica completa (8 apartados y bibliografía) | [Memoria de QBank](docs/memoria.md) |
-| Abrir el panel de control interactivo (OE1–OE5, Welch, CBOM y tamaños) | [Panel de control](docs/panel/index.html) |
 | Preparar la defensa y demostración en vivo | [Guion de presentación y demo](docs/presentacion/guion-demo.md) |
 | Entender la propuesta original, los cinco objetivos y el glosario | [Propuesta de la asignatura](docs/resumen.md) |
 | Ubicar los servicios, la frontera de Fineract y una orden interbancaria | [Arquitectura](docs/arquitectura/README.md) y [recorrido de un pago](docs/arquitectura/flujo-pagos.md) |
