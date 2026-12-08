@@ -1,0 +1,73 @@
+.badge {
+  --badge-tone: var(--text-secondary);
+  --badge-tint: 10%;
+  --badge-ink: 84%;
+  --badge-height: 24px;
+  --badge-radius: 6px;
+  --badge-pad: 10px;
+  --badge-gap: 5px;
+  --badge-icon-size: 14px;
+  --badge-dot-size: 6px;
+  --badge-background: color-mix(in oklab, var(--badge-tone) var(--badge-tint), var(--surface));
+  --badge-foreground: color-mix(in oklab, var(--badge-tone) var(--badge-ink), var(--foreground));
+  --badge-color: color-mix(in oklab, var(--badge-tone) 88%, var(--foreground));
+  --badge-border: transparent;
+  box-sizing: border-box;
+  display: inline-flex;
+  min-height: var(--badge-height);
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  border: 1px solid var(--badge-border);
+  border-radius: var(--badge-radius);
+  padding: 0 var(--badge-pad);
+  color: var(--badge-foreground);
+  background: var(--badge-background);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.005em;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: clip;
+  transition: border-color var(--duration-standard) var(--ease-standard), background-color var(--duration-standard) var(--ease-standard), color var(--duration-standard) var(--ease-standard);
+}
+:global(:root[data-theme="dark"]) .badge { --badge-tint: 12%; --badge-ink: 94%; }
+.sm { --badge-height: 20px; --badge-radius: 5px; --badge-pad: 8px; --badge-gap: 4px; --badge-icon-size: 12px; --badge-dot-size: 5px; font-size: 11px; }
+.md { --badge-height: 24px; --badge-radius: 6px; --badge-pad: 10px; --badge-gap: 5px; --badge-icon-size: 14px; --badge-dot-size: 6px; }
+.lg { --badge-height: 28px; --badge-radius: 7px; --badge-pad: 12px; --badge-gap: 6px; --badge-icon-size: 16px; --badge-dot-size: 7px; font-size: var(--text-sm); }
+.pill { --badge-radius: var(--radius-pill); }
+.withIcon { padding-inline-start: calc(var(--badge-pad) - 2px); }
+.withDot { padding-inline-start: calc(var(--badge-pad) - 1px); }
+.outline { --badge-border: color-mix(in oklab, var(--badge-tone) 14%, var(--border)); }
+:global(:root[data-theme="dark"]) .outline { --badge-border: color-mix(in oklab, var(--badge-tone) 22%, var(--border)); }
+.body { display: flex; align-items: center; }
+.content { position: relative; display: flex; width: max-content; align-items: center; gap: var(--badge-gap); }
+.label, .glyph { position: relative; display: inline-flex; align-items: center; }
+.text { display: block; text-box: trim-both cap alphabetic; }
+.icon { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; color: var(--badge-color); line-height: 0; }
+.glyph > svg { display: block; width: var(--badge-icon-size); height: var(--badge-icon-size); }
+.dot { display: block; width: var(--badge-dot-size); height: var(--badge-dot-size); flex: none; border-radius: 50%; background: var(--badge-color); }
+.neutral { --badge-tone: var(--text-secondary); }
+.success { --badge-tone: var(--success); }
+.info { --badge-tone: var(--info, var(--tone-sky, oklch(51% .11 240))); }
+.warning { --badge-tone: var(--warning); --badge-ink: 76%; }
+.danger { --badge-tone: var(--danger); }
+.teal { --badge-tone: var(--tone-teal, oklch(50% .095 182)); }
+.sky { --badge-tone: var(--tone-sky, oklch(51% .11 240)); }
+.orchid { --badge-tone: var(--tone-orchid, oklch(52% .17 322)); }
+.violet { --badge-tone: var(--tone-violet, oklch(51% .16 290)); }
+.rose { --badge-tone: var(--tone-rose, oklch(53% .18 10)); }
+.amber { --badge-tone: var(--tone-amber, oklch(55% .12 68)); --badge-ink: 76%; }
+:global(:root[data-theme="dark"]) .teal { --badge-tone: var(--tone-teal, oklch(79% .13 182)); }
+:global(:root[data-theme="dark"]) .sky { --badge-tone: var(--tone-sky, oklch(79% .095 236)); }
+:global(:root[data-theme="dark"]) .orchid { --badge-tone: var(--tone-orchid, oklch(76% .15 322)); }
+:global(:root[data-theme="dark"]) .violet { --badge-tone: var(--tone-violet, oklch(74% .125 290)); }
+:global(:root[data-theme="dark"]) .rose { --badge-tone: var(--tone-rose, oklch(71% .155 8)); }
+:global(:root[data-theme="dark"]) .amber { --badge-tone: var(--tone-amber, oklch(83% .12 78)); }
+@media (hover: hover) and (pointer: fine) {
+  .badge:hover { background: color-mix(in oklab, var(--badge-tone) 16%, var(--surface)); }
+}
+@media (prefers-reduced-motion: reduce) { .badge { transition-duration: var(--duration-instant); } }

@@ -1,0 +1,63 @@
+/* Opt-in source baseline, isolated from the host application's typography and reset. */
+:where([data-ui]) {
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
+  -webkit-font-smoothing: antialiased;
+}
+[data-ui],
+[data-ui] *,
+[data-ui] *::before,
+[data-ui] *::after {
+  box-sizing: border-box;
+}
+[data-ui] :is(button, input, textarea, select) {
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+[data-ui] :focus:not(:focus-visible) {
+  outline: none;
+}
+[data-ui]
+  :focus-visible:not(
+    [role="menuitem"],
+    [role="option"],
+    [tabindex="-1"],
+    [data-ui-border-focus]
+  ) {
+  outline: var(--focus-outline-width, 2px) solid
+    var(
+      --focus-outline,
+      color-mix(in oklab, var(--accent-strong) 72%, transparent)
+    ) !important;
+  outline-offset: var(--focus-outline-offset, 2px) !important;
+}
+/* Source controls that communicate focus through their own fill/border must not inherit a host or UA outline. */
+[data-ui] [data-ui-border-focus]:focus {
+  outline: none !important;
+}
+
+/* Source disclosure headings inherit the display family without resetting host headings. */
+[data-ui] [data-ui-heading] {
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1.1;
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-display);
+}
+
+/* A portable native-control root needs the same family/focus baseline as controls nested inside an opt-in surface. */
+[data-ui]:is(button, input, textarea, select) {
+  font-family: var(--font-body);
+  letter-spacing: var(--tracking-body);
+}
+[data-ui]:focus:not(:focus-visible) { outline: none; }
+[data-ui]:focus-visible:not([role="menuitem"], [role="option"], [tabindex="-1"], [data-ui-border-focus]) {
+  outline: var(--focus-outline-width, 2px) solid var(--focus-outline, color-mix(in oklab, var(--accent-strong) 72%, transparent)) !important;
+  outline-offset: var(--focus-outline-offset, 2px) !important;
+}
+
+/* Native input reset is explicit; host inputs and authored control padding stay untouched. */
+[data-ui] [data-ui-reset-input] { margin: 0; padding: 0; }
