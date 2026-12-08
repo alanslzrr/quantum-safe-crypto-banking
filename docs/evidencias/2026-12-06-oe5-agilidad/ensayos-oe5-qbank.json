@@ -766,8 +766,8 @@
   },
   "generated_utc": "2026-12-06T20:45:49.091Z",
   "business_code_verification": {
-    "baseline_commit": "4bc318a68b0afe4d25e0ec4c3840897dac405438",
-    "head_commit": "4bc318a68b0afe4d25e0ec4c3840897dac405438",
+    "baseline_commit": "9c5567363d100ee8421881f424e09057fb787905",
+    "head_commit": "9c5567363d100ee8421881f424e09057fb787905",
     "servicios_diff_lines": 0,
     "servicios_working_tree_clean": true,
     "zero_business_lines_modified": true
@@ -816,8 +816,8 @@
       "jwks_active_alg": "ML-DSA-65"
     },
     "business_code_verification_after": {
-      "baseline_commit": "4bc318a68b0afe4d25e0ec4c3840897dac405438",
-      "head_commit": "4bc318a68b0afe4d25e0ec4c3840897dac405438",
+      "baseline_commit": "9c5567363d100ee8421881f424e09057fb787905",
+      "head_commit": "9c5567363d100ee8421881f424e09057fb787905",
       "servicios_diff_lines": 0,
       "servicios_working_tree_clean": true,
       "zero_business_lines_modified": true

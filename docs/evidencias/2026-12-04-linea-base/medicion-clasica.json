@@ -2,7 +2,7 @@
   "timestamp_utc": "2026-12-04T17:11:32.981673+00:00",
   "mode": "clasico",
   "context": {
-    "git_commit": "809b58b",
+    "git_commit": "d5e5461",
     "arch": "aarch64",
     "host_docker_cpus": "14",
     "host_docker_mem_gib": "7.75",
