@@ -1,0 +1,105 @@
+/* Extracted styles for portable analytics primitives. */
+.list {
+  gap: 4px;
+  margin: 0px;
+  padding: 0px;
+  list-style: none;
+  display: grid;
+}
+.row {
+  width: 100%;
+  min-width: 0px;
+  min-height: 36px;
+  color: var(--foreground);
+  text-align: left;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  border-radius: var(--radius-control);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-instant) var(--ease-standard);
+  background: 0px 0px;
+  grid-template-columns: minmax(0px, 1fr) max-content;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 4px;
+  display: grid;
+}
+button.row {
+  cursor: pointer;
+}
+button.row:active {
+  transform: scale(0.98);
+}
+button.row:focus-visible {
+  background: color-mix(in oklab, var(--surface-muted) 55%, transparent);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+.label {
+  align-items: center;
+  gap: 8px;
+  min-width: 0px;
+  min-height: 32px;
+  padding: 6px 8px;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+.label > :not(.fill) {
+  flex-shrink: 0;
+  position: relative;
+}
+.label > span:last-child {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 1;
+  overflow: hidden;
+}
+.fill {
+  transform: scaleX(var(--share, 0));
+  transform-origin: 0px center;
+  background: var(--surface-muted);
+  transition: transform var(--duration-standard) var(--ease-standard);
+  border-radius: 5px;
+  position: absolute;
+  inset: 0px;
+}
+.value {
+  min-width: 38px;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-weight: 500;
+}
+.separators > li + li {
+  border-top: 1px solid var(--border-subtle);
+}
+.empty {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+  padding: 24px 8px;
+}
+@media (hover: hover) and (pointer: fine) {
+  button.row:hover {
+    background: color-mix(in oklab, var(--surface-muted) 55%, transparent);
+  }
+}
+@media (max-width: 640px), (pointer: coarse) {
+  button.row {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fill,
+  .row {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button.row:active {
+    transform: none;
+  }
+}
