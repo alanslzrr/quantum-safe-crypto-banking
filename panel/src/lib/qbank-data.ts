@@ -39,23 +39,45 @@ function logGamma(z: number): number {
   return 0.5 * Math.log(2 * Math.PI) + (zm + 0.5) * Math.log(t) - t + Math.log(x);
 }
 
-function welchPValue(x: number[], y: number[]): number {
+function welchDiffCi95Pct(x: number[], y: number[]): { p: number; maxDropPct: number } {
   const n1 = x.length;
   const n2 = y.length;
+  const m1 = mean(x);
+  const m2 = mean(y);
   const v1 = variance(x);
   const v2 = variance(y);
   const se = Math.sqrt(v1 / n1 + v2 / n2);
-  const t = Math.abs((mean(x) - mean(y)) / se);
+  const diff = m1 - m2;
+  const t = Math.abs(diff / se);
   const df =
     (v1 / n1 + v2 / n2) ** 2 /
     ((v1 / n1) ** 2 / (n1 - 1) + (v2 / n2) ** 2 / (n2 - 1));
-  const c = Math.exp(logGamma((df + 1) / 2) - logGamma(df / 2)) / Math.sqrt(df * Math.PI);
-  const pdf = (u: number) => c * (1 + (u * u) / df) ** (-(df + 1) / 2);
-  const steps = 2000;
-  const h = t / steps;
-  let sum = pdf(0) + pdf(t);
-  for (let i = 1; i < steps; i++) sum += (i % 2 === 1 ? 4 : 2) * pdf(i * h);
-  return Math.max(0, Math.min(1, 1 - 2 * ((sum * h) / 3)));
+  const twoSidedP = (absT: number): number => {
+    const c = Math.exp(logGamma((df + 1) / 2) - logGamma(df / 2)) / Math.sqrt(df * Math.PI);
+    const pdf = (u: number) => c * (1 + (u * u) / df) ** (-(df + 1) / 2);
+    const steps = 2000;
+    const h = absT / steps;
+    let sum = pdf(0) + pdf(absT);
+    for (let i = 1; i < steps; i++) sum += (i % 2 === 1 ? 4 : 2) * pdf(i * h);
+    return Math.max(0, Math.min(1, 1 - 2 * ((sum * h) / 3)));
+  };
+  let lo = 1.5;
+  let hi = 5.0;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    if (twoSidedP(mid) > 0.05) lo = mid;
+    else hi = mid;
+  }
+  const tCrit = (lo + hi) / 2;
+  const upperDrop = diff + tCrit * se;
+  return {
+    p: twoSidedP(t),
+    maxDropPct: Number(((upperDrop / m1) * 100).toFixed(1)),
+  };
+}
+
+function welchPValue(x: number[], y: number[]): number {
+  return welchDiffCi95Pct(x, y).p;
 }
 
 const HUMAN_ASSET_META: Record<string, { area: string; beforeShort: string; afterShort: string }> = {
@@ -175,6 +197,7 @@ export interface QBankDashboardData {
     welchTpsP: number;
     welchP50P: number;
     welchP95P: number;
+    tpsCi95MaxDropPct: number;
     tpsDeltaPct: number;
     p50DeltaPct: number;
     mtlsDeltaPct: number;
@@ -612,13 +635,16 @@ export function loadQBankData(): QBankDashboardData {
     },
   ];
 
+  const tpsWelch = welchDiffCi95Pct(cl.runs.map((r) => r.tps), pq.runs.map((r) => r.tps));
+
   return {
     oe4: {
       modes,
-      welchTpsP: Number(welchPValue(cl.runs.map((r) => r.tps), pq.runs.map((r) => r.tps)).toFixed(3)),
+      welchTpsP: Number(tpsWelch.p.toFixed(3)),
       welchP50P: Number(welchPValue(cl.runs.map((r) => r.p50), pq.runs.map((r) => r.p50)).toFixed(3)),
       welchP95P: Number(welchPValue(cl.runs.map((r) => r.p95), pq.runs.map((r) => r.p95)).toFixed(3)),
-      tpsDeltaPct: Number((((pq.tpsMedian - cl.tpsMedian) / cl.tpsMedian) * 100).toFixed(1)),
+      tpsCi95MaxDropPct: tpsWelch.maxDropPct,
+      tpsDeltaPct: Number((((pq.tpsMean - cl.tpsMean) / cl.tpsMean) * 100).toFixed(1)),
       p50DeltaPct: Number((((pq.p50Ms - cl.p50Ms) / cl.p50Ms) * 100).toFixed(1)),
       mtlsDeltaPct: Number((((pq.mtlsIntP50Ms - cl.mtlsIntP50Ms) / cl.mtlsIntP50Ms) * 100).toFixed(1)),
       sizeGrowth,

@@ -114,9 +114,9 @@ export function Dashboard({ data }: { data: QBankDashboardData }) {
       return [
         {
           label: "Velocidad",
-          value: pq.tpsMedian,
+          value: pq.tpsMean,
           suffix: " TPS",
-          context: `Antes ${fmtDec(cl.tpsMedian)} TPS`,
+          context: `Media · antes ${fmtDec(cl.tpsMean)} TPS`,
           change: `Δ ${fmtDec(data.oe4.tpsDeltaPct, 1)} %`,
         },
         {
@@ -137,8 +137,8 @@ export function Dashboard({ data }: { data: QBankDashboardData }) {
           label: "Errores",
           value: pq.errors,
           suffix: " fallos",
-          context: `15.000 ops · Welch p = ${fmtDec(data.oe4.welchTpsP, 3)}`,
-          change: "Estable",
+          context: `15.000 ops · IC 95 % ≤ ${fmtDec(data.oe4.tpsCi95MaxDropPct, 1)} %`,
+          change: `p = ${fmtDec(data.oe4.welchTpsP, 3)}`,
         },
       ];
     }
