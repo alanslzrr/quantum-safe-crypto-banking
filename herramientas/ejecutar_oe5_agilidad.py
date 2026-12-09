@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "docs/evidencias/2026-12-06-oe5-agilidad"
 DOCKER_NET = "quantum-safe-crypto-banking_qbank_net"
 PKI_VOL = "quantum-safe-crypto-banking_qbank_pki"
-BASELINE_COMMIT = "4bc318a68b0afe4d25e0ec4c3840897dac405438"
+BASELINE_COMMIT = "9c5567363d100ee8421881f424e09057fb787905"
 
 GATEWAYS = ["pasarela-a", "pasarela-b"]
 SIDECARS = ["kms", "identidad", "compensacion", "pagos-a", "pagos-b"]

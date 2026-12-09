@@ -106,7 +106,7 @@ def build_manual_cbom() -> Bom:
                     "qbank:role": "tls-external-server-cert",
                     "qbank:priority": "excepcion",
                     "qbank:wave": "excepcion",
-                    "qbank:exception_reason": "Certificados públicos de cara al cliente final fuera de alcance y continuidad del cliente heredado (docs/resumen.md).",
+                    "qbank:exception_reason": "Certificados públicos de cara al cliente final fuera de alcance y continuidad del cliente heredado (alcance del proyecto).",
                 }
             ),
         ),

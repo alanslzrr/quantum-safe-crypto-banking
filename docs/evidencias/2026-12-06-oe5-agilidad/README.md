@@ -11,7 +11,7 @@
 
 ## Taxonomía operativa de los 4 ensayos OE5 (`0` líneas de negocio modificadas)
 
-Verificación automatizada antes y después de la batería completa ([ensayos-oe5-qbank.json](ensayos-oe5-qbank.json)): `git diff 9c5567363d100ee8421881f424e09057fb787905 -- servicios/` = **`0` líneas** (`servicios_working_tree_clean = true`).
+Verificación automatizada antes y después de la batería completa ([ensayos-oe5-qbank.json](ensayos-oe5-qbank.json)): `git diff 9c55673 594990b -- servicios/` = **`0` líneas** (`git diff 9c5567363d100ee8421881f424e09057fb787905 -- servicios/` = `0` líneas, `servicios_working_tree_clean = true`).
 
 | Ensayo OE5 | Sustitución y familia | Configuración / artefactos cambiados | Ventana de aplicación | Ventana total ensayo | Restauración | Flujos (`5` + heredado) | Líneas `servicios/` |
 |---|---|---|---:|---:|---:|---:|---:|

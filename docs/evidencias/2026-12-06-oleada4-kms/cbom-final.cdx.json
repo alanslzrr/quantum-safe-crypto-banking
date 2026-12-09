@@ -190,7 +190,7 @@
       "properties": [
         {
           "name": "qbank:exception_reason",
-          "value": "Certificados públicos de cara al cliente final fuera de alcance y continuidad del cliente heredado (docs/resumen.md)."
+          "value": "Certificados públicos de cara al cliente final fuera de alcance y continuidad del cliente heredado (alcance del proyecto)."
         },
         {
           "name": "qbank:location",
