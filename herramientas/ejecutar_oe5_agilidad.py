@@ -31,7 +31,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "docs/evidencias/2026-12-06-oe5-agilidad"
 DOCKER_NET = "quantum-safe-crypto-banking_qbank_net"
 PKI_VOL = "quantum-safe-crypto-banking_qbank_pki"
-BASELINE_COMMIT = "9c5567363d100ee8421881f424e09057fb787905"
+# Revisión de servicios/ que los ensayos no deben modificar. La evidencia publicada se obtuvo sobre 9c55673;
+# desde entonces solo cambió identidad/app.py, que ahora exige las credenciales de cliente.
+BASELINE_COMMIT = "185791444ca18a3a4dea2428504e06aee0d82dcb"
 
 GATEWAYS = ["pasarela-a", "pasarela-b"]
 SIDECARS = ["kms", "identidad", "compensacion", "pagos-a", "pagos-b"]
