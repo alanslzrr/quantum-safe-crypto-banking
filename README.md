@@ -234,7 +234,7 @@ docker run --rm --network quantum-safe-crypto-banking_qbank_net \
   qbank-servicio:0.1 python3 /work/pruebas/test_rutas_externas.py
 ```
 
-The last recorded execution, on 24 December 2026, passed 6 of 6 functional checks and 64 of 64 route checks in the classical and post-quantum profiles ([log](docs/seguimiento/README.md)). In `panel/`, `npm run typecheck` and `npm run build` check the panel. The repository has no continuous integration and no unit tests of the services.
+The last recorded execution, on 24 December 2026, passed 6 of 6 functional checks and 64 of 64 route checks in the classical and post-quantum profiles ([results](docs/evidencias/2026-12-24-rutas-externas/README.md)). The route test now has 70 checks; the six added afterwards were verified separately, on the gateway configuration with simulated services. In `panel/`, `npm run typecheck` and `npm run build` check the panel. The repository has no continuous integration and no unit tests of the services.
 
 ## Limitations
 
