@@ -4,7 +4,8 @@
 #   grupos configurables vía TLS_EXTERNAL_GROUPS (X25519 en línea base -> X25519MLKEM768:X25519 en Oleada 1).
 # - Tramo interno: mTLS hacia identidad, pagos, compensación y kms vía PKI interna y TLS_INTERNAL_GROUPS.
 # - Rutas publicadas: /health, /oauth, /.well-known, las operaciones de cliente de /api/v1 y el estado
-#   de salud de compensación y KMS. Cualquier otra ruta recibe 404 en la propia pasarela.
+#   de salud de compensación y KMS. Cualquier otra ruta recibe 404 en la propia pasarela, igual que
+#   las que contienen '..' o los caracteres '.', '/' o '\' codificados.
 set -euo pipefail
 
 GATEWAY_NAME="${GATEWAY_NAME:?GATEWAY_NAME es obligatorio}"
@@ -50,10 +51,16 @@ http {
         add_header X-QBank-Gateway "${GATEWAY_NAME}" always;
         add_header X-TLS-Curve \$ssl_curve always;
         add_header X-TLS-Protocol \$ssl_protocol always;
+        default_type application/json;
+
+        # nginx elige la location con la ruta normalizada, pero a pagos se reenvía \$request_uri tal como
+        # llegó. Con '..' o con '.', '/' o '\\' codificados, ambas formas pueden designar rutas distintas.
+        if (\$request_uri ~* "^[^?]*(\.\.|%2e|%2f|%5c)") {
+            return 404 '{"detail":"Ruta no publicada por la pasarela"}\n';
+        }
 
         location = /health {
             return 200 '{"status":"ok","gateway":"${GATEWAY_NAME}","external_groups":"${TLS_EXTERNAL_GROUPS}","internal_groups":"${TLS_INTERNAL_GROUPS}"}\n';
-            default_type application/json;
         }
 
         location ~ ^/(oauth|\\.well-known)(/.*)$ {
@@ -105,7 +112,6 @@ http {
 
         # Denegación por defecto: lo que no se publica arriba no llega a ningún servicio interno.
         location / {
-            default_type application/json;
             return 404 '{"detail":"Ruta no publicada por la pasarela"}\n';
         }
     }

@@ -54,7 +54,7 @@ La pasarela termina el canal de entrada y enruta las peticiones de los clientes 
 
 ### Rutas publicadas y operaciones internas
 
-Las pasarelas aplican una lista de rutas permitidas ([entrypoint_pasarela.sh](../../infra/pasarelas/entrypoint_pasarela.sh)). Lo que no figura en ella recibe `404` en la propia pasarela y no llega a ningún servicio.
+Las pasarelas aplican una lista de rutas permitidas ([entrypoint_pasarela.sh](../../infra/pasarelas/entrypoint_pasarela.sh)). Lo que no figura en ella recibe `404` en la propia pasarela y no llega a ningún servicio. Lo mismo ocurre con las rutas que contienen `..` o los caracteres `.`, `/` o `\` codificados (`%2e`, `%2f`, `%5c`): nginx filtra la ruta normalizada, pero reenvía a pagos la original, y ambas podrían designar operaciones distintas.
 
 | Ruta en `:8443` | Destino | Control de acceso |
 |---|---|---|
