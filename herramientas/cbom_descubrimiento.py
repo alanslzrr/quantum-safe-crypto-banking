@@ -83,7 +83,7 @@ def _probe_live_apis() -> dict[str, Any]:
         "jwks": get_json("https://pasarela-a:8443/.well-known/jwks.json"),
         "pagos_a_keys": get_json("https://pasarela-a:8443/api/v1/claves/publicas"),
         "pagos_b_keys": get_json("https://pasarela-b:8443/api/v1/claves/publicas"),
-        "kms_keys": get_json("https://pasarela-a:8443/kms/api/v1/keys/public"),
+        "kms_health": get_json("https://pasarela-a:8443/kms/health"),
         "compensacion_health": get_json("https://pasarela-a:8443/compensacion/health"),
     }
 
@@ -336,7 +336,7 @@ def main() -> int:
         ],
         "qbank-kms-kek-rsa2048": [
             *(["codigo-ast"] if "RSA-2048 (KMS OAEP)" in ast_labels else []),
-            *(["docker-config", "api-runtime"] if live_apis["kms_keys"].get("active_alg") == "RSA-2048" else []),
+            *(["docker-config", "api-runtime"] if live_apis["kms_health"].get("active_alg") == "RSA-2048" else []),
         ],
         "qbank-kms-dek-aes256gcm": [
             *(["codigo-ast"] if "AES-256-GCM (KMS)" in ast_labels else []),
@@ -570,7 +570,7 @@ def main() -> int:
         elif ref == "qbank-cms-rsa2048":
             props.append({"name": "qbank:observed_in_runtime", "value": f"compensacion cms_sign_alg={live_apis['compensacion_health'].get('cms_sign_alg')}"})
         elif ref == "qbank-kms-kek-rsa2048":
-            props.append({"name": "qbank:observed_in_runtime", "value": f"kms active_alg={live_apis['kms_keys'].get('active_alg')}"})
+            props.append({"name": "qbank:observed_in_runtime", "value": f"kms active_alg={live_apis['kms_health'].get('active_alg')}"})
         elif ref == "qbank-fineract-db-connection":
             props.append({"name": "qbank:transport_security_note", "value": "Sin cifrado TLS (JDBC en claro); protección basada solo en aislamiento de red core_net."})
 
