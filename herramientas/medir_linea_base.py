@@ -5,7 +5,8 @@ Ejecuta la misma carga determinista en los tres modos:
 1. Carga transaccional: 5 repeticiones × 1.000 operaciones (descartando 100 de calentamiento
    por ejecución), 4 workers con juegos independientes de cuentas y mezcla determinista
    (40 % saldo, 30 % transferencia interna, 30 % interbancaria pacs.008) con semilla fija.
-2. Cierre de lotes CMS dedicado: 30 lotes de tamaño fijo (10 órdenes por lote).
+2. Cierre de lotes CMS dedicado: 30 lotes de tamaño fijo (10 órdenes por lote), invocado por la red
+   interna con mTLS. Las mediciones publicadas en docs/evidencias/ lo invocaban a través de pasarela-a.
 3. Handshakes TLS 1.3 nuevos dedicados: 1.000 conexiones externas + 1.000 internas mTLS
    sin keep-alive ni reanudación de sesión mediante OpenSSL 3.6.5.
 4. Tamaños exactos de artefactos y doble comparativa de firmas (ES256 64 B y RSA-2048 256 B).
@@ -29,6 +30,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import cryptography
+
+from llamada_interna import llamar
 
 GW_A = os.environ.get("QBANK_GATEWAY_A", "https://pasarela-a:8443")
 GW_B = os.environ.get("QBANK_GATEWAY_B", "https://pasarela-b:8443")
@@ -137,7 +140,7 @@ def _drain_pending_orders() -> None:
     try:
         _, _, h_cc = _call(GW_A, "GET", "/compensacion/health")
         if h_cc.get("pending_orders", 0) > 0:
-            _call(GW_A, "POST", "/compensacion/api/v1/lotes/cerrar")
+            llamar("compensacion", "POST", "/api/v1/lotes/cerrar")
     except Exception:
         pass
 
@@ -290,7 +293,7 @@ def main() -> int:
     )
     t_a, t_b = tok_a["access_token"], tok_b["access_token"]
 
-    _, _, kms_pub = _call(GW_A, "GET", "/kms/api/v1/keys/public")
+    kms_pub, _ = llamar("kms", "GET", "/api/v1/keys/public")
     _, _, gw_health = _call(GW_A, "GET", "/health")
     _, _, cc_health = _call(GW_A, "GET", "/compensacion/health")
     _drain_pending_orders()
@@ -382,10 +385,9 @@ def main() -> int:
                 {"from_account_id": w0_a1, "to_account_id": w0_b1, "amount": "1.00"},
                 token=t_a,
             )
-        t_b0 = time.perf_counter()
         try:
-            _, _, batch = _call(GW_A, "POST", "/compensacion/api/v1/lotes/cerrar")
-            cms_durations_ms.append((time.perf_counter() - t_b0) * 1000.0)
+            batch, dt_ms = llamar("compensacion", "POST", "/api/v1/lotes/cerrar")
+            cms_durations_ms.append(dt_ms)
             cms_der_sizes.append(int(batch["cms_der_bytes"]))
             cms_alg_observed = batch["cms_alg"]
         except Exception:

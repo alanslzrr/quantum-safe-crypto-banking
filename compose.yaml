@@ -212,7 +212,7 @@ services:
       TLS_EXTERNAL_GROUPS: ${TLS_EXTERNAL_GROUPS:-X25519MLKEM768:X25519}
       TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519MLKEM768}
     ports:
-      - "8443:8443"
+      - "127.0.0.1:8443:8443"
     volumes:
       - ./infra/pasarelas/entrypoint_pasarela.sh:/usr/local/bin/entrypoint_pasarela.sh:ro
       - qbank_pki:/pki:ro
@@ -240,7 +240,7 @@ services:
       TLS_EXTERNAL_GROUPS: ${TLS_EXTERNAL_GROUPS:-X25519MLKEM768:X25519}
       TLS_INTERNAL_GROUPS: ${TLS_INTERNAL_GROUPS:-X25519MLKEM768}
     ports:
-      - "8444:8443"
+      - "127.0.0.1:8444:8443"
     volumes:
       - ./infra/pasarelas/entrypoint_pasarela.sh:/usr/local/bin/entrypoint_pasarela.sh:ro
       - qbank_pki:/pki:ro

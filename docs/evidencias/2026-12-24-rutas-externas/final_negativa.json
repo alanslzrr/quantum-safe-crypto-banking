@@ -1,0 +1,916 @@
+{
+  "checks": [
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: POST /compensacion/api/v1/ordenes",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: POST /compensacion/api/v1/lotes/cerrar",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: GET /compensacion/api/v1/lotes/LOTE-1",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: POST /compensacion/admin/politica",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: GET /kms/api/v1/keys/public",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: POST /kms/api/v1/encrypt",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: POST /kms/api/v1/decrypt",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: POST /kms/api/v1/rewrap",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: POST /kms/admin/politica",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: POST /api/v1/pacs008/recibir",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: POST /api/v1/liquidacion/aplicar",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: POST /admin/politica",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: GET /openapi.json",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: POST //kms//api/v1/encrypt",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: POST /%6bms/api/v1/encrypt",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: POST /oauth/../kms/api/v1/encrypt",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: POST /kms/health/../api/v1/encrypt",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: POST /api/v1/cuentas/../../../compensacion/api/v1/lotes/cerrar",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: POST /api/v1/cuentas/../liquidacion/aplicar",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "cerrada: POST /api/v1/liquidacion%2Faplicar",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "token: vacia",
+      "status": "OK",
+      "expected": [
+        422,
+        false
+      ],
+      "observed": [
+        422,
+        false
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "token: solo_entidad",
+      "status": "OK",
+      "expected": [
+        422,
+        false
+      ],
+      "observed": [
+        422,
+        false
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "token: sin_client_secret",
+      "status": "OK",
+      "expected": [
+        422,
+        false
+      ],
+      "observed": [
+        422,
+        false
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "token: sin_client_id",
+      "status": "OK",
+      "expected": [
+        422,
+        false
+      ],
+      "observed": [
+        422,
+        false
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "token: secreto_incorrecto",
+      "status": "OK",
+      "expected": [
+        401,
+        false
+      ],
+      "observed": [
+        401,
+        false
+      ]
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "publicada: GET /health",
+      "status": "OK",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "publicada: GET /compensacion/health",
+      "status": "OK",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "publicada: GET /kms/health",
+      "status": "OK",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "publicada: GET /.well-known/jwks.json",
+      "status": "OK",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "publicada: GET /api/v1/claves/publicas",
+      "status": "OK",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "publicada: GET /api/v1/cuentas/1/saldo",
+      "status": "OK",
+      "expected": 401,
+      "observed": 401
+    },
+    {
+      "gateway": "pasarela-a",
+      "check": "publicada: POST /api/v1/transferencias/interbancarias",
+      "status": "OK",
+      "expected": 401,
+      "observed": 401
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: POST /compensacion/api/v1/ordenes",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: POST /compensacion/api/v1/lotes/cerrar",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: GET /compensacion/api/v1/lotes/LOTE-1",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: POST /compensacion/admin/politica",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: GET /kms/api/v1/keys/public",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: POST /kms/api/v1/encrypt",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: POST /kms/api/v1/decrypt",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: POST /kms/api/v1/rewrap",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: POST /kms/admin/politica",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: POST /api/v1/pacs008/recibir",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: POST /api/v1/liquidacion/aplicar",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: POST /admin/politica",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: GET /openapi.json",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: POST //kms//api/v1/encrypt",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: POST /%6bms/api/v1/encrypt",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: POST /oauth/../kms/api/v1/encrypt",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: POST /kms/health/../api/v1/encrypt",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: POST /api/v1/cuentas/../../../compensacion/api/v1/lotes/cerrar",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: POST /api/v1/cuentas/../liquidacion/aplicar",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "cerrada: POST /api/v1/liquidacion%2Faplicar",
+      "status": "OK",
+      "expected": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ],
+      "observed": [
+        404,
+        {
+          "detail": "Ruta no publicada por la pasarela"
+        }
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "token: vacia",
+      "status": "OK",
+      "expected": [
+        422,
+        false
+      ],
+      "observed": [
+        422,
+        false
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "token: solo_entidad",
+      "status": "OK",
+      "expected": [
+        422,
+        false
+      ],
+      "observed": [
+        422,
+        false
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "token: sin_client_secret",
+      "status": "OK",
+      "expected": [
+        422,
+        false
+      ],
+      "observed": [
+        422,
+        false
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "token: sin_client_id",
+      "status": "OK",
+      "expected": [
+        422,
+        false
+      ],
+      "observed": [
+        422,
+        false
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "token: secreto_incorrecto",
+      "status": "OK",
+      "expected": [
+        401,
+        false
+      ],
+      "observed": [
+        401,
+        false
+      ]
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "publicada: GET /health",
+      "status": "OK",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "publicada: GET /compensacion/health",
+      "status": "OK",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "publicada: GET /kms/health",
+      "status": "OK",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "publicada: GET /.well-known/jwks.json",
+      "status": "OK",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "publicada: GET /api/v1/claves/publicas",
+      "status": "OK",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "publicada: GET /api/v1/cuentas/1/saldo",
+      "status": "OK",
+      "expected": 401,
+      "observed": 401
+    },
+    {
+      "gateway": "pasarela-b",
+      "check": "publicada: POST /api/v1/transferencias/interbancarias",
+      "status": "OK",
+      "expected": 401,
+      "observed": 401
+    }
+  ],
+  "summary": {
+    "passed": 64,
+    "total": 64
+  }
+}

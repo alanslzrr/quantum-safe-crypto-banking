@@ -73,8 +73,8 @@ MLDSA_JWK = {
 
 
 class TokenRequest(BaseModel):
-    client_id: str = "qbank-moderno"
-    client_secret: str = "qbank-moderno-secret"
+    client_id: str
+    client_secret: str
     tenant: str = "entidad-a"
     subject: str = "operador-prueba"
     ttl_seconds: int = 3600

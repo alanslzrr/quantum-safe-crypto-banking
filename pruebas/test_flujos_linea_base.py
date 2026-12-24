@@ -24,6 +24,9 @@ GW_A = os.environ.get("QBANK_GATEWAY_A", "https://pasarela-a:8443")
 GW_B = os.environ.get("QBANK_GATEWAY_B", "https://pasarela-b:8443")
 CA_FILE = os.environ.get("QBANK_EXT_CA", "/pki/external/ca.crt")
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "herramientas"))
+from llamada_interna import llamar  # noqa: E402
+
 
 def _ctx() -> ssl.SSLContext:
     ctx = ssl.create_default_context(cafile=CA_FILE)
@@ -188,7 +191,8 @@ def main() -> int:
     }
 
     # Flujo 5: Liquidación por lotes CMS (posición neta -70 EUR en A -> A1=780, +70 EUR en B -> B1=1070)
-    _, _, batch = _call(GW_A, "POST", "/compensacion/api/v1/lotes/cerrar")
+    # El cierre y la entrega de lotes no se publican en las pasarelas: se invocan por la red interna con mTLS
+    batch, _ = llamar("compensacion", "POST", "/api/v1/lotes/cerrar")
     assert batch["net_positions"] == {"entidad-a": "-70.00", "entidad-b": "70.00"}
 
     _, _, bal_a1_post = _call(GW_A, "GET", f"/api/v1/cuentas/{cli_a1['account_id']}/saldo", token=t_a)
@@ -196,8 +200,8 @@ def main() -> int:
     assert bal_a1_post["balance"] == "780.00" and bal_b1_post["balance"] == "1070.00"
 
     # Prueba de idempotencia: reentregar exactamente el mismo lote CMS a pagos-a no altera el saldo
-    _, _, replay_a = _call(
-        GW_A,
+    replay_a, _ = llamar(
+        "pagos-a",
         "POST",
         "/api/v1/liquidacion/aplicar",
         {
