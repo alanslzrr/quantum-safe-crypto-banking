@@ -145,6 +145,7 @@ def main() -> int:
         _, _, cb = cli.request("pasarela-b", 8443, "POST", "/api/v1/clientes",
                                {"firstname": "CmsMldsa", "lastname": "B", "dni": "99001122B", "initial_deposit": "50000.00"}, token=tok_b)
         import statistics
+        cli_interno = OpenSSL36HTTPClient.interno()
         durs = []
         ders = []
         errs = 0
@@ -156,7 +157,7 @@ def main() -> int:
                 if st_o != 200:
                     errs += 1
             t0 = time.perf_counter()
-            st_c, _, b = cli.request("pasarela-a", 8443, "POST", "/compensacion/api/v1/lotes/cerrar", {}, token=tok_a, timeout=60.0)
+            st_c, _, b = cli_interno.request("compensacion", 9443, "POST", "/api/v1/lotes/cerrar", {}, timeout=60.0)
             if st_c == 200:
                 durs.append((time.perf_counter() - t0) * 1000.0)
                 ders.append(int(b["cms_der_bytes"]))

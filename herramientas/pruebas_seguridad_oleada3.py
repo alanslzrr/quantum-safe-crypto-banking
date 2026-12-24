@@ -159,7 +159,7 @@ def main() -> int:
         "from_account_id": acc_a, "to_account_id": acc_b, "amount": "10.00",
     }, token=tok_es256_pre["access_token"])
     assert st_o0 == 200 and o0["pacs_sig_alg"] == "ES256"
-    st_hist, batch_hist_rsa = _gw_http("pasarela-a", "POST", "/compensacion/api/v1/lotes/cerrar", {})
+    st_hist, batch_hist_rsa = _local_http("compensacion", "POST", "/api/v1/lotes/cerrar", {})
     assert st_hist == 200 and batch_hist_rsa["cms_alg"] == "RSA-2048"
 
     # Orden en vuelo #1 (ES256, 40 EUR A->B) que quedará pendiente hasta liquidar con ML-DSA-65
@@ -285,7 +285,7 @@ def main() -> int:
     assert st_o4 == 200 and o4["pacs_sig_alg"] == "ML-DSA-65"
 
     # Cierre del lote MIXTO (órdenes: 40 A->B [ES256], 25 A->B [ML-DSA-65], 15 B->A [ES256], 10 B->A [ML-DSA-65] -> neto A=-40, B=+40)
-    st_mix, batch_mix_mldsa = _gw_http("pasarela-a", "POST", "/compensacion/api/v1/lotes/cerrar", {})
+    st_mix, batch_mix_mldsa = _local_http("compensacion", "POST", "/api/v1/lotes/cerrar", {})
     assert st_mix == 200 and batch_mix_mldsa["cms_alg"] == "ML-DSA-65"
     assert batch_mix_mldsa["pacs_algs_counts"] == {"ES256": 2, "ML-DSA-65": 2}
     assert batch_mix_mldsa["net_positions"] == {"entidad-a": "-40.00", "entidad-b": "40.00"}
@@ -313,7 +313,7 @@ def main() -> int:
     assert cms_insp["has_signed_attrs"] and cms_insp["uses_sha512"] and cms_insp["uses_mldsa65"]
 
     # Idempotencia por batch_id sobre el lote mixto ML-DSA-65
-    st_idem, b_idem = _gw_http("pasarela-a", "POST", "/api/v1/liquidacion/aplicar", {
+    st_idem, b_idem = _local_http("pagos-a", "POST", "/api/v1/liquidacion/aplicar", {
         "batch_id": batch_mix_mldsa["batch_id"],
         "cms_alg": "ML-DSA-65",
         "cms_der_b64": batch_mix_mldsa["cms_der_b64"],
@@ -321,7 +321,7 @@ def main() -> int:
     assert st_idem == 200 and b_idem["already_settled"] is True and b_idem["applied_movements"] == 0
 
     # Verificación de lote histórico clásico RSA-2048 después de migrar a ML-DSA-65
-    st_hist_ver, b_hist_ver = _gw_http("pasarela-a", "POST", "/api/v1/liquidacion/aplicar", {
+    st_hist_ver, b_hist_ver = _local_http("pagos-a", "POST", "/api/v1/liquidacion/aplicar", {
         "batch_id": batch_hist_rsa["batch_id"],
         "cms_alg": "RSA-2048",
         "cms_der_b64": batch_hist_rsa["cms_der_b64"],
@@ -329,7 +329,7 @@ def main() -> int:
     assert st_hist_ver == 200 and b_hist_ver["already_settled"] is True
 
     # Prueba negativa de manipulación de 1 byte del lote CMS ML-DSA-65
-    st_cms_tamp, b_cms_tamp = _gw_http("pasarela-a", "POST", "/api/v1/liquidacion/aplicar", {
+    st_cms_tamp, b_cms_tamp = _local_http("pagos-a", "POST", "/api/v1/liquidacion/aplicar", {
         "batch_id": batch_mix_mldsa["batch_id"],
         "cms_alg": "ML-DSA-65",
         "cms_der_b64": _flip_b64_byte(batch_mix_mldsa["cms_der_b64"]),
@@ -378,11 +378,11 @@ def main() -> int:
     st_rb_ord, rb_ord = _gw_http("pasarela-a", "POST", "/api/v1/transferencias/interbancarias", {
         "from_account_id": acc_a, "to_account_id": acc_b, "amount": "5.00",
     }, token=tok_rb_es256["access_token"])
-    st_rb_cms, rb_cms = _gw_http("pasarela-a", "POST", "/compensacion/api/v1/lotes/cerrar", {})
+    st_rb_cms, rb_cms = _local_http("compensacion", "POST", "/api/v1/lotes/cerrar", {})
 
     # (b) Artefactos ML-DSA-65 emitidos durante el canario siguen verificando tras la vuelta atrás
     st_rb_mldsa_tok, _ = _gw_http("pasarela-a", "GET", f"/api/v1/cuentas/{acc_a}/saldo", token=tok_mldsa["access_token"])
-    st_rb_mldsa_cms, b_rb_mldsa_cms = _gw_http("pasarela-a", "POST", "/api/v1/liquidacion/aplicar", {
+    st_rb_mldsa_cms, b_rb_mldsa_cms = _local_http("pagos-a", "POST", "/api/v1/liquidacion/aplicar", {
         "batch_id": batch_mix_mldsa["batch_id"],
         "cms_alg": "ML-DSA-65",
         "cms_der_b64": batch_mix_mldsa["cms_der_b64"],
