@@ -120,7 +120,14 @@ docker compose up -d
 docker run --rm --network quantum-safe-crypto-banking_qbank_net \
   -v quantum-safe-crypto-banking_qbank_pki:/pki:ro -v "$PWD:/work:ro" \
   qbank-servicio:0.1 python3 /work/pruebas/test_flujos_linea_base.py
+
+# 4. Comprobar que las pasarelas no publican operaciones internas ni emiten tokens sin credenciales
+docker run --rm --network quantum-safe-crypto-banking_qbank_net \
+  -v quantum-safe-crypto-banking_qbank_pki:/pki:ro -v "$PWD:/work:ro" \
+  qbank-servicio:0.1 python3 /work/pruebas/test_rutas_externas.py
 ```
+
+Las pasarelas escuchan solo en `127.0.0.1` (puertos `8443` y `8444`). Las credenciales de cliente incluidas en el código son de laboratorio.
 
 ---
 
