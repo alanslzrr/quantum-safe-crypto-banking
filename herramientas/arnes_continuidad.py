@@ -37,6 +37,7 @@ LIBCRYPTO_PATH = "/opt/openssl/lib/libcrypto.so.3"
 LIBSSL_PATH = "/opt/openssl/lib/libssl.so.3"
 
 TLS1_3_VERSION = 0x0304
+SSL_FILETYPE_PEM = 1
 SSL_VERIFY_PEER = 0x01
 SSL_SESS_CACHE_OFF = 0x0000
 SSL_OP_NO_TICKET = 0x00004000
@@ -45,6 +46,14 @@ SSL_CTRL_SET_TLSEXT_HOSTNAME = 55
 SSL_CTRL_SET_GROUPS_LIST = 92
 SSL_CTRL_SET_MIN_PROTO_VERSION = 123
 TLSEXT_NAMETYPE_HOST_NAME = 0
+
+# Los servicios internos (:9443) exigen mTLS y sus operaciones no se publican en las pasarelas. El cierre
+# de lotes es una operación de la cámara, así que las herramientas se identifican con su certificado.
+# QBANK_IDENTIDAD_INTERNA apunta a otro par .crt/.key cuando una rotación aún no ha sincronizado la ruta
+# canónica. Los grupos cubren la línea base, el perfil final y el ensayo ML-KEM-1024 de OE5.
+CA_INTERNA = "/pki/internal/trust-bundle.crt"
+IDENTIDAD_INTERNA = os.environ.get("QBANK_IDENTIDAD_INTERNA", "/pki/internal/compensacion")
+GRUPOS_INTERNOS = "X25519MLKEM768:SecP384r1MLKEM1024:X25519"
 
 
 def _now_iso() -> str:
@@ -86,6 +95,10 @@ class OpenSSL36HTTPClient:
             libssl.SSL_CTX_load_verify_locations.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_char_p]
             libssl.SSL_CTX_load_verify_locations.restype = ctypes.c_int
             libssl.SSL_CTX_set_verify.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p]
+            libssl.SSL_CTX_use_certificate_chain_file.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+            libssl.SSL_CTX_use_certificate_chain_file.restype = ctypes.c_int
+            libssl.SSL_CTX_use_PrivateKey_file.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int]
+            libssl.SSL_CTX_use_PrivateKey_file.restype = ctypes.c_int
 
             libssl.SSL_new.argtypes = [ctypes.c_void_p]
             libssl.SSL_new.restype = ctypes.c_void_p
@@ -110,7 +123,23 @@ class OpenSSL36HTTPClient:
             cls._libs = (libcrypto, libssl)
             return cls._libs
 
-    def __init__(self, cafile: str, groups: str) -> None:
+    @classmethod
+    def interno(cls) -> OpenSSL36HTTPClient:
+        """Cliente mTLS para los servicios internos, alcanzables solo desde la red de Compose."""
+        return cls(
+            CA_INTERNA,
+            GRUPOS_INTERNOS,
+            certfile=f"{IDENTIDAD_INTERNA}.crt",
+            keyfile=f"{IDENTIDAD_INTERNA}.key",
+        )
+
+    def __init__(
+        self,
+        cafile: str,
+        groups: str,
+        certfile: str | None = None,
+        keyfile: str | None = None,
+    ) -> None:
         self.libcrypto, self.libssl = self._load()
         self.groups = groups
         self.ctx = self.libssl.SSL_CTX_new(self.libssl.TLS_client_method())
@@ -125,6 +154,11 @@ class OpenSSL36HTTPClient:
         if self.libssl.SSL_CTX_load_verify_locations(self.ctx, cafile.encode("utf-8"), None) != 1:
             raise RuntimeError(f"No se pudo cargar CA {cafile}")
         self.libssl.SSL_CTX_set_verify(self.ctx, SSL_VERIFY_PEER, None)
+        if certfile and keyfile:
+            if self.libssl.SSL_CTX_use_certificate_chain_file(self.ctx, certfile.encode("utf-8")) != 1:
+                raise RuntimeError(f"No se pudo cargar el certificado de cliente {certfile}: {self._err_str()}")
+            if self.libssl.SSL_CTX_use_PrivateKey_file(self.ctx, keyfile.encode("utf-8"), SSL_FILETYPE_PEM) != 1:
+                raise RuntimeError(f"No se pudo cargar la clave de cliente {keyfile}: {self._err_str()}")
 
     def _err_str(self) -> str:
         code = self.libcrypto.ERR_get_error()
@@ -518,9 +552,9 @@ def main() -> int:
 
     finished_at = _now_iso()
 
-    # Cierre CMS de todas las órdenes interbancarias generadas durante la ventana
-    st_cms, hdr_cms, cms_resp = modern_setup.request(
-        "pasarela-a", 8443, "POST", "/compensacion/api/v1/lotes/cerrar", {}, token=tok_a, timeout=120.0
+    # Cierre CMS de todas las órdenes interbancarias generadas durante la ventana (red interna, mTLS)
+    st_cms, _, cms_resp = OpenSSL36HTTPClient.interno().request(
+        "compensacion", 9443, "POST", "/api/v1/lotes/cerrar", {}, timeout=120.0
     )
 
     # Conciliación exacta de saldos en Fineract
@@ -625,7 +659,7 @@ def main() -> int:
         "reloads_trace": reloads_trace,
         "cms_settlement": {
             "http_status": st_cms,
-            "x_tls_curve": hdr_cms.get("x-tls-curve"),
+            "route": "compensacion:9443 (mTLS interno)",
             "batch_id": cms_resp.get("batch_id"),
             "orders_count": cms_resp.get("orders_count"),
             "cms_alg": cms_resp.get("cms_alg"),
