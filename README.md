@@ -216,7 +216,7 @@ The first start migrates the database of the second entity and can take several 
 
 The gateways listen on `127.0.0.1:8443` and `127.0.0.1:8444`. The default profile in [compose.yaml](compose.yaml) is the post-quantum one, and environment variables select the algorithm of each surface. The client credentials in the code are for laboratory use only. `docker compose down -v` removes the containers and their data.
 
-The [operations manual](docs/operacion/README.md) describes the waves, their rollback and the invocation of internal operations. The scripts `herramientas/ejecutar_oleada*.sh` write their output to `docs/evidencias/` and overwrite the published results.
+The [operations manual](docs/operacion/README.md) describes the waves, their rollback and the invocation of internal operations. The following scripts in `herramientas/` write to fixed paths in `docs/evidencias/` and overwrite the published results: `ejecutar_oleada1.sh` to `ejecutar_oleada4.sh`, `ejecutar_oe5_agilidad.py`, `ensayar_hqc_aislado.py`, `pruebas_seguridad_oleada3.py` and `pruebas_seguridad_oleada4.py`.
 
 ## Testing
 

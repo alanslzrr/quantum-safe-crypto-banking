@@ -165,7 +165,7 @@ El primer arranque migra la base de datos de la segunda entidad y puede tardar v
 
 Las pasarelas escuchan solo en `127.0.0.1` (puertos `8443` y `8444`). El perfil por defecto de [compose.yaml](compose.yaml) es el poscuántico. Las credenciales de cliente incluidas en el código son de laboratorio.
 
-La última ejecución registrada, del 24 de diciembre de 2026, superó 6 de 6 comprobaciones funcionales y 64 de 64 de rutas en los perfiles clásico y poscuántico ([bitácora](docs/seguimiento/README.md)). El repositorio no tiene integración continua ni pruebas unitarias de los servicios. Los scripts `herramientas/ejecutar_oleada*.sh` escriben en `docs/evidencias/` y sobrescriben los resultados publicados.
+La última ejecución registrada, del 24 de diciembre de 2026, superó 6 de 6 comprobaciones funcionales y 64 de 64 de rutas en los perfiles clásico y poscuántico ([bitácora](docs/seguimiento/README.md)). El repositorio no tiene integración continua ni pruebas unitarias de los servicios. Los siguientes scripts de `herramientas/` escriben en rutas fijas de `docs/evidencias/` y sobrescriben los resultados publicados: `ejecutar_oleada1.sh` a `ejecutar_oleada4.sh`, `ejecutar_oe5_agilidad.py`, `ensayar_hqc_aislado.py`, `pruebas_seguridad_oleada3.py` y `pruebas_seguridad_oleada4.py`.
 
 ---
 
