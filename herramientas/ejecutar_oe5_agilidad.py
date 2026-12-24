@@ -31,9 +31,10 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "docs/evidencias/2026-12-06-oe5-agilidad"
 DOCKER_NET = "quantum-safe-crypto-banking_qbank_net"
 PKI_VOL = "quantum-safe-crypto-banking_qbank_pki"
-# Revisión de servicios/ que los ensayos no deben modificar. La evidencia publicada se obtuvo sobre 9c55673;
-# desde entonces solo cambió identidad/app.py, que ahora exige las credenciales de cliente.
-BASELINE_COMMIT = "185791444ca18a3a4dea2428504e06aee0d82dcb"
+# Árbol Git de servicios/ que los ensayos no deben modificar (git rev-parse HEAD:servicios). Identifica el
+# contenido y no depende del historial. La evidencia publicada se obtuvo sobre 9c55673; desde entonces solo
+# cambió identidad/app.py, que ahora exige las credenciales de cliente.
+SERVICIOS_TREE = "abbcb6a040c43912e010ba7bc9da162a28ec2af2"
 
 GATEWAYS = ["pasarela-a", "pasarela-b"]
 SIDECARS = ["kms", "identidad", "compensacion", "pagos-a", "pagos-b"]
@@ -58,14 +59,17 @@ def run_cmd(cmd: list[str], *, check: bool = True, input_bytes: bytes | None = N
 
 def verify_zero_business_code_diff() -> dict:
     head = run_cmd(["git", "rev-parse", "HEAD"]).stdout.decode().strip()
-    diff_out = run_cmd(["git", "diff", BASELINE_COMMIT, "--", "servicios/"]).stdout.decode()
+    head_tree = run_cmd(["git", "rev-parse", "HEAD:servicios"]).stdout.decode().strip()
+    # Si el árbol de HEAD es el de referencia, el diff contra HEAD es el diff contra la referencia
+    diff_out = run_cmd(["git", "diff", "HEAD", "--", "servicios/"]).stdout.decode()
     status_svc = run_cmd(["git", "status", "--porcelain", "--", "servicios/"]).stdout.decode().strip()
     return {
-        "baseline_commit": BASELINE_COMMIT,
+        "baseline_tree": SERVICIOS_TREE,
+        "head_tree": head_tree,
         "head_commit": head,
         "servicios_diff_lines": len(diff_out.splitlines()) if diff_out else 0,
         "servicios_working_tree_clean": status_svc == "",
-        "zero_business_lines_modified": (diff_out == "" and status_svc == ""),
+        "zero_business_lines_modified": (head_tree == SERVICIOS_TREE and status_svc == ""),
     }
 
 
@@ -886,7 +890,12 @@ def main() -> int:
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     code_check_before = verify_zero_business_code_diff()
-    assert code_check_before["zero_business_lines_modified"], f"servicios/ tiene cambios: {code_check_before}"
+    assert code_check_before["zero_business_lines_modified"], (
+        f"servicios/ no es la versión de referencia: se espera el árbol {SERVICIOS_TREE} sin cambios locales; "
+        f"HEAD contiene {code_check_before['head_tree']} y la copia de trabajo "
+        f"{'no tiene' if code_check_before['servicios_working_tree_clean'] else 'tiene'} cambios. "
+        "Si el cambio es intencionado, actualiza SERVICIOS_TREE con 'git rev-parse HEAD:servicios'."
+    )
 
     summary_path = OUT_DIR / "ensayos-oe5-qbank.json"
     report = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else {"trials": {}}

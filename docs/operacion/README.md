@@ -73,7 +73,7 @@ docker run --rm --network quantum-safe-crypto-banking_qbank_net \
 La identidad por defecto es `/pki/internal/compensacion`. Si una rotación de PKI aún no ha sincronizado las rutas canónicas, `QBANK_IDENTIDAD_INTERNA` indica el par `.crt`/`.key` activo.
 
 - **Latencia del cierre CMS.** Las cifras publicadas se midieron a través de `pasarela-a`, que entonces publicaba esa ruta. `medir_linea_base.py` y `verificar_oleada3.py bench-cms` miden ahora el recorrido directo a `compensacion:9443`, con un salto TLS menos. Los valores nuevos no son directamente comparables con los publicados; para repetir el recorrido original hay que usar la revisión `aa44299`. Las demás medidas conservan su recorrido.
-- **OE5.** `ejecutar_oe5_agilidad.py` contrasta `servicios/` con la revisión que hizo obligatorias las credenciales en `identidad/app.py`, posterior a la evidencia publicada sobre `9c55673`.
+- **OE5.** `ejecutar_oe5_agilidad.py` exige que `servicios/` no tenga cambios locales y que su árbol Git (`git rev-parse HEAD:servicios`) sea `abbcb6a`. Ese árbol incluye las credenciales obligatorias en `identidad/app.py`, posteriores a la evidencia publicada sobre `9c55673`.
 
 En cada oleada registraremos si los cinco flujos completan sus operaciones, si el cliente heredado sigue funcionando y si hubo transacciones fallidas durante la ventana. Extenderemos el cambio cuando hayamos superado las pruebas de la oleada y repetiremos las comprobaciones tras la extensión.
 
