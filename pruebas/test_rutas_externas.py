@@ -58,6 +58,10 @@ RUTAS_CERRADAS: list[tuple[str, str, dict | None]] = [
     ("POST", "/api/v1/cuentas/../../../compensacion/api/v1/lotes/cerrar", None),
     ("POST", "/api/v1/cuentas/../liquidacion/aplicar", {}),
     ("POST", "/api/v1/liquidacion%2Faplicar", {}),
+    # Rutas que se normalizan a una publicada, aunque su forma original nombra una operación interna
+    ("POST", "/api/v1/pacs008/recibir/../../cuentas", {}),
+    ("POST", "/admin/politica/../../api/v1/cuentas", {}),
+    ("POST", "/api/v1/pacs008/recibir/%2e%2e/%2e%2e/cuentas", {}),
 ]
 
 PETICIONES_TOKEN: list[tuple[str, dict, int]] = [
@@ -83,6 +87,7 @@ def _call(base: str, method: str, path: str, body: dict | None = None) -> tuple[
     ctx = ssl.create_default_context(cafile=CA_FILE)
     ctx.minimum_version = ssl.TLSVersion.TLSv1_3
     data = json.dumps(body).encode("utf-8") if body is not None else None
+    # urllib envía la ruta sin normalizar: los segmentos '..' y los caracteres codificados llegan a la pasarela
     req = urllib.request.Request(
         f"{base}{path}", data=data, headers={"Content-Type": "application/json"}, method=method
     )
