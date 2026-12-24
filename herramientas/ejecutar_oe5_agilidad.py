@@ -67,11 +67,12 @@ def verify_zero_business_code_diff() -> dict:
     }
 
 
-def run_functional_flows(out_json_name: str | None = None) -> dict:
+def run_functional_flows(out_json_name: str | None = None, internal_identity: str = "/pki/internal/compensacion") -> dict:
     """Ejecuta pruebas/test_flujos_linea_base.py (5 flujos + cliente heredado) sobre la pila activa."""
     cmd = [
         "docker", "run", "--rm",
         "--network", DOCKER_NET,
+        "-e", f"QBANK_IDENTIDAD_INTERNA={internal_identity}",
         "-v", f"{PKI_VOL}:/pki:ro",
         "-v", f"{ROOT}:/work:ro",
         "qbank-servicio:0.1",
@@ -808,7 +809,7 @@ print(json.dumps(res))
     ], timeout=120).stdout.decode())
 
     # Ejecutar los 5 flujos bancarios completos + cliente heredado sobre la nueva CA raíz SLH-DSA
-    flows_during = run_functional_flows("flujos-oe5-3b-pki-slhdsa.json")
+    flows_during = run_functional_flows("flujos-oe5-3b-pki-slhdsa.json", "/pki/internal/slhdsa/compensacion")
 
     win_end = utc_now()
     win_total_sec = round(time.perf_counter() - t0, 3)

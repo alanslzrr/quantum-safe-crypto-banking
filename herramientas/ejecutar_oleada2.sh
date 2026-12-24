@@ -49,7 +49,9 @@ docker run --rm \
 probe_pki rsa "${OUT_DIR}/pki-antes.json"
 
 # Arrancar el arnés reutilizable de carga continua (con trazabilidad in_flight en recargas)
+# El cierre del lote ocurre antes de sincronizar las rutas canónicas: usa la hoja ML-DSA-65 ya activa.
 docker run --rm --name qbank-arnes-oleada2 \
+  -e QBANK_IDENTIDAD_INTERNA=/pki/internal/mldsa/compensacion \
   --network quantum-safe-crypto-banking_qbank_net \
   -v "${REPO_ROOT}":/repo:ro \
   -v "${CTRL_DIR}":/ctrl \
