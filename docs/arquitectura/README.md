@@ -52,6 +52,23 @@ flowchart TB
 
 La pasarela termina el canal de entrada y enruta las peticiones de los clientes hacia `Identidad` y `Pagos`, de modo que los servicios propios verifican los tokens de sesión antes de invocar a Fineract dentro de la frontera de confianza. El punto de entrada expuesto al cliente heredado conserva un certificado clásico en el tramo externo, mientras que la autenticación mutua interna entre servicios adopta la PKI interna en la oleada 2. Al inventariar el salto siguiente documentaremos su protección por separado. Utilizaremos la imagen oficial de Fineract y mantendremos dentro de la frontera indicada tanto su criptografía interna clásica en Java como su conexión JDBC con PostgreSQL en `core_net` (que circula sin cifrado TLS y se protege exclusivamente mediante aislamiento de red). En el CBOM identificaremos ambos como excepciones y registraremos también el punto de acceso clásico que requiera el cliente heredado. Limitamos las mediciones a la red local de contenedores y excluimos la certificación pública de cara al cliente, los HSM físicos y el ámbito de terminales y tarjetas EMV. [Decisión sobre el núcleo](../decisiones/0001-frontera-fineract.md)
 
+### Rutas publicadas y operaciones internas
+
+Las pasarelas aplican una lista de rutas permitidas ([entrypoint_pasarela.sh](../../infra/pasarelas/entrypoint_pasarela.sh)). Lo que no figura en ella recibe `404` en la propia pasarela y no llega a ningún servicio.
+
+| Ruta en `:8443` | Destino | Control de acceso |
+|---|---|---|
+| `/health` | Pasarela | Público |
+| `/oauth/token` | Identidad | `client_id` y `client_secret` obligatorios |
+| `/.well-known/*` | Identidad | Público (claves de verificación) |
+| `/api/v1/clientes`, `/cuentas`, `/transferencias`, `/diagnostico` | Pagos de la entidad | Token de sesión |
+| `/api/v1/claves/publicas` | Pagos de la entidad | Público (claves de verificación) |
+| `/compensacion/health`, `/kms/health` | Compensación y KMS | Público (solo estado de salud) |
+
+El registro de órdenes, el cierre y la entrega de lotes, la recepción de `pacs.008` y las operaciones del KMS solo se invocan por la red interna, en `:9443` y con un certificado de la PKI interna. Los servicios no distinguen qué identidad interna realiza cada operación: cualquier certificado válido de esa PKI puede invocarlas. Compose publica las pasarelas únicamente en `127.0.0.1` (`8443` y `8444`).
+
+La prueba [test_rutas_externas.py](../../pruebas/test_rutas_externas.py) comprueba esta frontera en ambas pasarelas.
+
 ## Interfaces y material criptográfico
 
 | Interfaz o activo | Responsabilidad que asumimos | Comprobación prevista |

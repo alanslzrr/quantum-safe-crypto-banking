@@ -28,7 +28,7 @@ sequenceDiagram
     B->>F: Aplicar liquidación en entidad B
 ```
 
-Cada llamada de negocio representa la comunicación a través de la pasarela que corresponda. En el diagrama omitimos la negociación de cada conexión para poder seguir la orden y el lote. Mantendremos dos comprobaciones independientes. En la captura TLS identificaremos las propiedades del canal. En destino verificaremos la firma del objeto que seguirá circulando o quedará archivado después de cerrar esa conexión. [Vista de componentes](README.md)
+Las peticiones del cliente entran por la pasarela de su entidad. La remisión de la orden entre entidades, su registro en la cámara y la entrega de lotes circulan por la red interna con mTLS y no se publican en las pasarelas. En el diagrama omitimos la negociación de cada conexión para poder seguir la orden y el lote. Mantendremos dos comprobaciones independientes. En la captura TLS identificaremos las propiedades del canal. En destino verificaremos la firma del objeto que seguirá circulando o quedará archivado después de cerrar esa conexión. [Vista de componentes](README.md)
 
 Como caso de prueba propuesto, enviaremos dos órdenes en euros, una de 100 de A hacia B y otra de 30 de B hacia A. Para un lote con ambas órdenes esperamos una posición neta deudora de 70 para A y acreedora de 70 para B. Conservaremos referencias e importes de prueba para contrastar el lote con las dos posiciones. Repetir la entrega del mismo lote deberá conservar el resultado contable. Estas cifras definen una prueba futura.
 
