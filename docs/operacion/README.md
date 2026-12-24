@@ -60,6 +60,21 @@ Tras completar las cuatro oleadas, verificamos qué sustituciones de algoritmo a
 2. **Cambio de familia de firma a *hashes* (`ML-DSA-65 → SLH-DSA-SHA2-128f`, FIPS 205):** en CMS (`compensacion`) basta conmutar `POST /admin/politica` (`0,074 s`, RFC 9814 `-md sha256`) manteniendo JWS en `ML-DSA-65` y verificando lotes históricos; en la PKI interna mTLS OpenSSL `3.6.5` no admite hojas TLS 1.3 `SLH-DSA`, pero sí una **CA raíz `SLH-DSA-SHA2-128f` con hojas `ML-DSA-65`** rotada sin corte mediante almacén dual (`21` recargas `nginx -s reload` en `1,710 s`).
 3. **Cambio de familia KEM a códigos (`HQC`: `x25519_hqc1` / `hqc1` vía `oqs-provider 0.12.0`):** a diferencia de los algoritmos nativos de OpenSSL `3.6.5`, requiere cargar `oqsprovider.so` mediante `OPENSSL_CONF=/opt/openssl/ssl/openssl-oqs.cnf` al arrancar el proceso, por lo que exige un **reinicio rodante del *sidecar* nginx** (no basta `nginx -s reload`), manteniendo intacto el código de negocio (`0` líneas en `servicios/`).
 
+### Operaciones internas y repetición de las mediciones
+
+El cierre de lotes, la entrega de lotes y las operaciones del KMS no están publicadas en las pasarelas. Se invocan desde un contenedor de `qbank_net` con el volumen de la PKI, mediante [llamada_interna.py](../../herramientas/llamada_interna.py):
+
+```bash
+docker run --rm --network quantum-safe-crypto-banking_qbank_net \
+  -v quantum-safe-crypto-banking_qbank_pki:/pki:ro -v "$PWD:/work:ro" \
+  qbank-servicio:0.1 python3 /work/herramientas/llamada_interna.py compensacion POST /api/v1/lotes/cerrar
+```
+
+La identidad por defecto es `/pki/internal/compensacion`. Si una rotación de PKI aún no ha sincronizado las rutas canónicas, `QBANK_IDENTIDAD_INTERNA` indica el par `.crt`/`.key` activo.
+
+- **Latencia del cierre CMS.** Las cifras publicadas se midieron a través de `pasarela-a`, que entonces publicaba esa ruta. `medir_linea_base.py` y `verificar_oleada3.py bench-cms` miden ahora el recorrido directo a `compensacion:9443`, con un salto TLS menos. Los valores nuevos no son directamente comparables con los publicados; para repetir el recorrido original hay que usar la revisión `aa44299`. Las demás medidas conservan su recorrido.
+- **OE5.** `ejecutar_oe5_agilidad.py` contrasta `servicios/` con la revisión que hizo obligatorias las credenciales en `identidad/app.py`, posterior a la evidencia publicada sobre `9c55673`.
+
 En cada oleada registraremos si los cinco flujos completan sus operaciones, si el cliente heredado sigue funcionando y si hubo transacciones fallidas durante la ventana. Extenderemos el cambio cuando hayamos superado las pruebas de la oleada y repetiremos las comprobaciones tras la extensión.
 
 ## Si falla una comprobación
