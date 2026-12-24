@@ -45,7 +45,7 @@ BASE = "http://fineract:8080/fineract-provider/api/v1"
 
 with httpx.Client(timeout=30.0) as client:
     ready = False
-    for attempt in range(1, 61):
+    for attempt in range(1, 201):
         try:
             ra = client.get(f"{BASE}/offices", headers={**AUTH, "Fineract-Platform-TenantId": "entidad_a"})
             rb = client.get(f"{BASE}/offices", headers={**AUTH, "Fineract-Platform-TenantId": "entidad_b"})
@@ -57,7 +57,10 @@ with httpx.Client(timeout=30.0) as client:
             pass
         time.sleep(3)
     if not ready:
-        raise SystemExit("[fineract] Timeout esperando a entidad_a y entidad_b.")
+        raise SystemExit(
+            "[fineract] Tiempo de espera agotado: entidad_a o entidad_b aún no responden. "
+            "Este script es idempotente: vuelve a ejecutarlo cuando Fineract termine de migrar las bases de datos."
+        )
 
     for tenant in ("entidad_a", "entidad_b"):
         headers = {**AUTH, "Fineract-Platform-TenantId": tenant, "Content-Type": "application/json"}

@@ -161,6 +161,8 @@ docker run --rm --network quantum-safe-crypto-banking_qbank_net \
   qbank-servicio:0.1 python3 /work/pruebas/test_rutas_externas.py
 ```
 
+El primer arranque migra la base de datos de la segunda entidad y puede tardar varios minutos; si `bootstrap_tenants.sh` indica que se agotó el tiempo de espera, vuelve a ejecutarlo.
+
 Las pasarelas escuchan solo en `127.0.0.1` (puertos `8443` y `8444`). El perfil por defecto de [compose.yaml](compose.yaml) es el poscuántico. Las credenciales de cliente incluidas en el código son de laboratorio.
 
 La última ejecución registrada, del 24 de diciembre de 2026, superó 6 de 6 comprobaciones funcionales y 64 de 64 de rutas en los perfiles clásico y poscuántico ([bitácora](docs/seguimiento/README.md)). El repositorio no tiene integración continua ni pruebas unitarias de los servicios. Los scripts `herramientas/ejecutar_oleada*.sh` escriben en `docs/evidencias/` y sobrescriben los resultados publicados.
