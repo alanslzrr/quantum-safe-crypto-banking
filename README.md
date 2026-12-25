@@ -4,7 +4,11 @@ English · [Español](README.es.md)
 
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 
-QBank is a laboratory bank built on Apache Fineract to study how a bank can replace its public-key cryptography while it keeps processing payments. RSA, ECDSA and X25519 would be broken by a sufficiently large quantum computer, and traffic captured today can be stored and decrypted later. The repository contains two banking entities, a clearing house, a key management service (KMS) and a legacy client; a cryptographic inventory; a migration in four waves to ML-KEM (FIPS 203) and ML-DSA (FIPS 204), executed under load; and measurements of the same bank in its classical, hybrid and post-quantum states. Fineract is used unmodified.
+**How a bank can move to quantum-safe cryptography without stopping its payments.**
+
+QBank comes from the need to prepare a bank for quantum computers when its service cannot stop and its core cannot be rewritten. Its main value is a tested path: a gradual migration that can be undone at each step, with its cost measured on a working bank.
+
+QBank is a laboratory bank built on Apache Fineract. RSA, ECDSA and X25519 would be broken by a sufficiently large quantum computer, and traffic captured today can be stored and decrypted later. The repository contains two banking entities, a clearing house, a key management service (KMS) and a legacy client; a cryptographic inventory; a migration in four waves to ML-KEM (FIPS 203) and ML-DSA (FIPS 204), executed under load; and measurements of the same bank in its classical, hybrid and post-quantum states. Fineract is used unmodified.
 
 **Result.** The harness attempted 7,081 operations during the four waves, rollbacks included, and none failed. Mean throughput went from 19.48 to 19.02 transfers per second, a difference that is not statistically significant with five runs per state. The measurable cost is in size and connection set-up: signatures of tokens and payment orders grow from 64 to 3,309 bytes, and a new internal mTLS connection takes 65.4% longer. The certificate of the external gateways is still RSA-2048.
 
