@@ -6,6 +6,8 @@ English · [Español](README.es.md)
 
 **How a bank can move to quantum-safe cryptography without stopping its payments.**
 
+[Project presentation](https://alansalazar.com/projects/qbank/1)
+
 QBank comes from the need to prepare a bank for quantum computers when its service cannot stop and its core cannot be rewritten. Its main value is a tested path: a gradual migration that can be undone at each step, with its cost measured on a working bank.
 
 QBank is a laboratory bank built on Apache Fineract. RSA, ECDSA and X25519 would be broken by a sufficiently large quantum computer, and traffic captured today can be stored and decrypted later. The repository contains two banking entities, a clearing house, a key management service (KMS) and a legacy client; a cryptographic inventory; a migration in four waves to ML-KEM (FIPS 203) and ML-DSA (FIPS 204), executed under load; and measurements of the same bank in its classical, hybrid and post-quantum states. Fineract is used unmodified.

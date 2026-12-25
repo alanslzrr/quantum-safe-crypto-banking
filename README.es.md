@@ -6,6 +6,8 @@
 
 **Cómo migrar un banco a criptografía poscuántica sin detener el servicio ni reescribir su núcleo.**
 
+[Presentación del proyecto](https://alansalazar.com/es/projects/qbank/1)
+
 QBank es un banco de referencia construido sobre [Apache Fineract](https://fineract.apache.org/) que modela dos entidades bancarias, transferencias entre ellas, cámara de compensación y un cliente con software antiguo. Su propósito es mostrar, con pruebas reproducibles, cómo pasar de la criptografía clásica a los nuevos estándares resistentes a la computación cuántica de forma gradual, segura y medible.
 
 ![Vista de rendimiento del panel: 19,02 transferencias por segundo, latencia mediana de 101,94 ms, conexión interna nueva en 1,624 ms, rendimiento de los tres estados en cinco corridas, latencia por operación y aumento de tamaño de cada objeto criptográfico](docs/images/panel-rendimiento.png)
